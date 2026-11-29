@@ -1,0 +1,104 @@
+---
+title: "Building Ghost: from BNB Hack Bengaluru to Solana"
+description: "How Ghost began as a privacy suite at BNB Hack Bengaluru, won 2nd place and $3,000, gained two BNB Chain advisors, and was rebuilt for USDC on Solana."
+slug: "building-ghost-bnb-hack-bengaluru-to-solana"
+date: "2026-11-27"
+author: "Ghost Labs"
+tags: ["ghost-labs", "founder-story", "hackathon", "bnb-chain", "solana"]
+canonical: "https://ghostlabshq.xyz/blog/building-ghost-bnb-hack-bengaluru-to-solana"
+faq:
+  - q: "Where did Ghost start?"
+    a: "As the Ghost Privacy Suite on BNB Chain, built at BNB Hack Bengaluru on 27 February 2026, where it won 2nd place and $3,000."
+  - q: "Why did Ghost move to Solana?"
+    a: "On Solana, two leaks show up together: every transfer exposes the sender's history, and every new wallet needs SOL before it can move a stablecoin, which links it to its funder."
+  - q: "Who advises Ghost Labs?"
+    a: "Lucas Liao, Solutions Architect at BNB Chain, and Vlad, Business Developer at BNB Chain, whom the team met at BNB Hack Bengaluru."
+  - q: "Who is on the team?"
+    a: "Co-founders Arnab Bhowmik and Amaan Sayyad, with core developers, design, community, and video members listed on the team page."
+  - q: "Has the team won other hackathons?"
+    a: "Team members previously won ETHIndia 2024 with StakeFit and ETHMumbai 2026 with D3PLOY. Those were separate projects, not Ghost."
+---
+
+# Building Ghost: from BNB Hack Bengaluru to Solana
+
+Ghost began on 27 February 2026 at BNB Hack Bengaluru as a privacy suite on BNB Chain, where it took 2nd place and $3,000, and was later rebuilt for Solana because that is where private stablecoin payments run into two problems at once. This is the short story of how a hackathon project became Ghost Labs.
+
+> **Short answer:** Ghost started as the Ghost Privacy Suite on BNB Chain, won 2nd place at BNB Hack Bengaluru among roughly 250 developers competing for $160,000 in prizes, gained two BNB Chain advisors, and was rebuilt for Solana as a USDC privacy pool plus prepaid gas. It launched as an open-source mainnet pilot in late November 2026.
+
+## The hackathon
+
+BNB Hack Bengaluru put around 250 developers in one room competing for $160,000 in prizes. Our privacy suite took 2nd place and $3,000. For us, that was the first evidence the problem was worth working on, not just interesting to build. The original BNB Chain code is public at [Arnab-Afk/bnb](https://github.com/Arnab-Afk/bnb).
+
+## The advisors
+
+Two people from that floor stayed in touch. **Lucas Liao**, Solutions Architect at BNB Chain ([@0xlucasliao](https://x.com/0xlucasliao)), and **Vlad**, Business Developer at BNB Chain ([@draffilog](https://x.com/draffilog)), have joined Ghost Labs as advisors.
+
+## Why Solana
+
+When we looked at where private stablecoin payments were hardest, Solana stood out for a specific reason. Two leaks show up together:
+
+1. **Every transfer is public.** A USDC payment exposes the payer's balance and history.
+2. **Every new wallet needs SOL.** Before a fresh wallet can move USDC, someone has to send it SOL, and that top-up publicly links the new wallet to the funder.
+
+Hiding a deposit is not enough if the receiving wallet still has to be funded in public. Most privacy tools address the first leak. We wanted to address both. We explain the second one in [How funding a wallet with SOL links your wallets on-chain](/blog/how-sol-funding-links-wallets).
+
+The landscape also mattered. Elusiv, an earlier Solana privacy pool, had [shut down](https://medium.com/elusiv-privacy/sunsetting-elusiv-transitioning-towards-the-future-of-privacy-and-confidentiality-0b078e9bcfac) in 2024, and Light Protocol had moved to ZK Compression. Since then, others have entered or re-entered the space, which we cover in [Ghost vs Privacy Cash vs Elusiv vs Light Protocol](/blog/ghost-vs-privacy-cash-vs-elusiv-vs-light-protocol).
+
+## What we rebuilt
+
+Ghost Labs is the team behind Ghost, an open-source privacy suite for USDC on Solana with two products: Ghost Shield, a fixed 1 USDC zero-knowledge pool that unlinks withdrawals from deposits, and Ghost Gas, prepaid USDC gas so a wallet with zero SOL can send.
+
+The rebuild meant new pieces end to end:
+
+- **An Anchor program** (`ghost_pool`) for deposits, withdrawals, nullifiers, and the fee split.
+- **A Circom circuit** with Poseidon commitments and a depth-10 Merkle tree, proven with Groth16 in the browser via snarkjs.
+- **A TypeScript SDK** for notes, Merkle paths, proofs, and fees.
+- **A Fastify relayer** that verifies proofs, pays fees, and runs the Gas credit ledger, with Jupiter quotes for non-USDC top-ups.
+- **A Next.js app** with Reown AppKit for wallet connection.
+
+The architecture is in the [README](https://github.com/arnabbhowmik07/Ghost) and the math is in the [litepaper](https://ghostlabshq.xyz/litepaper.pdf).
+
+## Decisions we made on purpose
+
+- **USDC first.** Stablecoin payments are where privacy matters for salaries and invoices.
+- **Fixed denomination.** One 1 USDC size so amounts do not fingerprint deposits.
+- **Proofs in the browser.** Secrets never leave the device.
+- **Open source from the start.** MIT license. We ran a secrets scan before making the repo public.
+- **Honest docs.** Our [risk disclosure](/risk) says the relayer is trusted and there is no formal audit yet. We would rather say that up front.
+
+## The team
+
+Ghost Labs is co-founded by **Arnab Bhowmik** and **Amaan Sayyad**, with core developers Saish Korgaonkar, Om Lanke, and Ishika Bhoyar, Konan as head of design, and a community and video team. Everyone is on the [team page](/team).
+
+Team members have shipped before: StakeFit won ETHIndia 2024 and D3PLOY won ETHMumbai 2026. Those were separate projects, not Ghost.
+
+## Launch
+
+We opened Ghost's socials and mainnet pilot in late November 2026. The first week brought about 155,000 pageviews, more than 1,000 community members in a day, and 2,000 followers in two days. The details, and what still needs work, are in [Our first week on mainnet](/blog/first-week-on-mainnet).
+
+## What we learned
+
+- A hackathon prize is a signal, not proof. The real test is whether a fresh wallet can receive privately and then spend without a public SOL top-up.
+- Trust assumptions need to be written down early. Ours are in the [trust model](/docs/trust).
+- Small, specific products are easier to reason about than broad ones.
+
+## FAQ
+
+**Where did Ghost start?**
+As the Ghost Privacy Suite on BNB Chain, built at BNB Hack Bengaluru on 27 February 2026, where it won 2nd place and $3,000.
+
+**Why did Ghost move to Solana?**
+On Solana, two leaks show up together: every transfer exposes the sender's history, and every new wallet needs SOL before it can move a stablecoin, which links it to its funder.
+
+**Who advises Ghost Labs?**
+Lucas Liao, Solutions Architect at BNB Chain, and Vlad, Business Developer at BNB Chain, whom the team met at BNB Hack Bengaluru.
+
+**Who is on the team?**
+Co-founders Arnab Bhowmik and Amaan Sayyad, with core developers, design, community, and video members listed on the team page.
+
+**Has the team won other hackathons?**
+Team members previously won ETHIndia 2024 with StakeFit and ETHMumbai 2026 with D3PLOY. Those were separate projects, not Ghost.
+
+## Follow the build
+
+Try the [app](/app), read the code on [GitHub](https://github.com/arnabbhowmik07/Ghost), and follow [@ghostlabshq](https://x.com/ghostlabshq) on X.

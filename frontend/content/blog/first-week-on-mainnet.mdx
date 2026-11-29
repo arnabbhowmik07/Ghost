@@ -1,0 +1,111 @@
+---
+title: "Our first week on mainnet"
+description: "Ghost Labs' first week on Solana mainnet: about 155k pageviews, 2,000 followers in under 48 hours, a Solana Hub mention, and what still needs work."
+slug: "first-week-on-mainnet"
+date: "2026-11-26"
+author: "Ghost Labs"
+tags: ["ghost-labs", "launch", "mainnet", "community", "traction"]
+canonical: "https://ghostlabshq.xyz/blog/first-week-on-mainnet"
+faq:
+  - q: "What did Ghost launch on mainnet?"
+    a: "An early mainnet pilot of Ghost Gas, which settles prepaid credit in Circle USDC on Solana, and Ghost Shield, a fixed 1 USDC private pool whose program is deployed on mainnet."
+  - q: "How much traffic did the launch get?"
+    a: "Cloudflare recorded about 155,000 pageviews on ghostlabshq.xyz over 30 days, almost all since launch week, including about 153,000 in the last 7 days and about 29,600 in the last 24 hours at the time of writing."
+  - q: "How fast did the community grow?"
+    a: "More than 1,000 community members joined in under 24 hours, and Ghost reached 2,000 followers across platforms in under 48 hours."
+  - q: "Do pageviews mean users or volume?"
+    a: "No. Pageviews measure site traffic, not wallets, transactions, or deposits. We are not publishing user or volume numbers here."
+  - q: "What does not work yet?"
+    a: "Proof verification is still done by the relayer, Gas credits live in an off-chain ledger, Shield has one 1 USDC denomination, and there is no formal audit yet."
+---
+
+# Our first week on mainnet
+
+Ghost's first week on Solana mainnet brought more attention than we expected: about 155,000 pageviews on our site, more than 1,000 community members in under 24 hours, 2,000 followers across platforms in under 48 hours, and a mention in Solana Hub's weekly recap. It also made the gaps clearer, and we list those below too.
+
+> **Short answer:** Ghost opened its socials and mainnet pilot in late November 2026. Cloudflare shows roughly 155,000 pageviews over 30 days, nearly all from launch week. The community passed 1,000 members in a day and 2,000 followers in two days. We launched a $10,000 Ambassador Program and a $1,000 creator and meme contest. Traffic is not usage, and we are not claiming user or volume numbers.
+
+*Written by the Ghost Labs team. Numbers below come from our own dashboards and are rounded.*
+
+## What we launched
+
+Ghost Labs is the team behind Ghost, an open-source privacy suite for USDC on Solana with two products: Ghost Gas, prepaid USDC gas so a wallet with zero SOL can send, and Ghost Shield, a fixed 1 USDC zero-knowledge pool that unlinks withdrawals from deposits.
+
+- **Ghost Gas** settles credit in Circle USDC on Solana mainnet (mint `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`), with no mock mint and small limits per transaction.
+- **Ghost Shield**'s pool program is deployed on mainnet at `69gepJRrDXGgaKExaUHWmDjtLe4LHxTrNiGVzBGoTczR`.
+- **The code** is public under MIT on [GitHub](https://github.com/arnabbhowmik07/Ghost), with a [litepaper](https://ghostlabshq.xyz/litepaper.pdf) that maps formulas to files.
+
+## The numbers
+
+### Site traffic
+
+From Cloudflare, at the time of writing:
+
+- **About 155,000 pageviews** and about 154,600 visits over the last 30 days, almost all of it since launch week began around 24 November.
+- **About 153,000 pageviews** in the last 7 days.
+- **About 29,600 pageviews** in the last 24 hours.
+
+Our own Grafana dashboard, which counts server-side HTML hits and browser beacons separately, shows about 141,000 page views. After the homepage, the app's send and credits pages were among the most visited paths.
+
+A caveat we want to be explicit about: pageviews are not users, wallets, or transactions. Some traffic is bots and crawlers. We are not publishing deposit, user, or volume figures in this post.
+
+### Community
+
+- **More than 1,000 community members** in under 24 hours.
+- **2,000 followers across platforms** in under 48 hours.
+
+### Recognition
+
+Solana Hub's weekly recap listed Ghost Labs under Privacy and Confidential Finance with the line: "Ghostlabs unveils shielded deposits and gasless settlement."
+
+## Programs we started
+
+- **A $10,000 Ambassador Program** for community members who want to help explain and grow Ghost. Details are linked from the site footer.
+- **A $1,000 creator and meme contest.**
+
+We also submitted applications to Y Combinator, Alliance, and YZI Labs. Applications are not acceptances, and we will say so if anything comes of them.
+
+## Who is behind it
+
+Ghost started as a privacy suite at BNB Hack Bengaluru, where it took 2nd place. Two people we met there, Lucas Liao, Solutions Architect at BNB Chain, and Vlad, Business Developer at BNB Chain, now advise Ghost Labs. The full team is on our [team page](/team), and the backstory is in [Building Ghost: from BNB Hack Bengaluru to Solana](/blog/building-ghost-bnb-hack-bengaluru-to-solana).
+
+## What does not work yet
+
+A privacy product that hides its gaps is not worth trusting:
+
+- **Proof verification is off-chain.** The relayer checks Shield proofs. On-chain verification with Solana's `alt_bn128` syscalls is on the roadmap. Until then, the relayer is trusted, and our [risk disclosure](/risk) says a compromised relayer could steal pool funds.
+- **Gas credits live in the relayer's ledger**, not on-chain.
+- **Shield has one denomination**, 1 USDC, and 1,024 deposits per pool.
+- **No formal audit yet.** A multi-party trusted setup and an independent audit are ahead.
+- **New-recipient costs.** The flat 0.01 USDC Gas fee does not cover creating a recipient's USDC account. We are working on rent-aware pricing.
+
+More in [Is Ghost Labs safe?](/blog/is-ghost-labs-safe).
+
+## What is next
+
+- Multisig authority and treasury.
+- Rent-aware Gas pricing, and a proposed [pay-as-you-go mode](/blog/pay-as-you-go-gas-usdc-fees-same-transaction).
+- On-chain proof verification, then an audit.
+
+These are plans, not promises.
+
+## FAQ
+
+**What did Ghost launch on mainnet?**
+An early mainnet pilot of Ghost Gas, which settles prepaid credit in Circle USDC on Solana, and Ghost Shield, a fixed 1 USDC private pool whose program is deployed on mainnet.
+
+**How much traffic did the launch get?**
+Cloudflare recorded about 155,000 pageviews on ghostlabshq.xyz over 30 days, almost all since launch week, including about 153,000 in the last 7 days and about 29,600 in the last 24 hours at the time of writing.
+
+**How fast did the community grow?**
+More than 1,000 community members joined in under 24 hours, and Ghost reached 2,000 followers across platforms in under 48 hours.
+
+**Do pageviews mean users or volume?**
+No. Pageviews measure site traffic, not wallets, transactions, or deposits. We are not publishing user or volume numbers here.
+
+**What does not work yet?**
+Proof verification is still done by the relayer, Gas credits live in an off-chain ledger, Shield has one 1 USDC denomination, and there is no formal audit yet.
+
+## Join us
+
+Try Ghost in the [app](/app), read the [docs](/docs), and follow along on [X](https://x.com/ghostlabshq), [Telegram](https://t.me/ghostlabshq_xyz), and [Discord](https://discord.gg/McqRJZrpjN). Found a bug? That is the report that matters most to us.

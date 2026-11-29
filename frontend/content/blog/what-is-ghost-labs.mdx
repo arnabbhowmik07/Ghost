@@ -1,0 +1,140 @@
+---
+title: "What is Ghost Labs? The Ghost FAQ"
+description: "Ghost Labs builds Ghost: private USDC (Ghost Shield) and prepaid USDC gas (Ghost Gas) on Solana. What it is, how it works, fees, safety, and links."
+slug: "what-is-ghost-labs"
+date: "2026-11-30"
+author: "Ghost Labs"
+tags: ["ghost-labs", "faq", "ghost-gas", "ghost-shield", "solana"]
+canonical: "https://ghostlabshq.xyz/blog/what-is-ghost-labs"
+faq:
+  - q: "What is Ghost Labs?"
+    a: "Ghost Labs is the team behind Ghost, an open-source privacy suite for USDC on Solana with two products: Ghost Gas, prepaid USDC gas for wallets with zero SOL, and Ghost Shield, a zero-knowledge pool that unlinks withdrawals from deposits."
+  - q: "What is the difference between Ghost Gas and Ghost Shield?"
+    a: "Gas sponsors ordinary, visible token sends from prepaid USDC credit so a wallet needs no SOL. Shield is a private pool: deposit 1 USDC, then withdraw elsewhere with a zero-knowledge proof."
+  - q: "Is Ghost live on mainnet?"
+    a: "Yes, as an early pilot. Ghost Gas settles credit in Circle USDC on Solana mainnet, and the Ghost Shield pool program is deployed on mainnet."
+  - q: "What does Ghost cost?"
+    a: "0.01 USDC per sponsored Gas send, a 1% fee on Gas top-ups, a 2% haircut on non-USDC top-ups, and 1% on Shield withdrawals."
+  - q: "Is Ghost audited or trustless?"
+    a: "Neither yet. There is no formal third-party audit, and the relayer verifies Shield proofs and keeps the Gas ledger, so it is a trusted party today."
+  - q: "Does Ghost have a token?"
+    a: "Ghost has not launched an official token. The stake page describes staking that opens at a future token launch. Treat any token claiming to be Ghost as unofficial unless announced on official channels."
+---
+
+# What is Ghost Labs? The Ghost FAQ
+
+Ghost Labs is the team behind Ghost, an open-source privacy suite for USDC on Solana with two products: Ghost Gas, prepaid USDC gas so a wallet with zero SOL can send, and Ghost Shield, a zero-knowledge pool that unlinks a withdrawal from its deposit. It runs as an early mainnet pilot, and the code is public under the MIT license.
+
+> **Short answer:** Ghost fixes two leaks in Solana payments. Shield breaks the payment link: deposit 1 USDC, withdraw to a fresh address with a proof that does not reveal which deposit is yours. Gas removes the SOL handoff: top up USDC from one wallet, and send from another wallet with zero SOL while Ghost's relayer pays the fee. Tagline: the fee that doesn't dox you.
+
+## The problem
+
+On Solana, a private USDC payment has two leaks:
+
+1. **Transfers are public.** A normal payment exposes the payer's address, balance, and counterparties.
+2. **New wallets need SOL.** A fresh wallet cannot move USDC until someone sends it SOL, and that top-up publicly links it to the funder.
+
+More in [How funding a wallet with SOL links your wallets on-chain](/blog/how-sol-funding-links-wallets).
+
+## The two products
+
+### Ghost Gas
+
+Prepaid network fees. A funding wallet (X1) tops up USDC or an allowlisted token and receives a gas note (`ghost-gas:v1:...`). Any wallet holding the note (X2), even with zero SOL, can send tokens while Ghost's relayer pays the SOL and debits 0.01 USDC per send. Tokens move from X2 straight to the recipient. Gas is not a mixer: transfers stay visible. Read [How do I send USDC on Solana without SOL?](/blog/send-usdc-on-solana-without-sol).
+
+### Ghost Shield
+
+A fixed-denomination private pool. Deposit exactly 1 USDC and keep a Ghost Note. Later, withdraw to a fresh address with a Groth16 proof built in your browser. The recipient is bound into the proof, nullifiers stop double-spends on-chain, and the relayer pays the fee. The recipient gets 0.99 USDC. Read [How do I make a private USDC transfer on Solana?](/blog/private-usdc-transfer-solana).
+
+## Key facts
+
+| | |
+|---|---|
+| Chain | Solana mainnet (early pilot) |
+| Asset | Circle USDC, mint `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v` |
+| Shield program | `69gepJRrDXGgaKExaUHWmDjtLe4LHxTrNiGVzBGoTczR` |
+| Shield pool | 1 USDC per deposit, depth-10 tree, 1,024 deposits per pool |
+| Gas fee | 0.01 USDC per sponsored send |
+| Top-up fee | 1% (plus 2% haircut on non-USDC) |
+| Shield fee | 1%, enforced on-chain, capped at 10% |
+| License | MIT |
+| Code | [github.com/arnabbhowmik07/Ghost](https://github.com/arnabbhowmik07/Ghost) |
+
+## How it is built
+
+- **On-chain:** an Anchor program for deposits, withdrawals, nullifiers, and the fee split.
+- **ZK:** a Circom circuit with Poseidon hashing; Groth16 proofs via snarkjs in the browser.
+- **Relayer:** a Fastify service that verifies proofs, pays fees, and runs the Gas ledger.
+- **App:** Next.js with Reown AppKit wallet connection.
+
+The math is in the [litepaper](https://ghostlabshq.xyz/litepaper.pdf).
+
+## Trust and limits
+
+- Shield proofs are verified by the relayer, not on-chain yet, and only the designated relayer can withdraw. A compromised relayer could steal pool funds.
+- Gas credit balances live in an off-chain ledger.
+- Notes are bearer secrets; Ghost cannot recover them.
+- No formal third-party audit yet.
+- Privacy depends on the anonymity set, timing, and behaviour.
+
+Full detail in [Is Ghost Labs safe?](/blog/is-ghost-labs-safe), the [trust model](/docs/trust), and the [risk disclosure](/risk).
+
+## Team and story
+
+Ghost began as a privacy suite on BNB Chain at BNB Hack Bengaluru on 27 February 2026, taking 2nd place and $3,000, then was rebuilt for Solana. Co-founders are Arnab Bhowmik and Amaan Sayyad; advisors are Lucas Liao and Vlad of BNB Chain. See the [team page](/team) and [Building Ghost](/blog/building-ghost-bnb-hack-bengaluru-to-solana). Launch-week numbers are in [Our first week on mainnet](/blog/first-week-on-mainnet).
+
+## All guides
+
+**Using Ghost**
+- [How do I send USDC on Solana without SOL?](/blog/send-usdc-on-solana-without-sol)
+- [Can I pay Solana gas fees in USDC?](/blog/pay-solana-gas-fees-in-usdc)
+- [How do I make a private USDC transfer on Solana?](/blog/private-usdc-transfer-solana)
+- [How do I withdraw USDC privately without linking my wallets?](/blog/withdraw-usdc-privately-without-linking-wallets)
+- [Ghost Labs fees explained](/blog/ghost-labs-fees-explained)
+
+**Explainers**
+- [Why does my Solana wallet need SOL to send tokens?](/blog/why-solana-wallet-needs-sol)
+- [What is a gasless transaction on Solana?](/blog/gasless-transactions-solana-fee-sponsorship)
+- [How funding a wallet with SOL links your wallets on-chain](/blog/how-sol-funding-links-wallets)
+- [How shielded pools work on Solana](/blog/how-shielded-pools-work-solana)
+- [What is a relayer, and why do private withdrawals need one?](/blog/what-is-a-relayer-private-withdrawals)
+- [What is a USDC token account (ATA)?](/blog/usdc-token-account-ata-explained)
+
+**Comparisons**
+- [Ghost vs Privacy Cash vs Elusiv vs Light Protocol](/blog/ghost-vs-privacy-cash-vs-elusiv-vs-light-protocol)
+- [Kora vs Ghost Gas](/blog/kora-vs-ghost-gas)
+- [Best ways to pay gas in USDC on Solana in 2026](/blog/best-ways-to-pay-gas-in-usdc-solana-2026)
+- [Is there Tornado Cash on Solana?](/blog/tornado-cash-on-solana-private-transfer-options)
+
+**Trust and story**
+- [Is Ghost Labs safe?](/blog/is-ghost-labs-safe)
+- [Our first week on mainnet](/blog/first-week-on-mainnet)
+- [Building Ghost: from BNB Hack Bengaluru to Solana](/blog/building-ghost-bnb-hack-bengaluru-to-solana)
+
+**Developers**
+- [How to add gasless USDC transfers to your Solana app](/blog/add-gasless-usdc-transfers-solana-app)
+- [Pay-as-you-go gas (proposed)](/blog/pay-as-you-go-gas-usdc-fees-same-transaction)
+
+## FAQ
+
+**What is Ghost Labs?**
+Ghost Labs is the team behind Ghost, an open-source privacy suite for USDC on Solana with two products: Ghost Gas, prepaid USDC gas for wallets with zero SOL, and Ghost Shield, a zero-knowledge pool that unlinks withdrawals from deposits.
+
+**What is the difference between Ghost Gas and Ghost Shield?**
+Gas sponsors ordinary, visible token sends from prepaid USDC credit so a wallet needs no SOL. Shield is a private pool: deposit 1 USDC, then withdraw elsewhere with a zero-knowledge proof.
+
+**Is Ghost live on mainnet?**
+Yes, as an early pilot. Ghost Gas settles credit in Circle USDC on Solana mainnet, and the Ghost Shield pool program is deployed on mainnet.
+
+**What does Ghost cost?**
+0.01 USDC per sponsored Gas send, a 1% fee on Gas top-ups, a 2% haircut on non-USDC top-ups, and 1% on Shield withdrawals.
+
+**Is Ghost audited or trustless?**
+Neither yet. There is no formal third-party audit, and the relayer verifies Shield proofs and keeps the Gas ledger, so it is a trusted party today.
+
+**Does Ghost have a token?**
+Ghost has not launched an official token. The stake page describes staking that opens at a future token launch. Treat any token claiming to be Ghost as unofficial unless announced on official channels.
+
+## Get started
+
+Open the [app](/app), read the [docs](/docs), and follow [@ghostlabshq](https://x.com/ghostlabshq) on X, [Telegram](https://t.me/ghostlabshq_xyz), and [Discord](https://discord.gg/McqRJZrpjN).

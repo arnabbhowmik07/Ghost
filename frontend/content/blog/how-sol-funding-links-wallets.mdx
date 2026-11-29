@@ -1,0 +1,98 @@
+---
+title: "How funding a wallet with SOL links your wallets on-chain"
+description: "Sending SOL to a new wallet so it can pay fees creates a permanent public link to the funder. Here is how that leak works and how to avoid it."
+slug: "how-sol-funding-links-wallets"
+date: "2026-11-16"
+author: "Ghost Labs"
+tags: ["solana", "privacy", "on-chain-analysis", "ghost-gas", "wallets"]
+canonical: "https://ghostlabshq.xyz/blog/how-sol-funding-links-wallets"
+faq:
+  - q: "Why does sending SOL to a new wallet link it to me?"
+    a: "The SOL transfer is a public transaction from your wallet to the new one. Anyone can see who funded the new wallet and when, and that record is permanent."
+  - q: "Is this link a big deal if the amount is tiny?"
+    a: "Yes. Analysts look at who funded a wallet first, not how much. A 0.01 SOL top-up is as clear a link as 10 SOL."
+  - q: "Does funding from an exchange avoid the link?"
+    a: "It moves the link to the exchange, which knows your identity. It hides you from casual observers but not from the exchange or anyone it shares data with."
+  - q: "How does Ghost Gas avoid the funding link?"
+    a: "The new wallet never receives SOL. A different wallet prepays USDC credit, and Ghost's relayer pays the network fees as fee payer."
+  - q: "Does Ghost Gas make me fully anonymous?"
+    a: "No. It removes the on-chain SOL handoff. The USDC transfers are still public, and Ghost's relayer can link the deposit that funded a note to the wallet that spends it."
+---
+
+# How funding a wallet with SOL links your wallets on-chain
+
+When you send SOL from your main wallet to a new wallet so it can pay transaction fees, that transfer is recorded publicly and permanently, and it tells anyone looking that you funded the new wallet. On Solana, a new wallet cannot move tokens without SOL, so this "first funding" transaction is one of the most reliable ways to connect two wallets.
+
+> **Short answer:** The SOL top-up is the leak. Even if the new wallet received its USDC privately, the small SOL transfer that lets it pay fees draws a public line back to the funder. To avoid it, the new wallet must never receive SOL from you. Ghost Gas does this by letting another account pay the fees from prepaid USDC credit.
+
+## Why every new wallet needs a first funding
+
+Every Solana transaction pays a fee in SOL, paid by the fee payer, which must hold that SOL in advance ([Solana fee docs](https://solana.com/developers/docs/core/fees)). A wallet holding only USDC cannot be its own fee payer. So the first thing almost everyone does with a new wallet is send it a little SOL. More background in [Why does my Solana wallet need SOL to send tokens?](/blog/why-solana-wallet-needs-sol).
+
+## What the top-up reveals
+
+A SOL transfer from wallet A to wallet B records:
+
+- **The funder:** wallet A's address.
+- **The recipient:** wallet B's address.
+- **The time:** to the slot.
+- **The amount:** small amounts are often a giveaway, since "just enough for fees" is a recognisable pattern.
+
+From wallet A, an observer can see A's full history and balance. So the top-up connects B to everything A has ever done. This is often called the funding graph: a map of which wallet funded which. Explorers and analytics tools commonly show a wallet's funding source.
+
+## Why this undoes privacy tools
+
+Suppose you used a privacy pool to get USDC into wallet B without a visible link to wallet A. That breaks the payment link. Then you send B 0.01 SOL from A so it can move the USDC. You have just rebuilt the link the pool removed.
+
+This is the problem Ghost was built around: hiding a deposit is not enough if the receiving wallet still has to be funded in public. See [How do I withdraw USDC privately without linking my wallets?](/blog/withdraw-usdc-privately-without-linking-wallets).
+
+## Common workarounds and their limits
+
+- **Fund from an exchange.** The link now points at an exchange account, which knows who you are.
+- **Fund from a "middle" wallet.** That wallet was funded from somewhere too. Chains of hops can be followed.
+- **Ask a friend.** You link yourself to the friend instead.
+- **Use a wallet's gasless send.** Some wallets, like [Phantom](https://help.phantom.com/articles/understanding-gasless-transactions-on-solana-41191481594643), deduct fees from the token sent on eligible transfers, so no SOL top-up is needed for those sends.
+
+## How Ghost Gas removes the SOL handoff
+
+Ghost Labs is the team behind Ghost, an open-source privacy suite for USDC on Solana: Ghost Gas lets a wallet with zero SOL send using prepaid USDC credit, and Ghost Shield unlinks withdrawals from deposits.
+
+With Ghost Gas:
+
+1. **X1 prepays.** A funding wallet sends USDC to the Ghost treasury with a memo tied to a new note commitment and receives a gas note.
+2. **X2 signs.** The spending wallet, with zero SOL, presents the note and signs its USDC transfer.
+3. **Ghost pays.** The relayer is the fee payer, pays the SOL, and debits 0.01 USDC from the note.
+
+On-chain, X2's transactions show Ghost's relayer as fee payer. There is no SOL transfer from X1 to X2. The observer sees X1 paying Ghost and, separately, X2 sending USDC with Ghost paying fees. See [How it works](/docs/how-it-works).
+
+## What it does not hide
+
+Be clear about the limits:
+
+- **The USDC transfer is public.** Ghost Gas is not a mixer. The tokens move from X2 to the recipient in the open.
+- **Ghost's relayer can link X1 and X2.** The deposit memo contains the note's commitment, and X2 presents that note to spend. The operator can connect them, even though the chain cannot.
+- **Timing still leaks.** Topping up and spending seconds later is a pattern.
+- **Ghost appears as fee payer.** An observer can tell the transaction was sponsored by Ghost.
+
+For unlinking the payment itself, combine Gas with Ghost Shield. See [How shielded pools work on Solana](/blog/how-shielded-pools-work-solana).
+
+## FAQ
+
+**Why does sending SOL to a new wallet link it to me?**
+The SOL transfer is a public transaction from your wallet to the new one. Anyone can see who funded the new wallet and when, and that record is permanent.
+
+**Is this link a big deal if the amount is tiny?**
+Yes. Analysts look at who funded a wallet first, not how much. A 0.01 SOL top-up is as clear a link as 10 SOL.
+
+**Does funding from an exchange avoid the link?**
+It moves the link to the exchange, which knows your identity. It hides you from casual observers but not from the exchange or anyone it shares data with.
+
+**How does Ghost Gas avoid the funding link?**
+The new wallet never receives SOL. A different wallet prepays USDC credit, and Ghost's relayer pays the network fees as fee payer.
+
+**Does Ghost Gas make me fully anonymous?**
+No. It removes the on-chain SOL handoff. The USDC transfers are still public, and Ghost's relayer can link the deposit that funded a note to the wallet that spends it.
+
+## Avoid the handoff
+
+Buy credit at [/app/credits](/app/credits) and send from a zero-SOL wallet at [/app/send](/app/send). Read the [trust model](/docs/trust) first, and review the relayer code on [GitHub](https://github.com/arnabbhowmik07/Ghost).

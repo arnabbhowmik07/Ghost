@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { getAllPosts } from "@/lib/blog";
 import { SITE_URL } from "@/lib/links";
 
 /** Public marketing + legal URLs. App routes (/app/*) stay out - they require a wallet. */
@@ -21,11 +22,6 @@ export const SITEMAP_ROUTES: {
   { path: "/stake", changeFrequency: "weekly", priority: 0.8 },
   { path: "/team", changeFrequency: "monthly", priority: 0.75 },
   { path: "/blog", changeFrequency: "weekly", priority: 0.8 },
-  {
-    path: "/blog/private-usdc-transfer-solana",
-    changeFrequency: "monthly",
-    priority: 0.75,
-  },
   { path: "/login", changeFrequency: "monthly", priority: 0.7 },
   { path: "/pitch-deck/index.html", changeFrequency: "monthly", priority: 0.7 },
   { path: "/brand-kit/index.html", changeFrequency: "monthly", priority: 0.6 },
@@ -41,12 +37,23 @@ export const SITEMAP_ROUTES: {
 export function buildSitemapEntries(
   lastModified: Date = new Date(),
 ): MetadataRoute.Sitemap {
-  return SITEMAP_ROUTES.map(({ path, changeFrequency, priority }) => ({
-    url: new URL(path, SITE_URL).toString(),
-    lastModified,
-    changeFrequency,
-    priority,
+  const staticEntries = SITEMAP_ROUTES.map(
+    ({ path, changeFrequency, priority }) => ({
+      url: new URL(path, SITE_URL).toString(),
+      lastModified,
+      changeFrequency,
+      priority,
+    }),
+  );
+
+  const blogEntries = getAllPosts().map((post) => ({
+    url: new URL(`/blog/${post.slug}`, SITE_URL).toString(),
+    lastModified: post.date ? new Date(post.date) : lastModified,
+    changeFrequency: "monthly" as const,
+    priority: 0.75,
   }));
+
+  return [...staticEntries, ...blogEntries];
 }
 
 /** Raw XML for /sitemap (extensionless) - more reliable behind Cloudflare for Googlebot. */

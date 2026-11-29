@@ -1,0 +1,96 @@
+---
+title: "Ghost vs Privacy Cash vs Elusiv vs Light Protocol: Solana privacy compared"
+description: "A neutral, sourced comparison of Solana privacy projects: Ghost, Privacy Cash, Elusiv (sunset, now Arcium) and Light Protocol (now part of Helius)."
+slug: "ghost-vs-privacy-cash-vs-elusiv-vs-light-protocol"
+date: "2026-11-20"
+author: "Ghost Labs"
+tags: ["solana", "privacy", "comparison", "privacy-cash", "light-protocol", "elusiv"]
+canonical: "https://ghostlabshq.xyz/blog/ghost-vs-privacy-cash-vs-elusiv-vs-light-protocol"
+faq:
+  - q: "Which Solana privacy projects are live in late 2026?"
+    a: "Ghost (an early mainnet pilot), Privacy Cash, and Helius's Solana Privacy Rings, built after Helius acquired Light Protocol. Elusiv shut down in 2024."
+  - q: "What happened to Elusiv?"
+    a: "Elusiv announced its sunset on February 29, 2024, moved to withdrawal-only mode until January 1, 2025, and the team went on to build Arcium."
+  - q: "What happened to Light Protocol?"
+    a: "Light Protocol pivoted to ZK Compression, launched in 2024 with Helius. In June 2026 Helius acquired Light to build a Solana privacy layer, which has since launched as Privacy Rings."
+  - q: "How is Ghost different from Privacy Cash?"
+    a: "Ghost pairs a fixed 1 USDC shielded pool with a separate prepaid gas product so fresh wallets can spend with zero SOL. Privacy Cash is a more mature, multi-asset, multi-chain pool with arbitrary amounts and swaps."
+  - q: "Which is cheapest?"
+    a: "It depends on the amount. Ghost Shield charges 1% of a 1 USDC withdrawal. Privacy Cash's docs list 0.35% plus a flat 0.006 SOL or SPL equivalent per recipient on Solana."
+---
+
+# Ghost vs Privacy Cash vs Elusiv vs Light Protocol: Solana privacy compared
+
+In late 2026, the live options for private transfers on Solana are Privacy Cash, Helius's Solana Privacy Rings (built after Helius acquired Light Protocol), and Ghost as an early mainnet pilot; Elusiv shut down in 2024. They take different approaches, and the right one depends on whether you need arbitrary amounts, mature tooling, confidential balances, or a way for fresh wallets to spend without SOL.
+
+> **Short answer:** Privacy Cash is the most established Solana privacy pool, with many assets, arbitrary amounts, swaps, and multiple chains. Light Protocol's team now builds Privacy Rings at Helius, which encrypt balances and amounts while wallets stay visible. Elusiv is gone; its team builds Arcium. Ghost is a smaller, newer project focused on USDC: a fixed 1 USDC pool plus prepaid gas so the receiving wallet never needs a SOL top-up.
+
+*Disclosure: Ghost Labs wrote this post. We have tried to describe other projects only with facts from their own documentation or reputable reporting, linked below. Check their current docs before deciding.*
+
+## At a glance
+
+| | Ghost | Privacy Cash | Elusiv | Light Protocol / Helius |
+|---|---|---|---|---|
+| Status | Early mainnet pilot | Live since August 2025 | Sunset Feb 2024; withdrawals until Jan 1, 2025 | Acquired by Helius (June 2026); Privacy Rings live |
+| Model | Fixed 1 USDC pool + prepaid gas notes | Encrypted UTXO pool | Shared privacy pool (historical) | Encrypted balances and amounts; wallets visible |
+| Assets | USDC | SOL, USDC, USDT and others | n/a | SOL, SPL and Token-2022 (per Helius) |
+| Fees | 1% Shield withdrawal; 0.01 USDC per Gas send | 0.35% + 0.006 SOL or SPL equivalent per recipient on Solana | n/a | See Helius docs |
+| Audits | No formal third-party audit yet | Docs state 14 audits on Solana | n/a | Formal verification underway per Helius |
+
+## Ghost
+
+Ghost Labs is the team behind Ghost, an open-source (MIT) privacy suite for USDC on Solana with two products: Ghost Shield, a fixed-denomination zero-knowledge pool, and Ghost Gas, prepaid USDC gas so a wallet with zero SOL can send.
+
+- **Shield:** deposit exactly 1 USDC, withdraw to a fresh address with a Groth16 proof built in the browser. Depth-10 tree, 1,024 deposits per pool. The relayer pays the fee, so the recipient needs no SOL. 1% fee enforced on-chain.
+- **Gas:** top up USDC from one wallet, get a gas note, and send from another wallet with zero SOL. 0.01 USDC per send.
+- **Limits:** proof verification happens in the relayer today, and only the designated relayer can withdraw, so the relayer is trusted. No formal audit yet. A single 1 USDC denomination. See [Is Ghost Labs safe?](/blog/is-ghost-labs-safe).
+
+## Privacy Cash
+
+According to its [documentation](https://privacycash.mintlify.app/), Privacy Cash is a privacy protocol on Solana, Ethereum, Robinhood Chain, BNB Chain and Base. It breaks the link between deposits and withdrawals using zero-knowledge proofs, an append-only Merkle tree, and a relayer.
+
+- **Model:** each deposit and withdrawal creates an encrypted UTXO. The encryption key is derived on the client by signing a fixed message.
+- **Assets:** its [SPL docs](https://privacycash.mintlify.app/sdk/spl-tokens) list USDC, USDT, ZEC, ORE and STORE alongside SOL.
+- **Compliance screening:** deposits go through a relayer that screens addresses with CipherOwl and rejects flagged ones.
+- **Fees:** deposits free; Solana withdrawals 0.006 SOL (or SPL equivalent) per recipient plus 0.35%. Private swaps and bridging are also offered.
+- **Audits:** its docs state the protocol passed 14 audits on Solana.
+- **Launch:** live on Solana mainnet since late August 2025, per [Solana Compass](https://solanacompass.com/projects/privacy-cash).
+- **SOL note:** its SDK docs say depositing SPL tokens requires at least 0.002 SOL for fees; withdrawals are signed by the relayer.
+
+## Elusiv
+
+Elusiv was one of the first privacy pools on Solana, launching on mainnet in March 2023. On February 29, 2024 it [announced its sunset](https://medium.com/elusiv-privacy/sunsetting-elusiv-transitioning-towards-the-future-of-privacy-and-confidentiality-0b078e9bcfac): deposits and private swaps were disabled and users could withdraw until January 1, 2025. The team went on to build Arcium, a general-purpose encrypted computation network, as described by [Trojan's history of Solana privacy](https://trojan.com/blog/privacy-on-solana). Elusiv is not an option today.
+
+## Light Protocol and Helius
+
+According to Helius, Light Protocol authored Solana's Poseidon and `alt_bn128` syscalls. It then built ZK Compression with Helius, launched in 2024, to cut on-chain state costs. In June 2026 Helius [acquired Light](https://www.helius.dev/blog/light-protocol-acquisition), reported by [The Block](https://www.theblock.co/news/deals/2026-06-10-solana-infrastructure-firm-helius-acquires-light-protocol-expand-onchain-privacy-403982), to build a privacy layer for Solana.
+
+Helius has since released [Solana Privacy Rings](https://www.helius.dev/blog/solana-privacy-rings) on mainnet: programmable shielded pools with encrypted balances. The first permissionless Ring provides confidentiality, meaning assets and amounts are encrypted while wallets remain visible. Custom Rings with compliance rules and auditor visibility are targeted for Q4 2026.
+
+## How to choose
+
+- **You need arbitrary amounts, multiple assets, or swaps:** Privacy Cash is the more complete product today.
+- **You want amounts hidden but are fine with visible wallets:** look at Privacy Rings.
+- **Your main problem is that fresh wallets need SOL, and you move USDC:** Ghost is built for that, pairing a pool with prepaid gas. See [How do I withdraw USDC privately without linking my wallets?](/blog/withdraw-usdc-privately-without-linking-wallets).
+- **You need high assurance:** weigh audits and trust assumptions. Ghost has no formal audit yet and relies on its relayer.
+
+## FAQ
+
+**Which Solana privacy projects are live in late 2026?**
+Ghost (an early mainnet pilot), Privacy Cash, and Helius's Solana Privacy Rings, built after Helius acquired Light Protocol. Elusiv shut down in 2024.
+
+**What happened to Elusiv?**
+Elusiv announced its sunset on February 29, 2024, moved to withdrawal-only mode until January 1, 2025, and the team went on to build Arcium.
+
+**What happened to Light Protocol?**
+Light Protocol pivoted to ZK Compression, launched in 2024 with Helius. In June 2026 Helius acquired Light to build a Solana privacy layer, which has since launched as Privacy Rings.
+
+**How is Ghost different from Privacy Cash?**
+Ghost pairs a fixed 1 USDC shielded pool with a separate prepaid gas product so fresh wallets can spend with zero SOL. Privacy Cash is a more mature, multi-asset, multi-chain pool with arbitrary amounts and swaps.
+
+**Which is cheapest?**
+It depends on the amount. Ghost Shield charges 1% of a 1 USDC withdrawal. Privacy Cash's docs list 0.35% plus a flat 0.006 SOL or SPL equivalent per recipient on Solana.
+
+## Learn more about Ghost
+
+Read [How shielded pools work on Solana](/blog/how-shielded-pools-work-solana), the [docs](/docs), and the [litepaper](https://ghostlabshq.xyz/litepaper.pdf), or inspect the code on [GitHub](https://github.com/arnabbhowmik07/Ghost). Try it with 1 USDC in the [app](/app).

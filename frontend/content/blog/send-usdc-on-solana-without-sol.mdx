@@ -1,0 +1,95 @@
+---
+title: "How do I send USDC on Solana without SOL?"
+description: "You can send USDC from a wallet with zero SOL if someone else pays the network fee. Here is how fee sponsorship works and how Ghost Gas does it."
+slug: "send-usdc-on-solana-without-sol"
+date: "2026-11-10"
+author: "Ghost Labs"
+tags: ["solana", "usdc", "gasless", "ghost-gas", "fee-sponsorship"]
+canonical: "https://ghostlabshq.xyz/blog/send-usdc-on-solana-without-sol"
+faq:
+  - q: "Can I send USDC on Solana if my wallet has 0 SOL?"
+    a: "Yes, as long as another account pays the network fee as the transaction's fee payer. Your wallet still signs as the owner of the USDC."
+  - q: "What does Ghost Gas charge per send?"
+    a: "The default is a flat 0.01 USDC debited from your gas note per sponsored send. The amount you send to the recipient is not reduced."
+  - q: "Do my tokens pass through Ghost?"
+    a: "No. On a normal Ghost Gas send, USDC moves directly from your wallet to the recipient. Ghost only pays the SOL fee and debits the note."
+  - q: "What happens if I lose my gas note?"
+    a: "A gas note is a bearer voucher. Anyone holding it can spend the remaining credit, and Ghost cannot recover a lost note."
+  - q: "Is a Ghost Gas send private?"
+    a: "Partly. It avoids a public SOL top-up that links your wallets, but the USDC transfer itself is still visible on an explorer. For unlinking a payment, use Ghost Shield."
+---
+
+# How do I send USDC on Solana without SOL?
+
+You can send USDC from a wallet that holds zero SOL if a different account pays the network fee for you. Solana lets any signer be the transaction's fee payer, so a relayer can cover the SOL while your wallet signs only as the owner of the USDC.
+
+> **Short answer:** A wallet with 0 SOL cannot pay its own fee, but it can still sign a USDC transfer that someone else pays for. Ghost Gas does this with prepaid USDC credit: you top up once from any wallet, get a gas note, and Ghost's relayer pays the SOL on each send while debiting a flat 0.01 USDC from the note.
+
+## Why a USDC-only wallet gets stuck
+
+Every Solana transaction pays a fee in SOL. The [Solana docs](https://solana.com/developers/docs/core/fees) describe a base fee of 5,000 lamports per signature, paid by the fee payer, which is the first signer on the transaction. If the only signer is your wallet and it holds no SOL, the transaction is rejected before it runs.
+
+That is why a wallet that received USDC from an exchange, a payroll run, or a private withdrawal can look "frozen". The USDC is there. The wallet just has nothing to pay the fee with. We cover the mechanics in more depth in [Why does my Solana wallet need SOL to send tokens?](/blog/why-solana-wallet-needs-sol).
+
+## The usual fix, and why it leaks
+
+The common workaround is to send a little SOL to the stuck wallet from a main wallet. It works, but that SOL transfer is public. It names the funder, the new wallet, and the time, and anyone can see it later. If you wanted the second wallet to stay separate from the first, the top-up undoes that. We explain this in [How funding a wallet with SOL links your wallets on-chain](/blog/how-sol-funding-links-wallets).
+
+## The other fix: let someone else be the fee payer
+
+Solana has native [fee sponsorship](https://solana.com/developers/cookbook/transactions/fee-sponsorship). A transaction can list a different account as `feePayer`. That account signs and pays the SOL. Your wallet signs too, because it owns the USDC being moved. The token program checks your signature, so the fee payer cannot move your tokens on its own.
+
+This is the base for every "gasless" USDC flow on Solana. The differences between products are mostly about who runs the fee payer and how they get paid back. See [What is a gasless transaction on Solana?](/blog/gasless-transactions-solana-fee-sponsorship) for the general pattern.
+
+## How Ghost Gas does it
+
+Ghost Labs is the team behind Ghost, an open-source privacy suite for USDC on Solana with two products: Ghost Gas (prepaid USDC gas so a wallet with 0 SOL can send) and Ghost Shield (a zero-knowledge pool that unlinks a withdrawal from its deposit).
+
+Ghost Gas splits the job across two wallets:
+
+1. **X1, the funding wallet, tops up.** It sends USDC (or another allowlisted token) to the Ghost treasury with a memo that binds the deposit to a fresh note commitment. The relayer verifies the transfer and issues a gas note in the form `ghost-gas:v1:...`.
+2. **X2, the spending wallet, signs.** It can hold zero SOL. You paste the note, pick the token, recipient, and amount, and sign.
+3. **Ghost's relayer pays.** It builds the transaction with itself as fee payer, checks that only allowed instructions are present, debits 0.01 USDC from the note, co-signs, and broadcasts. If the broadcast fails, the debit is refunded.
+
+The USDC goes from X2 straight to the recipient. It does not pass through Ghost. X1 never sends SOL to X2. You can try it in the app at [/app](/app), and the step-by-step flow is in [How it works](/docs/how-it-works).
+
+## What it costs
+
+- **Per send:** a flat 0.01 USDC from the gas note by default. The amount the recipient gets is not reduced.
+- **Top-ups:** the code applies a 1% protocol fee to credited value by default. A 5 USDC top-up leaves 4.95 USDC of credit, enough for 495 sponsored sends.
+- **Non-USDC top-ups:** priced with a Jupiter quote, with a 2% haircut for price and swap risk.
+
+Full details are in [Ghost Labs fees explained](/blog/ghost-labs-fees-explained) and the [fees docs](/docs/fees).
+
+## Things to know before you rely on it
+
+- **The gas note is a bearer secret.** Anyone with the string can spend the remaining credit. Store it like a password. Ghost cannot recover it.
+- **Credit balances live in the relayer's ledger, not on-chain.** That is stated plainly in the [trust model](/docs/trust). Start small.
+- **Ghost Gas is not a mixer.** The USDC transfer is still visible on an explorer. What it removes is the SOL top-up that would have named who funded the wallet. To unlink a payment from its source, use Ghost Shield, covered in [How do I make a private USDC transfer on Solana?](/blog/private-usdc-transfer-solana).
+- **Rate limits apply.** The relayer limits sponsored sends per sender and per IP (30 per hour by default in the code).
+- **Ghost is an early mainnet pilot** and has not completed a formal third-party security audit, per our [risk disclosure](/risk).
+
+## Other ways to send USDC without SOL
+
+Ghost is not the only option. Some wallets deduct the network fee from the token you send, and developers can run a fee relayer such as Solana Foundation's Kora. We compare these in [Best ways to pay gas in USDC on Solana in 2026](/blog/best-ways-to-pay-gas-in-usdc-solana-2026).
+
+## FAQ
+
+**Can I send USDC on Solana if my wallet has 0 SOL?**
+Yes, as long as another account pays the network fee as the transaction's fee payer. Your wallet still signs as the owner of the USDC.
+
+**What does Ghost Gas charge per send?**
+The default is a flat 0.01 USDC debited from your gas note per sponsored send. The amount you send to the recipient is not reduced.
+
+**Do my tokens pass through Ghost?**
+No. On a normal Ghost Gas send, USDC moves directly from your wallet to the recipient. Ghost only pays the SOL fee and debits the note.
+
+**What happens if I lose my gas note?**
+A gas note is a bearer voucher. Anyone holding it can spend the remaining credit, and Ghost cannot recover a lost note.
+
+**Is a Ghost Gas send private?**
+Partly. It avoids a public SOL top-up that links your wallets, but the USDC transfer itself is still visible on an explorer. For unlinking a payment, use Ghost Shield.
+
+## Try it
+
+Top up a small amount at [/app/credits](/app/credits), then send from a wallet with zero SOL at [/app/send](/app/send). The code is open source under MIT on [GitHub](https://github.com/arnabbhowmik07/Ghost), and the [docs](/docs) explain each step.

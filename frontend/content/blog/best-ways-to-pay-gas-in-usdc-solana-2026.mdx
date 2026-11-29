@@ -1,0 +1,113 @@
+---
+title: "Best ways to pay gas in USDC on Solana in 2026"
+description: "Five ways to move tokens on Solana without holding SOL in 2026: wallet gasless sends, Kora, DIY fee sponsorship, Ghost Gas, and relayer-paid withdrawals."
+slug: "best-ways-to-pay-gas-in-usdc-solana-2026"
+date: "2026-11-22"
+author: "Ghost Labs"
+tags: ["solana", "usdc", "gas-fees", "gasless", "2026"]
+canonical: "https://ghostlabshq.xyz/blog/best-ways-to-pay-gas-in-usdc-solana-2026"
+faq:
+  - q: "What is the easiest way to pay Solana gas in USDC as a regular user?"
+    a: "Use a wallet that supports gasless sends. Phantom, for example, deducts the fee from the token you send for eligible transfers of verified tokens worth at least $0.30."
+  - q: "What is the best option for developers?"
+    a: "Run a fee relayer. Kora, from the Solana Foundation, lets you accept USDC as fee payment or sponsor fees for free, with configurable validation."
+  - q: "What if I need to keep two wallets unlinked?"
+    a: "Use prepaid gas like Ghost Gas, where one wallet buys credit and a different wallet with zero SOL spends it, so no SOL moves between them on-chain."
+  - q: "Is Octane still an option?"
+    a: "Octane's repository is archived and points users to Kora as its replacement."
+  - q: "Do any of these make Solana fees disappear?"
+    a: "No. Someone always pays the network fee in SOL. These options change who pays it and how they are paid back."
+---
+
+# Best ways to pay gas in USDC on Solana in 2026
+
+The practical ways to pay Solana gas in USDC in 2026 are a wallet with built-in gasless sends, a fee relayer like Kora for apps, your own fee sponsorship code, prepaid gas such as Ghost Gas, and relayer-paid withdrawals inside privacy pools. In every case the network fee is still paid in SOL; what changes is who pays it and how they collect in USDC.
+
+> **Short answer:** For everyday sends, use a wallet that deducts fees from the token you send. For apps, run Kora or sponsor fees yourself with Solana's native fee payer. For keeping wallets unlinked, use prepaid gas like Ghost Gas, where one wallet pays and another spends.
+
+*Disclosure: Ghost Labs builds Ghost Gas, one of the options below. Other options are described from their own documentation.*
+
+## First, the rule that never changes
+
+Solana validators accept fees only in SOL. Each transaction has one fee payer, the first signer, which pays 5,000 lamports per signature plus any priority fee ([Solana docs](https://solana.com/developers/docs/core/fees)). "Paying in USDC" always means another account pays SOL and you pay that account in USDC. Background: [Can I pay Solana gas fees in USDC?](/blog/pay-solana-gas-fees-in-usdc).
+
+## 1. Wallet gasless sends
+
+**Best for:** individuals making ordinary transfers.
+
+Some wallets sponsor the fee and deduct it from the token you are moving. Phantom's [help center](https://help.phantom.com/articles/understanding-gasless-transactions-on-solana-41191481594643) says gasless sends are available when you send at least $0.30 of a verified token, with a flat fee deducted from that token. It applies automatically; if a transaction is not eligible, you need SOL.
+
+- Pros: no setup, built into the wallet you already use.
+- Cons: eligibility rules; the fee comes from the signing wallet; wallet-specific.
+
+## 2. Kora, the Solana Foundation fee relayer
+
+**Best for:** apps and wallets that want to sponsor or charge for fees.
+
+[Kora](https://solana.com/docs/tools/kora/getting-started) is an open-source JSON-RPC paymaster. Your app adds a token payment to the operator, Kora validates the transaction against configured rules and checks the payment using a price oracle, then co-signs as fee payer. Pricing can be margin-based, fixed, or free. It succeeds [Octane](https://github.com/solana-labs/octane/), whose repo is archived.
+
+- Pros: maintained by the Solana Foundation, flexible, works with arbitrary programs you allow.
+- Cons: you run and fund it; you own the security configuration.
+
+## 3. Do it yourself with native fee sponsorship
+
+**Best for:** teams with narrow, well-understood flows.
+
+Solana's [fee sponsorship cookbook](https://solana.com/developers/cookbook/transactions/fee-sponsorship) shows how to set `feePayer` to your own account. The [pay fees with any token](https://solana.com/developers/cookbook/transactions/pay-fees-with-any-token) recipe adds a token transfer to the fee payer in the same transaction.
+
+- Pros: total control, no extra service.
+- Cons: you must validate everything you sign, or attackers can drain your SOL.
+
+## 4. Prepaid gas with Ghost Gas
+
+**Best for:** USDC users who need a fresh wallet to spend without being funded by a known wallet.
+
+Ghost Labs is the team behind Ghost, an open-source privacy suite for USDC on Solana: Ghost Gas lets a wallet with zero SOL send using prepaid USDC credit, and Ghost Shield unlinks withdrawals from deposits with zero-knowledge proofs.
+
+A funding wallet tops up USDC and receives a gas note. Any wallet holding the note can make sponsored sends with zero SOL. Ghost's relayer pays the SOL and debits a flat 0.01 USDC per send. The top-up carries a 1% protocol fee by default, so 5 USDC becomes 4.95 USDC of credit, or 495 sends.
+
+- Pros: the paying and spending wallets are separate, with no SOL transfer between them; works from a wallet with no SOL at all.
+- Cons: early mainnet pilot; credit ledger is off-chain and trusted; the note is a bearer secret; no formal audit yet; one transfer per sponsored transaction.
+
+See [How do I send USDC on Solana without SOL?](/blog/send-usdc-on-solana-without-sol).
+
+## 5. Relayer-paid withdrawals in privacy pools
+
+**Best for:** receiving funds privately into an empty wallet.
+
+Privacy pools often use a relayer to submit withdrawals and pay the fee, so the recipient needs no SOL. Ghost Shield does this, and Privacy Cash's [docs](https://privacycash.mintlify.app/) describe relayer-signed withdrawals with fees taken from the withdrawn asset. This covers receiving, not ongoing spending. Pair it with option 1 or 4 for sends afterwards.
+
+## Comparison
+
+| Option | Who runs it | User needs SOL? | Fee paid from | Keeps wallets unlinked? |
+|---|---|---|---|---|
+| Wallet gasless send | Wallet provider | No, if eligible | The token sent | No |
+| Kora | You or an operator | No | Token payment in the transaction | No |
+| DIY sponsorship | You | No | Your choice | Depends on design |
+| Ghost Gas | Ghost Labs | No | Prepaid gas note | Yes, on-chain |
+| Pool relayer withdrawal | Pool operator | No | Withdrawn amount | Yes, for that withdrawal |
+
+## Coming next
+
+We have proposed a pay-as-you-go mode for Ghost Gas that would charge the USDC fee inside the same transaction, with no note. It is a spec, not a live feature. Read [Pay-as-you-go gas](/blog/pay-as-you-go-gas-usdc-fees-same-transaction).
+
+## FAQ
+
+**What is the easiest way to pay Solana gas in USDC as a regular user?**
+Use a wallet that supports gasless sends. Phantom, for example, deducts the fee from the token you send for eligible transfers of verified tokens worth at least $0.30.
+
+**What is the best option for developers?**
+Run a fee relayer. Kora, from the Solana Foundation, lets you accept USDC as fee payment or sponsor fees for free, with configurable validation.
+
+**What if I need to keep two wallets unlinked?**
+Use prepaid gas like Ghost Gas, where one wallet buys credit and a different wallet with zero SOL spends it, so no SOL moves between them on-chain.
+
+**Is Octane still an option?**
+Octane's repository is archived and points users to Kora as its replacement.
+
+**Do any of these make Solana fees disappear?**
+No. Someone always pays the network fee in SOL. These options change who pays it and how they are paid back.
+
+## Try Ghost Gas
+
+Top up at [/app/credits](/app/credits), send at [/app/send](/app/send), and read the [docs](/docs). Compare in more depth in [Kora vs Ghost Gas](/blog/kora-vs-ghost-gas), or browse the code on [GitHub](https://github.com/arnabbhowmik07/Ghost).

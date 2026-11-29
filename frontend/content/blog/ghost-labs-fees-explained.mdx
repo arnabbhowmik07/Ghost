@@ -1,0 +1,112 @@
+---
+title: "Ghost Labs fees explained"
+description: "Every Ghost fee in one place: 0.01 USDC per Gas send, 1% on Gas top-ups, a 2% haircut on non-USDC top-ups, and 1% on Shield withdrawals, with examples."
+slug: "ghost-labs-fees-explained"
+date: "2026-11-25"
+author: "Ghost Labs"
+tags: ["ghost-labs", "fees", "ghost-gas", "ghost-shield", "usdc"]
+canonical: "https://ghostlabshq.xyz/blog/ghost-labs-fees-explained"
+faq:
+  - q: "How much does a Ghost Gas send cost?"
+    a: "A flat 0.01 USDC debited from your gas note per sponsored send, by default. Ghost's relayer pays the actual SOL network fee."
+  - q: "Is there a fee to top up Gas credit?"
+    a: "Yes. The code applies a 1% protocol fee to the credited value by default. A 5 USDC top-up leaves 4.95 USDC of credit."
+  - q: "What does a Shield withdrawal cost?"
+    a: "1% of the 1 USDC denomination, enforced on-chain. The recipient gets 0.99 USDC and 0.01 USDC goes to the treasury."
+  - q: "Why is there a haircut on non-USDC top-ups?"
+    a: "Non-USDC tokens are priced with a Jupiter quote. A 2% haircut covers price movement and swap risk, so credited USDC is slightly below the quote."
+  - q: "Can the fees change?"
+    a: "Yes. The Shield fee can be changed by the pool authority up to a hard cap of 10%. Gas fees are relayer settings. Check the docs and app for current values."
+---
+
+# Ghost Labs fees explained
+
+Ghost charges a flat 0.01 USDC per sponsored Gas send, a 1% protocol fee on Gas top-ups, a 2% pricing haircut on top-ups made in tokens other than USDC, and a 1% fee on Shield withdrawals, which is 0.01 USDC on the 1 USDC denomination. Ghost's relayer pays the SOL network fees for sponsored sends and withdrawals.
+
+> **Short answer:** Gas: top up 5 USDC, keep 4.95 USDC of credit after the 1% fee, and spend 0.01 USDC per send, which is 495 sends. Shield: deposit 1 USDC, withdraw 0.99 USDC, with 0.01 USDC to the treasury. These are the defaults in the open-source code and docs.
+
+## The fee table
+
+Ghost Labs is the team behind Ghost, an open-source privacy suite for USDC on Solana: Ghost Gas is prepaid USDC gas so a wallet with zero SOL can send, and Ghost Shield is a fixed 1 USDC zero-knowledge pool.
+
+| Fee | Default | Where it is enforced | Paid to |
+|---|---|---|---|
+| Gas, per sponsored send | 0.01 USDC | Relayer ledger | Gas treasury |
+| Gas, top-up protocol fee | 1% of credited value | Relayer ledger | Gas treasury |
+| Gas, non-USDC haircut | 2% below the Jupiter quote | Relayer | Covers price and swap risk |
+| Shield, withdrawal | 1% of 1 USDC = 0.01 USDC | On-chain, `ghost_pool` | Pool treasury |
+
+Sources: the [fees docs](/docs/fees), the [litepaper](https://ghostlabshq.xyz/litepaper.pdf), and `docs/REVENUE.md` in the [repo](https://github.com/arnabbhowmik07/Ghost).
+
+## Ghost Gas fees
+
+### Top-ups
+
+When you top up with USDC, the relayer credits the deposit amount minus the 1% protocol fee:
+
+- Deposit 5 USDC. Protocol fee: 0.05 USDC. Credit: 4.95 USDC.
+
+When you top up with another allowlisted token, the relayer prices it with a Jupiter quote, applies a 2% haircut, then the 1% fee:
+
+- SOL worth 2.00 USDC by the quote. After the 2% haircut: 1.96 USDC. After the 1% fee: 1.9404 USDC of credit, enough for 194 sends with a little left over.
+
+### Per send
+
+Each sponsored send debits 0.01 USDC from the note. The fee is taken from the note, not from the transfer, so if you send 10 USDC the recipient receives 10 USDC. If the broadcast fails, the debit is refunded.
+
+### What the relayer pays
+
+For each sponsored send, Ghost's relayer pays from its own SOL: the base fee of 5,000 lamports per signature, a priority fee capped at 200 lamports, and, if the recipient has no USDC account, the refundable deposit to create it. See [What a USDC token account (ATA) is](/blog/usdc-token-account-ata-explained).
+
+## Ghost Shield fees
+
+The withdrawal fee is computed on-chain: fee equals the denomination times `fee_bps` divided by 10,000, rounded down. With `fee_bps` at 100:
+
+- Deposit: 1 USDC.
+- Withdrawal: 0.99 USDC to the recipient, 0.01 USDC to the treasury, in the same transaction.
+
+The pool authority can change `fee_bps` with `set_fee_bps`, but the program enforces a hard cap of 1,000 basis points (10%), and every change emits an event. The relayer pays the SOL fee for withdrawals, so the recipient needs no SOL.
+
+## How Ghost compares
+
+Comparisons depend on amount and asset, so treat these as rough:
+
+- **Privacy Cash** lists Solana withdrawals at 0.35% plus 0.006 SOL (or SPL equivalent) per recipient, with free deposits, per its [docs](https://privacycash.mintlify.app/). On larger amounts its percentage is lower than Ghost's 1%.
+- **Phantom** gasless sends take a flat fee from the token sent on eligible transfers, per its [help center](https://help.phantom.com/articles/understanding-gasless-transactions-on-solana-41191481594643).
+- **Kora** operators set their own pricing: margin, fixed, or free.
+
+More in [Best ways to pay gas in USDC on Solana in 2026](/blog/best-ways-to-pay-gas-in-usdc-solana-2026).
+
+## Known gaps we are working on
+
+- **New recipient accounts.** The flat 0.01 USDC Gas fee does not cover the deposit for creating a recipient's USDC account, and the same is true of Shield withdrawals to new addresses. A rent-aware surcharge is on the roadmap, not live.
+- **Treasury custody.** A multisig treasury is planned and recommended in our docs.
+
+## Fees we have proposed, not launched
+
+Our pay-as-you-go spec would charge a gas fee inside the same transaction: cost plus a 10% margin, with a 0.01 USDC minimum, and suggests no 1% protocol fee for that mode. It is a proposal. See [Pay-as-you-go gas](/blog/pay-as-you-go-gas-usdc-fees-same-transaction).
+
+## Where fees go
+
+Shield fees go to the pool treasury. Gas protocol and usage fees go to the Gas treasury. Our [stake page](/stake) describes a plan for stakers to share protocol fees after a token launch; staking is not live.
+
+## FAQ
+
+**How much does a Ghost Gas send cost?**
+A flat 0.01 USDC debited from your gas note per sponsored send, by default. Ghost's relayer pays the actual SOL network fee.
+
+**Is there a fee to top up Gas credit?**
+Yes. The code applies a 1% protocol fee to the credited value by default. A 5 USDC top-up leaves 4.95 USDC of credit.
+
+**What does a Shield withdrawal cost?**
+1% of the 1 USDC denomination, enforced on-chain. The recipient gets 0.99 USDC and 0.01 USDC goes to the treasury.
+
+**Why is there a haircut on non-USDC top-ups?**
+Non-USDC tokens are priced with a Jupiter quote. A 2% haircut covers price movement and swap risk, so credited USDC is slightly below the quote.
+
+**Can the fees change?**
+Yes. The Shield fee can be changed by the pool authority up to a hard cap of 10%. Gas fees are relayer settings. Check the docs and app for current values.
+
+## Check current values
+
+The relayer publishes its live Gas settings, including the protocol fee, at `/v1/gas/config`, and the app shows a quote before you top up at [/app/credits](/app/credits). Read the [fees docs](/docs/fees) for details.

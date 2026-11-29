@@ -1,0 +1,103 @@
+---
+title: "Is there Tornado Cash on Solana? Private transfer options explained"
+description: "Tornado Cash is an Ethereum-family protocol with no official Solana deployment. Here is its legal history and the privacy tools that exist on Solana."
+slug: "tornado-cash-on-solana-private-transfer-options"
+date: "2026-11-23"
+author: "Ghost Labs"
+tags: ["solana", "privacy", "tornado-cash", "compliance", "comparison"]
+canonical: "https://ghostlabshq.xyz/blog/tornado-cash-on-solana-private-transfer-options"
+faq:
+  - q: "Is Tornado Cash available on Solana?"
+    a: "No. Tornado Cash is built for Ethereum and other EVM chains. Be cautious of anything claiming to be Tornado Cash on Solana."
+  - q: "Is Tornado Cash still sanctioned?"
+    a: "No. The US Treasury's OFAC removed Tornado Cash from its sanctions list on March 21, 2025, after a November 2024 Fifth Circuit ruling. Other legal matters around its developers continued."
+  - q: "What privacy tools exist on Solana?"
+    a: "Privacy Cash, Helius's Solana Privacy Rings, and Ghost are live options. Elusiv, an earlier pool, shut down in 2024."
+  - q: "Is using a privacy tool legal?"
+    a: "It depends on where you live and what you do. Privacy has legitimate uses, but laws vary and you are responsible for your own compliance."
+  - q: "How is Ghost different from Tornado Cash?"
+    a: "Ghost runs on Solana, uses USDC, has a program with an admin authority, relies on a designated relayer, and pairs its pool with a prepaid gas product."
+---
+
+# Is there Tornado Cash on Solana? Private transfer options explained
+
+No, there is no Tornado Cash on Solana: Tornado Cash is a set of smart contracts for Ethereum and other EVM-compatible chains, and it has no official Solana deployment. Solana has its own privacy tools, including Privacy Cash, Helius's Solana Privacy Rings, and Ghost, each with a different design and trust model.
+
+> **Short answer:** Tornado Cash is EVM-only. On Solana, the live options in late 2026 are Privacy Cash (a multi-asset privacy pool), Solana Privacy Rings from Helius (encrypted balances and amounts), and Ghost (a 1 USDC shielded pool plus prepaid gas). Treat any "Tornado Cash on Solana" as unofficial. Privacy tools have legitimate uses, and you are responsible for following the law where you live.
+
+*Disclosure: Ghost Labs builds Ghost. This post is informational, not legal advice.*
+
+## What Tornado Cash is
+
+Tornado Cash is a privacy protocol on Ethereum. Users deposit fixed amounts into immutable smart contracts and later withdraw to a different address with a zero-knowledge proof, so deposits and withdrawals are hard to link. Much of the shielded-pool design used across the industry, including fixed denominations, commitments, and nullifiers, became widely known through it.
+
+## Its legal history, briefly
+
+- **2022:** the US Treasury's Office of Foreign Assets Control (OFAC) sanctioned Tornado Cash, saying it had helped launder proceeds of cybercrime, including funds stolen by North Korea's Lazarus Group, according to [Reuters](https://www.reuters.com/business/finance/us-scraps-sanctions-tornado-cash-crypto-mixer-accused-laundering-north-korea-2025-03-21/).
+- **November 2024:** in Van Loon v. Treasury, the Fifth Circuit ruled that OFAC could not sanction Tornado Cash's immutable smart contracts, as [CoinDesk](https://www.coindesk.com/policy/2025/04/05/why-ofac-delisted-tornado-cash) explains.
+- **March 21, 2025:** Treasury [removed Tornado Cash](https://home.treasury.gov/news/press-releases/sb0057) from the sanctions list, while saying it remained concerned about North Korean hacking and laundering.
+- **August 2025:** a jury convicted developer Roman Storm of conspiring to operate an unlicensed money transmitting business and did not reach a verdict on money laundering and sanctions charges, per [CoinDesk](https://www.coindesk.com/policy/2025/08/06/roman-storm-guilty-of-unlicensed-money-transmitting-conspiracy-in-partial-verdict).
+
+The takeaway is not that privacy is illegal. It is that regulators take misuse seriously, and the rules are still evolving.
+
+## Privacy options on Solana
+
+### Privacy Cash
+
+Per its [docs](https://privacycash.mintlify.app/), Privacy Cash is a privacy protocol on Solana and several EVM chains that breaks deposit-withdrawal links with ZK proofs, a Merkle tree, and a relayer. It supports SOL, USDC, USDT and other tokens, offers private swaps and bridging, and screens deposit addresses through CipherOwl, rejecting flagged ones.
+
+### Solana Privacy Rings (Helius)
+
+After acquiring Light Protocol in 2026, Helius released [Solana Privacy Rings](https://www.helius.dev/blog/solana-privacy-rings): shielded pools with encrypted balances. The first Ring encrypts assets and amounts while wallets remain visible. Custom Rings with compliance rules and auditor visibility are targeted for Q4 2026.
+
+### Ghost
+
+Ghost Labs is the team behind Ghost, an open-source privacy suite for USDC on Solana: Ghost Shield, a fixed 1 USDC zero-knowledge pool, and Ghost Gas, prepaid USDC gas so a wallet with zero SOL can send without a public SOL top-up.
+
+How Ghost differs from Tornado Cash's model:
+
+- **Chain and asset:** Solana and USDC only.
+- **Not immutable:** the `ghost_pool` program has an authority that can change the relayer and the fee, capped at 10%.
+- **Relayer-gated:** only the designated relayer can submit withdrawals, and it verifies proofs today. That is a trust assumption, stated in our [risk disclosure](/risk).
+- **Gas is not a mixer:** Ghost Gas sponsors ordinary, visible USDC transfers. It removes the SOL funding link, nothing more.
+- **Compliance on the roadmap:** association-set proofs, which let users show their funds are not from a flagged set, are listed as a later item. They are not built yet.
+
+### Elusiv (historical)
+
+Elusiv was an earlier Solana privacy pool. It [announced its sunset](https://medium.com/elusiv-privacy/sunsetting-elusiv-transitioning-towards-the-future-of-privacy-and-confidentiality-0b078e9bcfac) in February 2024 and allowed withdrawals until January 1, 2025.
+
+For a deeper side-by-side, see [Ghost vs Privacy Cash vs Elusiv vs Light Protocol](/blog/ghost-vs-privacy-cash-vs-elusiv-vs-light-protocol).
+
+## Legitimate reasons to want privacy
+
+- Keeping salaries and contractor payments confidential.
+- Not exposing a business's suppliers, margins, or treasury moves.
+- Personal safety: not advertising your balance to anyone with an explorer.
+- Separating personal and work wallets.
+
+Ghost's [risk disclosure](/risk) states that privacy tools face evolving regulation, local laws may restrict use or require reporting, and users are responsible for their own compliance.
+
+## Be careful with imitations
+
+Scammers use famous names. Anything claiming to be "Tornado Cash on Solana" is not the original project. The same goes for Ghost: our official site is [ghostlabshq.xyz](https://ghostlabshq.xyz) and our code is at [github.com/arnabbhowmik07/Ghost](https://github.com/arnabbhowmik07/Ghost). Ghost has not launched an official token.
+
+## FAQ
+
+**Is Tornado Cash available on Solana?**
+No. Tornado Cash is built for Ethereum and other EVM chains. Be cautious of anything claiming to be Tornado Cash on Solana.
+
+**Is Tornado Cash still sanctioned?**
+No. The US Treasury's OFAC removed Tornado Cash from its sanctions list on March 21, 2025, after a November 2024 Fifth Circuit ruling. Other legal matters around its developers continued.
+
+**What privacy tools exist on Solana?**
+Privacy Cash, Helius's Solana Privacy Rings, and Ghost are live options. Elusiv, an earlier pool, shut down in 2024.
+
+**Is using a privacy tool legal?**
+It depends on where you live and what you do. Privacy has legitimate uses, but laws vary and you are responsible for your own compliance.
+
+**How is Ghost different from Tornado Cash?**
+Ghost runs on Solana, uses USDC, has a program with an admin authority, relies on a designated relayer, and pairs its pool with a prepaid gas product.
+
+## Learn more
+
+Read [How shielded pools work on Solana](/blog/how-shielded-pools-work-solana) and [Is Ghost Labs safe?](/blog/is-ghost-labs-safe), then explore the [docs](/docs).
