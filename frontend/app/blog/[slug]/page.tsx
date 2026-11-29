@@ -1,0 +1,112 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { BlogMarkdown } from "@/components/blog/BlogMarkdown";
+import { Nav } from "@/components/landing/Nav";
+import { SiteFooter } from "@/components/site-footer";
+import { JsonLd } from "@/components/json-ld";
+import { getAllPostSlugs, getPostBySlug } from "@/lib/blog";
+import { SITE_URL } from "@/lib/links";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export function generateStaticParams() {
+  return getAllPostSlugs().map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const post = getPostBySlug(slug);
+  if (!post) return { title: "Blog" };
+
+  const url = post.canonical ?? `${SITE_URL}/blog/${post.slug}`;
+  return {
+    title: post.title,
+    description: post.description,
+    alternates: { canonical: `/blog/${post.slug}` },
+    openGraph: {
+      title: post.title,
+      description: post.description,
+      url,
+      type: "article",
+      publishedTime: post.date,
+    },
+  };
+}
+
+export default async function BlogPostPage({ params }: Props) {
+  const { slug } = await params;
+  const post = getPostBySlug(slug);
+  if (!post) notFound();
+
+  const url = post.canonical ?? `${SITE_URL}/blog/${post.slug}`;
+
+  return (
+    <div className="landing-root min-h-screen bg-cream text-ink">
+      <a id="top" />
+      <Nav />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BlogPosting",
+              headline: post.title,
+              description: post.description,
+              datePublished: post.date,
+              author: {
+                "@type": "Organization",
+                name: post.author,
+                url: SITE_URL,
+              },
+              mainEntityOfPage: url,
+              keywords: post.tags.join(", "),
+            },
+            ...(post.faq?.length
+              ? [
+                  {
+                    "@type": "FAQPage",
+                    mainEntity: post.faq.map((item) => ({
+                      "@type": "Question",
+                      name: item.q,
+                      acceptedAnswer: {
+                        "@type": "Answer",
+                        text: item.a,
+                      },
+                    })),
+                  },
+                ]
+              : []),
+          ],
+        }}
+      />
+
+      <main>
+        <article className="gutter pb-16 pt-28 md:pb-24 md:pt-36">
+          <div className="mx-auto max-w-[720px]">
+            <Link
+              href="/blog"
+              className="t-14 text-ink/50 transition-colors hover:text-ink"
+            >
+              ← Blog
+            </Link>
+            <header className="mt-8 border-b border-ink/10 pb-10">
+              <time
+                dateTime={post.date}
+                className="font-mono text-[12px] tracking-[0.04em] text-ink/45"
+              >
+                {post.date}
+              </time>
+              <p className="t-14 mt-3 text-ink/50">{post.author}</p>
+            </header>
+            <div className="mt-10">
+              <BlogMarkdown content={post.content} />
+            </div>
+          </div>
+        </article>
+      </main>
+
+      <SiteFooter />
+    </div>
+  );
+}

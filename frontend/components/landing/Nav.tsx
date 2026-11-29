@@ -7,9 +7,9 @@ import { TurnArrow, Wordmark } from "./marks";
 const links = [
   { href: "/#how", label: "How it works" },
   { href: "/#security", label: "Security" },
-  { href: "/#proof", label: "Proof" },
   { href: "/stake", label: "Stake" },
   { href: "/team", label: "Team" },
+  { href: "/blog", label: "Blog" },
   { href: "/docs", label: "Docs" },
 ];
 
