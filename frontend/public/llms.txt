@@ -10,7 +10,7 @@ Ghost (Ghost Labs) builds **Ghost Gas**: prepaid USDC fee credit so an alt walle
 - Network: Solana
 - Core idea: X1 prepays → gas note (`ghost-gas:v1:…`) → X2 signs with 0 SOL → Ghost pays SOL and debits a flat USDC fee from the note
 - Default fee: 0.01 USDC per sponsored send
-- Optional: Ghost Shield (private fixed-denomination USDC pool) - separate from Gas
+- Ghost Shield: live on Solana mainnet - private fixed-denomination USDC pool (separate from Gas)
 
 ## Why it exists
 

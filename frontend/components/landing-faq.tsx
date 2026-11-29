@@ -26,7 +26,11 @@ const items = [
   },
   {
     q: "Which network is this?",
-    a: "Solana. Program id 69gepJRrDXGgaKExaUHWmDjtLe4LHxTrNiGVzBGoTczR.",
+    a: "Solana mainnet. Shield pool program id 69gepJRrDXGgaKExaUHWmDjtLe4LHxTrNiGVzBGoTczR.",
+  },
+  {
+    q: "Is Ghost Shield live on mainnet?",
+    a: "Yes. Ghost Shield is live on Solana mainnet for fixed-denomination private USDC deposits and ZK withdraws.",
   },
 ];
 

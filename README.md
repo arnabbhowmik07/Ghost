@@ -19,7 +19,7 @@
 | **Ambassador form** | [Google Form](https://forms.gle/6WNNsDzP1eyA3vhf9) |
 | **License** | MIT |
 
-> **Gas-first on mainnet.** Ghost Shield (optional private USDC pool) stays off until the pool program is deployed. Gas does not need it.
+> **Mainnet.** Ghost Gas (prepaid fee credit) and Ghost Shield (private USDC pool) — Shield pool program id `69gepJRrDXGgaKExaUHWmDjtLe4LHxTrNiGVzBGoTczR`.
 
 ---
 
@@ -76,7 +76,7 @@ Ghost started as a weekend build: a ZK privacy suite on BNB Chain where a wallet
 
 The hard lesson from that build carried to Solana: **the fee asset is the anonymity set killer.** On Solana everyone needs SOL. The moment a primary wallet sends SOL to an alt so it can move tokens, the graph links them — before the “real” transfer even happens.
 
-So this repo ships **Ghost Gas first**: break that funding link with prepaid credit. Optional **Ghost Shield** (fixed 1 USDC private pool + ZK withdraw) remains in the codebase as a secondary path, ported from the BNB Ghost Privacy Suite lean MVP, and stays disabled on mainnet until the program is live.
+So this repo ships **Ghost Gas** to break that funding link with prepaid credit, plus **Ghost Shield** (fixed 1 USDC private pool + ZK withdraw) with the pool program live on Solana mainnet.
 
 Inspiration stack: paymasters / account abstraction on EVM, Solana feePayer patterns, Circom Groth16 pools, and the simple product rule that everyday UX should not require the user to understand ZK.
 
@@ -109,7 +109,7 @@ Existing answers are awkward: keep dust SOL everywhere, bridge through CEXes, us
 
 No SOL handoff from primary → alt. That link never has to exist.
 
-Secondary product: **Ghost Shield** — deposit fixed 1 USDC, keep a Ghost Note, ZK withdraw to a fresh address. Optional private on-ramp; not required for Gas.
+Also **Ghost Shield** — deposit fixed 1 USDC, keep a Ghost Note, ZK withdraw to a fresh address. Pool program deployed on mainnet.
 
 ---
 
@@ -218,7 +218,7 @@ Alt + gas note ── sign SPL TransferChecked ──► Recipient
 |---|---|
 | Top up | `POST /v1/gas/credits/deposit` · UI `/app/credits` |
 | Sponsor | `POST /v1/gas/prepare` + `/v1/gas/submit` (both need `gasNote`) · UI `/app/send` |
-| Shield (optional) | `/app/deposit`, `/app/withdraw`, `/app/notes` |
+| Shield (mainnet) | `/app/deposit`, `/app/withdraw`, `/app/notes` |
 
 ---
 
@@ -245,7 +245,7 @@ Alt + gas note ── sign SPL TransferChecked ──► Recipient
 - Debit reserve before broadcast
 - Rate limits (`GAS_MAX_PER_HOUR`)
 - Reown AppKit / WalletConnect (Phantom, Solflare, QR, …)
-- Optional Ghost Shield private pool (Devnet / local; off on mainnet by default)
+- Ghost Shield private pool (mainnet pool program deployed)
 - Docker Compose hosting for UI + relayer
 
 ---
@@ -279,7 +279,7 @@ See `deployments.json` for explorer links to deploy / deposit / withdraw txs.
 
 - Flat USDC fee per sponsored send (primary margin vs SOL paid)
 - Optional haircut on non-USDC deposits
-- Future: partner fee shares, higher-tier credit packs, Shield fees when enabled
+- Future: partner fee shares, higher-tier credit packs, Shield fee tiers
 
 Treasury USDC lands in the relayer-associated USDC ATA (or `GAS_TREASURY` override).
 
@@ -439,10 +439,10 @@ flowchart LR
 | Who pays SOL | Relayer key as `feePayer` |
 | Gas credit balance / debit | **Off-chain relayer ledger** |
 | Deposit replay / freshness | Relayer verification + reservations |
-| Shield nullifier (when on) | On-chain nullifier PDA |
+| Shield nullifier | On-chain nullifier PDA |
 | Shield Merkle / Groth16 (MVP) | Relayer-assisted; malicious relayer can drain vault |
 
-Gas is modular: it does not depend on Shield being deployed.
+Gas and Shield are separate products; either can be used independently.
 
 ---
 
@@ -462,12 +462,12 @@ Ghost can sit *beside* privacy pools: use Gas so the spending key never needs a 
 
 ## 13. Go to market
 
-1. **Ship Gas-first mainnet** with Shield off and tight allowlists.
+1. **Ship mainnet Gas** with tight allowlists alongside live Shield.
 2. **Content:** docs page + landing flow (primary tops up → alt signs → Ghost pays).
 3. **Distribution:** Solana wallet users, multi-account traders, builder Twitter / Telegram, hackathon demos.
 4. **Integrations:** wallet deeplinks, bot “send with note”, treasury credit packs.
 5. **Trust ladder:** publish addresses, open-source policy, start-small UX copy, later audits + on-chain credit hardening.
-6. **Shield** as optional private on-ramp once program + ops are ready.
+6. **Shield** as the private on-ramp on mainnet.
 
 ---
 
@@ -486,9 +486,9 @@ Costs: RPC, SOL for sponsorship, hosting, support. Margin = fee − SOL − ops 
 
 | Phase | Focus |
 |---|---|
-| **Now** | Gas-first mainnet, multi-asset deposits, hardened sponsor policy, public repo |
+| **Now** | Mainnet Gas + Shield, multi-asset deposits, hardened sponsor policy, public repo |
 | **Next** | On-chain or replicated credit commitments; clearer treasury / ops dashboards; partner embeds |
-| **Shield** | Deploy pool on mainnet when ready; turn `NEXT_PUBLIC_SHIELD_ENABLED=true`; on-chain Groth16 path |
+| **Shield** | Mainnet pool program live; `NEXT_PUBLIC_SHIELD_ENABLED=true`; on-chain Groth16 path |
 | **Later** | Audits, rate-limit / risk engines, mobile-friendly note backup UX, token (if/when) |
 
 ---
@@ -523,13 +523,13 @@ cp frontend/.env.local.example frontend/.env.local
 # NEXT_PUBLIC_USDC_MINT, NEXT_PUBLIC_PROGRAM_ID, NEXT_PUBLIC_RPC_URL
 # NEXT_PUBLIC_RELAYER_URL=http://127.0.0.1:3001
 # NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID from https://dashboard.reown.com
-# NEXT_PUBLIC_SHIELD_ENABLED=false for Gas-only
+# NEXT_PUBLIC_SHIELD_ENABLED=false for Gas host (Shield routes stay off in app)
 
 npm run relayer    # :3001  GET /health
 npm run frontend   # :3000
 ```
 
-**Mainnet host (Gas-first):**
+**Mainnet host:**
 
 ```bash
 cp .env.mainnet.example .env
@@ -596,7 +596,7 @@ Key Gas files: `sdk/src/gas-note.ts`, `relayer/src/gas-credits.ts`, `relayer/src
 - Deposits: freshness, ATA checks, pending-sig reservation, fail-closed mint allowlist.
 - Ledger writes use atomic rename; still back up `DATA_DIR`.
 - Jupiter pricing: oracle / liquidity / haircut risk on multi-asset deposits.
-- Shield MVP: **malicious relayer can drain the vault** (proof verification is relayer-gated in the lean path). Devnet / demo until hardened.
+- Shield: **malicious relayer can drain the vault** (proof verification is relayer-gated in the lean path).
 - `ALLOW_MOCK_PROOF=1` is ignored unless RPC is localhost.
 - Unaudited MVP. Start small. Report issues via GitHub.
 
@@ -614,7 +614,7 @@ Key Gas files: `sdk/src/gas-note.ts`, `relayer/src/gas-credits.ts`, `relayer/src
 |---|---|---|
 | **BNB Hack Bengaluru** | [Ghost Privacy Suite](https://github.com/Arnab-Afk/BNB) (BNB Chain: Groth16 + ERC-4337 paymaster, USDC gas) | **Winner** — [Arnab's write-up](https://www.linkedin.com/posts/bhowmikarnab_bnbhack-winner-bnbchain-activity-7434691733424218112-dP7q) · [teammate post](https://www.linkedin.com/posts/ishikabhoyar_bnbhack-winner-web3-activity-7434699512390017024-B6kw) |
 
-This Solana repo is the Gas-first continuation of that line of work.
+This Solana repo continues that line of work with Ghost Gas and Ghost Shield on mainnet.
 
 ---
 

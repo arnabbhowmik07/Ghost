@@ -44,9 +44,9 @@ No SOL moves from X1 to X2 for gas. That removes the funding-graph leak Gas is b
 - Not account abstraction on EVM
 - Not the same product as Ghost Shield
 
-## Ghost Shield (optional, secondary)
+## Ghost Shield
 
-Fixed-denomination private USDC pool (deposit note → ZK withdraw). Mainnet Gas does not require Shield. Shield may be disabled until the on-chain program is deployed.
+Fixed-denomination private USDC pool (deposit note → ZK withdraw). Pool program is deployed on Solana mainnet (`69gepJRrDXGgaKExaUHWmDjtLe4LHxTrNiGVzBGoTczR`). Separate product from Ghost Gas.
 
 ## Trust model (honest)
 
@@ -55,7 +55,7 @@ Fixed-denomination private USDC pool (deposit note → ZK withdraw). Mainnet Gas
 - Gas credit balance / debit: off-chain relayer ledger today
 - Deposit replay / freshness: relayer verification
 
-A malicious relayer is a real risk for credit accounting (and for Shield withdraws when enabled). Policy, allowlists, and fees should stay tight.
+A malicious relayer is a real risk for credit accounting and for Shield withdraws. Policy, allowlists, and fees should stay tight.
 
 ## Public product surfaces
 
@@ -83,10 +83,13 @@ Q: What if I lose my gas note?
 A: It is a bearer voucher. Ghost cannot recover it.
 
 Q: Is Shield the same thing?
-A: No. Shield is an optional private pool. Gas is everyday sponsored sends.
+A: No. Shield is the private USDC pool. Gas is everyday sponsored sends.
+
+Q: Is Shield live on mainnet?
+A: Yes. Ghost Shield is live on Solana mainnet. Pool program: 69gepJRrDXGgaKExaUHWmDjtLe4LHxTrNiGVzBGoTczR.
 
 Q: Which network?
-A: Solana.
+A: Solana mainnet.
 
 ## Docs map
 

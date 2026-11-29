@@ -44,11 +44,11 @@
     "note": "solana airdrop on testnet failed (faucet closed / rate limited). Operator has 0 testnet SOL. Not deployed."
   },
   "mainnet-beta": {
-    "programId": "",
+    "programId": "69gepJRrDXGgaKExaUHWmDjtLe4LHxTrNiGVzBGoTczR",
     "usdcMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
     "pool": "",
     "vault": "",
-    "relayer": "",
-    "note": "Gas-first launch. Circle USDC mint. Pool program NOT deployed — NEXT_PUBLIC_SHIELD_ENABLED=false. Fill relayer pubkey after funding .keys/relayer-mainnet.json. Use paid RPC."
+    "relayer": "D2nKfrsQJ5pR4MHTaWv2h3ttUj9AfDmbvhQLLHXM6jkr",
+    "note": "Circle USDC mint. Shield pool program deployed on mainnet. NEXT_PUBLIC_SHIELD_ENABLED=true. Relayer pubkey is the funded feePayer. Use paid RPC."
   }
 }

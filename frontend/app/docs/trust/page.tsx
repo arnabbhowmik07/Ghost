@@ -84,9 +84,10 @@ export default function TrustDocsPage() {
 
       <DocsH2>Shield is separate</DocsH2>
       <DocsP>
-        Ghost Shield’s MVP trust model is different (relayer-assisted proofs /
-        withdraws). Do not conflate Shield vault risk with everyday Gas
-        sponsorship. See the Shield docs page for that product.
+        Ghost Shield is live on Solana mainnet as a separate product. Its trust
+        model is different (relayer-assisted proofs / withdraws). Do not
+        conflate Shield vault risk with everyday Gas sponsorship. See the
+        Shield docs page for that product.
       </DocsP>
     </DocsShell>
   );
