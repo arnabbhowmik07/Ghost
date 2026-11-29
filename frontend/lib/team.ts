@@ -71,6 +71,16 @@ export const TEAM: TeamMember[] = [
     xHandle: "@myboi149",
   },
   {
+    id: "ishika",
+    firstName: "Ishika",
+    lastName: "Bhoyar",
+    role: "Core Developer",
+    image: "/team/ishika.jpg",
+    imageAlt: "Ishika Bhoyar, core developer at Ghost Labs",
+    x: "https://x.com/IshikaBhoyar",
+    xHandle: "@IshikaBhoyar",
+  },
+  {
     id: "konan",
     firstName: "Konan",
     lastName: "",
