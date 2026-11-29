@@ -21,8 +21,7 @@ export const DEVNET = {
 };
 
 export const MAINNET = {
-  /** Not deployed. Ghost Gas does not require the pool program. */
-  program: "",
+  program: "69gepJRrDXGgaKExaUHWmDjtLe4LHxTrNiGVzBGoTczR",
   mint: MAINNET_USDC_MINT,
   pool: "",
   vault: "",

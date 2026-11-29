@@ -523,7 +523,7 @@ cp frontend/.env.local.example frontend/.env.local
 # NEXT_PUBLIC_USDC_MINT, NEXT_PUBLIC_PROGRAM_ID, NEXT_PUBLIC_RPC_URL
 # NEXT_PUBLIC_RELAYER_URL=http://127.0.0.1:3001
 # NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID from https://dashboard.reown.com
-# NEXT_PUBLIC_SHIELD_ENABLED=false for Gas host (Shield routes stay off in app)
+# NEXT_PUBLIC_SHIELD_ENABLED=true on mainnet
 
 npm run relayer    # :3001  GET /health
 npm run frontend   # :3000

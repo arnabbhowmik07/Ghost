@@ -49,6 +49,11 @@
     "pool": "",
     "vault": "",
     "relayer": "D2nKfrsQJ5pR4MHTaWv2h3ttUj9AfDmbvhQLLHXM6jkr",
-    "note": "Circle USDC mint. Shield pool program deployed on mainnet. NEXT_PUBLIC_SHIELD_ENABLED=true. Relayer pubkey is the funded feePayer. Use paid RPC."
+    "deployTx": "gxtBBkVPF85iy8PU2K4VpfbCcw9dPpTFNJzohjwCTpPhXPmaPNTNnaMTaGrdVFDETSUHb46YVyA8TawNZFPWN9M",
+    "explorer": {
+      "program": "https://explorer.solana.com/address/69gepJRrDXGgaKExaUHWmDjtLe4LHxTrNiGVzBGoTczR",
+      "deploy": "https://explorer.solana.com/tx/gxtBBkVPF85iy8PU2K4VpfbCcw9dPpTFNJzohjwCTpPhXPmaPNTNnaMTaGrdVFDETSUHb46YVyA8TawNZFPWN9M"
+    },
+    "note": "Ghost Shield live on Solana mainnet. Pool program deployed at 69gepJ…. NEXT_PUBLIC_SHIELD_ENABLED=true. Relayer pubkey is the funded feePayer. Use paid RPC."
   }
 }
