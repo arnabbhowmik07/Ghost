@@ -45,6 +45,8 @@ This is the base for every "gasless" USDC flow on Solana. The differences betwee
 
 Ghost Labs is the team behind Ghost, an open-source privacy suite for USDC on Solana with two products: Ghost Gas (prepaid USDC gas so a wallet with 0 SOL can send) and Ghost Shield (a zero-knowledge pool that unlinks a withdrawal from its deposit).
 
+{{diagram:gas-flow}}
+
 Ghost Gas splits the job across two wallets:
 
 1. **X1, the funding wallet, tops up.** It sends USDC (or another allowlisted token) to the Ghost treasury with a memo that binds the deposit to a fresh note commitment. The relayer verifies the transfer and issues a gas note in the form `ghost-gas:v1:...`.

@@ -1,7 +1,9 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import type { Components } from "react-markdown";
+import { BlogDiagram } from "@/components/blog/BlogDiagrams";
 
 const components: Components = {
   h1: ({ children }) => (
@@ -72,12 +74,44 @@ const components: Components = {
   hr: () => <hr className="my-12 border-ink/15" />,
 };
 
+const DIAGRAM_RE = /\{\{diagram:([a-z0-9-]+)\}\}/g;
+
 export function BlogMarkdown({ content }: { content: string }) {
-  return (
-    <div className="blog-prose">
-      <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
-        {content}
-      </ReactMarkdown>
-    </div>
-  );
+  const parts: ReactNode[] = [];
+  let last = 0;
+  let match: RegExpExecArray | null;
+  let key = 0;
+  const re = new RegExp(DIAGRAM_RE.source, "g");
+
+  while ((match = re.exec(content)) !== null) {
+    const before = content.slice(last, match.index);
+    if (before.trim()) {
+      parts.push(
+        <ReactMarkdown
+          key={`md-${key++}`}
+          remarkPlugins={[remarkGfm]}
+          components={components}
+        >
+          {before}
+        </ReactMarkdown>,
+      );
+    }
+    parts.push(<BlogDiagram key={`fig-${key++}`} id={match[1]} />);
+    last = match.index + match[0].length;
+  }
+
+  const rest = content.slice(last);
+  if (rest.trim() || parts.length === 0) {
+    parts.push(
+      <ReactMarkdown
+        key={`md-${key++}`}
+        remarkPlugins={[remarkGfm]}
+        components={components}
+      >
+        {rest}
+      </ReactMarkdown>,
+    );
+  }
+
+  return <div className="blog-prose">{parts}</div>;
 }

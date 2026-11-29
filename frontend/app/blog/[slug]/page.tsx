@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BlogMarkdown } from "@/components/blog/BlogMarkdown";
 import { Nav } from "@/components/landing/Nav";
+import { BackArrow } from "@/components/landing/marks";
 import { SiteFooter } from "@/components/site-footer";
 import { JsonLd } from "@/components/json-ld";
 import { getAllPostSlugs, getPostBySlug } from "@/lib/blog";
@@ -86,9 +87,10 @@ export default async function BlogPostPage({ params }: Props) {
           <div className="mx-auto max-w-[720px]">
             <Link
               href="/blog"
-              className="t-14 text-ink/50 transition-colors hover:text-ink"
+              className="t-14 inline-flex items-center gap-2 text-ink/50 transition-colors hover:text-ink"
             >
-              ← Blog
+              <BackArrow className="h-[12px] w-[12px]" />
+              Blog
             </Link>
             <header className="mt-8 border-b border-ink/10 pb-10">
               <time

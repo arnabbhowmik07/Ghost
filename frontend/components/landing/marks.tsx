@@ -23,3 +23,20 @@ export function TurnArrow({ className = "" }: { className?: string }) {
     </svg>
   );
 }
+
+/** Left-pointing arrow for back links. */
+export function BackArrow({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.4"
+      strokeLinecap="square"
+      aria-hidden="true"
+    >
+      <path d="M14 8H3.5M7 4.5 3.5 8 7 11.5" />
+    </svg>
+  );
+}

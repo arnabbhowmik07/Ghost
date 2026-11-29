@@ -43,6 +43,8 @@ There are a few ways a fee payer can be paid back in USDC:
 
 Ghost Labs is the team behind Ghost, an open-source privacy suite for USDC on Solana: Ghost Gas lets a wallet with 0 SOL send using prepaid USDC credit, and Ghost Shield unlinks withdrawals from deposits with zero-knowledge proofs.
 
+{{diagram:usdc-fee}}
+
 With Ghost Gas:
 
 - **Top up once.** A funding wallet sends USDC to the Ghost treasury with a memo binding it to a new note commitment. The relayer verifies the transfer (successful, at most 15 minutes old, exact amount, memo matches, never claimed before) and issues a gas note.
