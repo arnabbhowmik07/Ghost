@@ -11,7 +11,7 @@ import {
 export const metadata: Metadata = {
   title: "Shield",
   description:
-    "Ghost Shield vs Ghost Gas: optional private USDC pool, fixed deposits, ZK withdraws.",
+    "Ghost Shield vs Ghost Gas: private USDC pool live on Solana mainnet, fixed deposits, ZK withdraws.",
   alternates: { canonical: "/docs/shield" },
 };
 
@@ -20,8 +20,8 @@ export default function ShieldDocsPage() {
     <DocsShell activeHref="/docs/shield">
       <DocsH1>Ghost Shield</DocsH1>
       <DocsLead>
-        Shield is the optional private pool. Gas is the everyday product. Do not
-        mix them up.
+        Shield is the private USDC pool, live on Solana mainnet. Gas is the
+        everyday prepaid fee product. Do not mix them up.
       </DocsLead>
 
       <DocsH2>Gas vs Shield</DocsH2>
@@ -39,7 +39,7 @@ export default function ShieldDocsPage() {
               ["Job", "Sponsor SPL sends", "Private fixed USDC pool"],
               ["Asset movement", "User wallet → recipient", "Vault → recipient via withdraw"],
               ["Note", "ghost-gas:v1:…", "ghost:v1:… deposit note"],
-              ["Mainnet need", "Relayer + USDC treasury", "On-chain pool program"],
+              ["Mainnet", "Relayer + USDC treasury", "Pool program deployed"],
             ].map(([label, gas, shield]) => (
               <tr key={label} className="border-b border-ink/10">
                 <td className="py-4 pr-4 t-16 font-normal text-ink">{label}</td>
@@ -51,7 +51,7 @@ export default function ShieldDocsPage() {
         </table>
       </div>
 
-      <DocsH2>Shield flow (when enabled)</DocsH2>
+      <DocsH2>Shield flow</DocsH2>
       <DocsList
         items={[
           "Deposit a fixed denomination (1 USDC) into the pool with a commitment.",
@@ -61,19 +61,19 @@ export default function ShieldDocsPage() {
         ]}
       />
 
-      <DocsH2>Mainnet posture</DocsH2>
+      <DocsH2>Mainnet</DocsH2>
       <DocsP>
-        Gas does not require Shield. Hosts can leave Shield off until the pool
-        program is deployed and ops are ready. When Shield is off, deposit /
-        withdraw / notes routes redirect to Send.
+        Ghost Shield is live on Solana mainnet. The shielded pool program is
+        deployed at{" "}
+        <code className="font-mono text-[0.9em]">69gepJRrDXGgaKExaUHWmDjtLe4LHxTrNiGVzBGoTczR</code>
+        . Deposit, withdraw, and notes are available in the app.
       </DocsP>
 
       <DocsH2>Trust note</DocsH2>
       <DocsP>
         Shield’s lean path still leans on relayer-assisted verification for some
         steps. A malicious Shield relayer is a vault risk - different from Gas
-        fee sponsorship. Read the trust model page for Gas, and treat Shield as
-        higher stakes until audits and on-chain verification land.
+        fee sponsorship. Read the trust model page for Gas.
       </DocsP>
     </DocsShell>
   );

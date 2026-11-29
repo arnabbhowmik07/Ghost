@@ -36,8 +36,8 @@ const pillars = [
   },
   {
     title: "Private rail",
-    sub: ["Optional", "Shield pool."],
-    body: "Ghost Shield remains available for fixed-denomination private USDC when you need unlinkability. Gas is the product you use every day.",
+    sub: ["Shield pool.", "On mainnet."],
+    body: "Ghost Shield is live for fixed-denomination private USDC when you need unlinkability. Gas is the product you use every day.",
     bg: "#252324",
     kind: "switch" as const,
   },
@@ -264,7 +264,7 @@ export default function Home() {
                   you need unlinkable.
                 </h2>
                 <p className="t-16 mt-6 max-w-[400px] font-normal leading-[1.5] text-ink/70">
-                  Ghost Gas is the daily product. Ghost Shield is the optional private pool: a
+                  Ghost Gas is the daily product. Ghost Shield is the private pool on mainnet: a
                   Merkle tree hides which deposit is yours, and a proof shows a withdraw is valid
                   without saying more.
                 </p>

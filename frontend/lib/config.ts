@@ -29,15 +29,14 @@ export const PROGRAM_ID = new PublicKey(
 );
 
 /**
- * Ghost Shield (deposit/withdraw/notes). Off by default on mainnet until the
- * pool program is deployed and audited for production use.
- * Set NEXT_PUBLIC_SHIELD_ENABLED=true to force on; =false to force off.
+ * Ghost Shield (deposit/withdraw/notes). On by default; pool program is live
+ * on mainnet. Set NEXT_PUBLIC_SHIELD_ENABLED=false to force off.
  */
 export const SHIELD_ENABLED = (() => {
   const raw = process.env.NEXT_PUBLIC_SHIELD_ENABLED;
   if (raw === "true") return true;
   if (raw === "false") return false;
-  return !isMainnetCluster();
+  return true;
 })();
 
 export function getUsdcMint(): PublicKey {

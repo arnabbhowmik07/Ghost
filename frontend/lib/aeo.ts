@@ -35,11 +35,15 @@ export const SITE_FAQS: FaqItem[] = [
   },
   {
     q: "Is Ghost Shield the same as Ghost Gas?",
-    a: "No. Shield is the optional private pool (fixed 1 USDC deposits and ZK withdraws). Gas is the everyday product for sponsoring sends.",
+    a: "No. Shield is the private USDC pool (fixed 1 USDC deposits and ZK withdraws). Gas is prepaid fee sponsorship for token sends.",
+  },
+  {
+    q: "Is Ghost Shield live on mainnet?",
+    a: "Yes. Ghost Shield is live on Solana mainnet. The shielded pool program is deployed at 69gepJRrDXGgaKExaUHWmDjtLe4LHxTrNiGVzBGoTczR.",
   },
   {
     q: "Which networks does Ghost support?",
-    a: "Solana.",
+    a: "Solana mainnet.",
   },
   {
     q: "How does Ghost stop the funding graph leak?",
