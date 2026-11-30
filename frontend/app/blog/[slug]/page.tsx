@@ -103,7 +103,10 @@ export default async function BlogPostPage({ params }: Props) {
               Blog
             </Link>
             <header className="mt-8 border-b border-ink/10 pb-10">
-              <BlogBanner post={post} className="border border-ink/10" />
+              <BlogBanner
+                post={post}
+                className="border border-ink/10 bg-ink/5"
+              />
               <time
                 dateTime={post.date}
                 className="mt-8 block font-mono text-[12px] tracking-[0.04em] text-ink/45"
