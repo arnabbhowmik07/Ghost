@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BlogBanner } from "@/components/blog/BlogBanner";
 import { BlogMarkdown } from "@/components/blog/BlogMarkdown";
 import { Nav } from "@/components/landing/Nav";
 import { BackArrow } from "@/components/landing/marks";
@@ -21,6 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return { title: "Blog" };
 
   const url = post.canonical ?? `${SITE_URL}/blog/${post.slug}`;
+  const ogImage = `${SITE_URL}/blog/${post.slug}/opengraph-image`;
   return {
     title: post.title,
     description: post.description,
@@ -31,6 +33,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url,
       type: "article",
       publishedTime: post.date,
+      images: [{ url: ogImage, width: 1200, height: 630, alt: post.title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.description,
+      images: [ogImage],
     },
   };
 }
@@ -61,6 +70,7 @@ export default async function BlogPostPage({ params }: Props) {
                 url: SITE_URL,
               },
               mainEntityOfPage: url,
+              image: `${SITE_URL}/blog/${post.slug}/opengraph-image`,
               keywords: post.tags.join(", "),
             },
             ...(post.faq?.length
@@ -93,9 +103,10 @@ export default async function BlogPostPage({ params }: Props) {
               Blog
             </Link>
             <header className="mt-8 border-b border-ink/10 pb-10">
+              <BlogBanner post={post} className="border border-ink/10" />
               <time
                 dateTime={post.date}
-                className="font-mono text-[12px] tracking-[0.04em] text-ink/45"
+                className="mt-8 block font-mono text-[12px] tracking-[0.04em] text-ink/45"
               >
                 {post.date}
               </time>
