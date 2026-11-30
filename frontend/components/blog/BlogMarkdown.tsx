@@ -7,16 +7,18 @@ import { BlogDiagram } from "@/components/blog/BlogDiagrams";
 
 const components: Components = {
   h1: ({ children }) => (
-    <h1 className="t-48 max-w-[22ch] text-ink">{children}</h1>
+    <h1 className="t-48 max-w-full break-words text-ink md:max-w-[22ch]">
+      {children}
+    </h1>
   ),
   h2: ({ children }) => (
-    <h2 className="t-32 mt-14 scroll-mt-24 text-ink">{children}</h2>
+    <h2 className="t-32 mt-14 scroll-mt-24 break-words text-ink">{children}</h2>
   ),
   h3: ({ children }) => (
-    <h3 className="t-20 mt-10 text-ink">{children}</h3>
+    <h3 className="t-20 mt-10 break-words text-ink">{children}</h3>
   ),
   p: ({ children }) => (
-    <p className="t-16 mt-4 max-w-[58ch] font-normal leading-[1.55] text-ink/70">
+    <p className="t-16 mt-4 max-w-full font-normal leading-[1.55] text-ink/70 md:max-w-[58ch]">
       {children}
     </p>
   ),
@@ -38,7 +40,7 @@ const components: Components = {
     <li className="t-16 font-normal leading-[1.5]">{children}</li>
   ),
   blockquote: ({ children }) => (
-    <blockquote className="mt-6 max-w-[58ch] border-l-2 border-ink/25 pl-5 text-ink/75">
+    <blockquote className="mt-6 max-w-full border-l-2 border-ink/25 pl-5 text-ink/75 md:max-w-[58ch]">
       {children}
     </blockquote>
   ),
@@ -67,9 +69,36 @@ const components: Components = {
     );
   },
   code: ({ children }) => (
-    <code className="rounded-sm bg-ink/5 px-1 py-0.5 font-mono text-[0.9em] text-ink">
+    <code className="break-all rounded-sm bg-ink/5 px-1 py-0.5 font-mono text-[0.85em] text-ink">
       {children}
     </code>
+  ),
+  pre: ({ children }) => (
+    <pre className="mt-6 max-w-full overflow-x-auto border border-ink/15 bg-paper p-4 text-[13px] leading-[1.5] text-ink">
+      {children}
+    </pre>
+  ),
+  table: ({ children }) => (
+    <div className="mt-6 -mx-1 max-w-[100vw] overflow-x-auto sm:mx-0 sm:max-w-full">
+      <table className="w-full min-w-[420px] border-t border-ink/15 text-left">
+        {children}
+      </table>
+    </div>
+  ),
+  thead: ({ children }) => <thead className="border-b border-ink/15">{children}</thead>,
+  tbody: ({ children }) => <tbody>{children}</tbody>,
+  tr: ({ children }) => (
+    <tr className="border-b border-ink/10">{children}</tr>
+  ),
+  th: ({ children }) => (
+    <th className="py-3 pr-4 align-top t-14 font-medium text-ink/50">
+      {children}
+    </th>
+  ),
+  td: ({ children }) => (
+    <td className="max-w-[280px] py-3 pr-4 align-top t-14 font-normal leading-[1.45] break-words text-ink/70">
+      {children}
+    </td>
   ),
   hr: () => <hr className="my-12 border-ink/15" />,
 };
@@ -113,5 +142,5 @@ export function BlogMarkdown({ content }: { content: string }) {
     );
   }
 
-  return <div className="blog-prose">{parts}</div>;
+  return <div className="blog-prose min-w-0 overflow-x-clip">{parts}</div>;
 }

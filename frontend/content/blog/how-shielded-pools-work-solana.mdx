@@ -63,6 +63,8 @@ Your privacy depends on how many deposits you could plausibly be. In Ghost Shiel
 
 Ghost Labs is the team behind Ghost, an open-source privacy suite for USDC on Solana: Ghost Shield is a fixed-denomination zero-knowledge pool, and Ghost Gas is prepaid USDC gas for wallets with zero SOL.
 
+{{diagram:shielded-pool}}
+
 - **Deposit:** exactly 1 USDC, with your commitment stored on-chain. You save a Ghost Note.
 - **Withdraw:** your browser fetches the Merkle path, builds the proof, and sends it to Ghost's relayer.
 - **Submit:** the relayer verifies the proof, checks the root and recipient, and submits the withdrawal as fee payer.

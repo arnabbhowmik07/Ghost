@@ -44,6 +44,8 @@ Operators configure `[validation]` rules such as `allowed_programs`, `allowed_to
 
 Ghost Labs is the team behind Ghost, an open-source privacy suite for USDC on Solana: Ghost Gas is prepaid USDC gas so a wallet with zero SOL can send, and Ghost Shield unlinks withdrawals from deposits with zero-knowledge proofs.
 
+{{diagram:kora-vs-ghost}}
+
 Ghost Gas flow:
 
 1. **X1 tops up.** A funding wallet sends USDC (or an allowlisted token, priced via Jupiter with a 2% haircut) to the Ghost treasury with a memo carrying a new note commitment. The relayer verifies it and issues a gas note.

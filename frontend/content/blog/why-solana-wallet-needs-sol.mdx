@@ -48,6 +48,8 @@ The fee is tiny. The problem is the dependency. A wallet that received USDC from
 
 ## How to send tokens without holding SOL
 
+{{diagram:why-need-sol}}
+
 Solana lets any signer be the fee payer. So the fix is for another account to pay:
 
 - **Prepaid gas (Ghost Gas).** A funding wallet tops up USDC and gets a gas note. A spending wallet with zero SOL presents the note, and Ghost's relayer pays the SOL while debiting 0.01 USDC from the note. See [How do I send USDC on Solana without SOL?](/blog/send-usdc-on-solana-without-sol).

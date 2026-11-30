@@ -66,6 +66,8 @@ Kora exposes these as `[validation]` settings such as `allowed_programs`, `allow
 
 Ghost Labs is the team behind Ghost, an open-source privacy suite for USDC on Solana: Ghost Gas is prepaid USDC gas so a wallet with 0 SOL can send, and Ghost Shield unlinks withdrawals from deposits with zero-knowledge proofs.
 
+{{diagram:fee-sponsorship}}
+
 Ghost's relayer applies a strict policy, from `relayer/src/gas.ts` in the [repo](https://github.com/arnabbhowmik07/Ghost):
 
 - The fee payer must be the Ghost relayer.

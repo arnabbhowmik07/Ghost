@@ -83,8 +83,8 @@ export default async function BlogPostPage({ params }: Props) {
       />
 
       <main>
-        <article className="gutter pb-16 pt-28 md:pb-24 md:pt-36">
-          <div className="mx-auto max-w-[720px]">
+        <article className="gutter overflow-x-clip pb-16 pt-28 md:pb-24 md:pt-36">
+          <div className="mx-auto min-w-0 max-w-[720px]">
             <Link
               href="/blog"
               className="t-14 inline-flex items-center gap-2 text-ink/50 transition-colors hover:text-ink"

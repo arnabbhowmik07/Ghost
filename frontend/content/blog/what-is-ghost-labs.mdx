@@ -38,6 +38,8 @@ More in [How funding a wallet with SOL links your wallets on-chain](/blog/how-so
 
 ## The two products
 
+{{diagram:what-is-ghost}}
+
 ### Ghost Gas
 
 Prepaid network fees. A funding wallet (X1) tops up USDC or an allowlisted token and receives a gas note (`ghost-gas:v1:...`). Any wallet holding the note (X2), even with zero SOL, can send tokens while Ghost's relayer pays the SOL and debits 0.01 USDC per send. Tokens move from X2 straight to the recipient. Gas is not a mixer: transfers stay visible. Read [How do I send USDC on Solana without SOL?](/blog/send-usdc-on-solana-without-sol).

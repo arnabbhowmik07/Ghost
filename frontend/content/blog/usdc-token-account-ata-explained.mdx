@@ -47,6 +47,8 @@ Whoever builds the transaction picks the payer for the account creation instruct
 
 Ghost Labs is the team behind Ghost, an open-source privacy suite for USDC on Solana: Ghost Gas lets a wallet with zero SOL send using prepaid USDC credit, and Ghost Shield unlinks withdrawals from deposits with zero-knowledge proofs.
 
+{{diagram:ata-explained}}
+
 - **Ghost Gas:** when building a sponsored send, the relayer checks whether the recipient's token account exists. If not, it adds one idempotent create instruction with the relayer as payer. The policy allows at most one such instruction, and only for the transfer's destination.
 - **Ghost Shield:** when submitting a withdrawal, the relayer pays the fee and creates the recipient's USDC account if needed. That way a fresh wallet can receive without any SOL.
 

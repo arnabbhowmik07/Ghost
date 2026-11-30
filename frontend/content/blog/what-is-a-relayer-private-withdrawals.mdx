@@ -35,6 +35,8 @@ A relayer breaks the deadlock. It signs as the fee payer, so the recipient's wal
 
 Ghost Labs is the team behind Ghost, an open-source privacy suite for USDC on Solana: Ghost Shield unlinks withdrawals from deposits with zero-knowledge proofs, and Ghost Gas lets wallets with zero SOL send using prepaid USDC credit.
 
+{{diagram:relayer-role}}
+
 For a Shield withdrawal:
 
 1. Your browser asks the relayer for the Merkle path of your deposit (`GET /v1/merkle-path/:leafIndex`).
