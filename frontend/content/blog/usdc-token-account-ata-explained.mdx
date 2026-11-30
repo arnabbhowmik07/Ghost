@@ -16,7 +16,7 @@ faq:
   - q: "Who pays to create the recipient's USDC account?"
     a: "Whoever builds the transaction chooses a payer. Usually the sender pays. With Ghost Gas and Ghost Shield, Ghost's relayer pays when it creates the account."
   - q: "Does Ghost charge extra for new recipients?"
-    a: "Not today. Ghost Gas charges a flat 0.01 USDC per send, which does not cover the account deposit. A surcharge for new accounts is discussed as a fix, not live."
+    a: "Not today. Ghost Gas charges a flwith a debit sized to each send's network cost plus a 1–2% platform fee, which does not cover the account deposit. A surcharge for new accounts is discussed as a fix, not live."
 ---
 
 # What is a USDC token account (ATA), and why does sending to a new wallet cost more?
@@ -54,7 +54,7 @@ Ghost Labs is the team behind Ghost, an open-source privacy suite for USDC on So
 
 ## The cost we are honest about
 
-Ghost Gas charges a flat 0.01 USDC per sponsored send. That covers the signature and priority fees comfortably, but not the account creation deposit when the recipient is new. Our own [revenue notes](https://github.com/arnabbhowmik07/Ghost) flag this as a known loss for the operator, with today's only limit being the per-sender and per-IP rate limit. The same applies to Shield withdrawals to brand-new addresses, where the 0.01 USDC fee is smaller than the deposit.
+Ghost Gas charges a flat network cost + 1–2% platform fee per sponsored send. That covers the signature and priority fees comfortably, but not the account creation deposit when the recipient is new. Our own [revenue notes](https://github.com/arnabbhowmik07/Ghost) flag this as a known loss for the operator, with today's only limit being the per-sender and per-IP rate limit. The same applies to Shield withdrawals to brand-new addresses, where the 0.01 USDC fee is smaller than the deposit.
 
 Fixes discussed in our docs and spec, none live yet:
 
@@ -83,7 +83,7 @@ Yes. It stays in the token account and is returned when the account is closed, t
 Whoever builds the transaction chooses a payer. Usually the sender pays. With Ghost Gas and Ghost Shield, Ghost's relayer pays when it creates the account.
 
 **Does Ghost charge extra for new recipients?**
-Not today. Ghost Gas charges a flat 0.01 USDC per send, which does not cover the account deposit. A surcharge for new accounts is discussed as a fix, not live.
+Not today. Ghost Gas charges a flwith a debit sized to each send's network cost plus a 1–2% platform fee, which does not cover the account deposit. A surcharge for new accounts is discussed as a fix, not live.
 
 ## Related reading
 

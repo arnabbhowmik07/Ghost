@@ -10,7 +10,7 @@ alwaysApply: true
 1. **X1** deposits USDC → Ghost treasury → gets a **gas note** (`ghost-gas:v1:…`).
 2. **X2** (tokens, often 0 SOL) wants to send to **A1**.
 3. X2 signs the SPL transfer and presents the **gas note**.
-4. Relayer is `feePayer` (pays SOL) and **debits the note** (flat USDC fee per send).
+4. Relayer is `feePayer` (pays SOL) and **debits the note** for that send’s network cost plus a **1–2% platform fee** (covers slippage).
 
 No SOL from X1 → X2 (that link is the leak). X1 prepays Ghost; X2 spends the credit.
 

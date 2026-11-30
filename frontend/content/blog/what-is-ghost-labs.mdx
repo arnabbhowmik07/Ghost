@@ -14,7 +14,7 @@ faq:
   - q: "Is Ghost live on mainnet?"
     a: "Yes, as an early pilot. Ghost Gas settles credit in Circle USDC on Solana mainnet, and the Ghost Shield pool program is deployed on mainnet."
   - q: "What does Ghost cost?"
-    a: "0.01 USDC per sponsored Gas send, a 1% fee on Gas top-ups, a 2% haircut on non-USDC top-ups, and 1% on Shield withdrawals."
+    a: "Gas sends: actual Solana fee in USDC plus a 1–2% platform fee that covers slippage. Top-ups use the same 1–2% platform fee. Shield withdrawals: 1% on-chain."
   - q: "Is Ghost audited or trustless?"
     a: "Neither yet. There is no formal third-party audit, and the relayer verifies Shield proofs and keeps the Gas ledger, so it is a trusted party today."
   - q: "Does Ghost have a token?"
@@ -42,7 +42,7 @@ More in [How funding a wallet with SOL links your wallets on-chain](/blog/how-so
 
 ### Ghost Gas
 
-Prepaid network fees. A funding wallet (X1) tops up USDC or an allowlisted token and receives a gas note (`ghost-gas:v1:...`). Any wallet holding the note (X2), even with zero SOL, can send tokens while Ghost's relayer pays the SOL and debits 0.01 USDC per send. Tokens move from X2 straight to the recipient. Gas is not a mixer: transfers stay visible. Read [How do I send USDC on Solana without SOL?](/blog/send-usdc-on-solana-without-sol).
+Prepaid network fees. A funding wallet (X1) tops up USDC or an allowlisted token and receives a gas note (`ghost-gas:v1:...`). Any wallet holding the note (X2), even with zero SOL, can send tokens while Ghost's relayer pays the SOL and debits the note for that send's network cost plus a 1–2% platform fee. Tokens move from X2 straight to the recipient. Gas is not a mixer: transfers stay visible. Read [How do I send USDC on Solana without SOL?](/blog/send-usdc-on-solana-without-sol).
 
 ### Ghost Shield
 
@@ -56,8 +56,8 @@ A fixed-denomination private pool. Deposit exactly 1 USDC and keep a Ghost Note.
 | Asset | Circle USDC, mint `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v` |
 | Shield program | `69gepJRrDXGgaKExaUHWmDjtLe4LHxTrNiGVzBGoTczR` |
 | Shield pool | 1 USDC per deposit, depth-10 tree, 1,024 deposits per pool |
-| Gas fee | 0.01 USDC per sponsored send |
-| Top-up fee | 1% (plus 2% haircut on non-USDC) |
+| Gas fee | network cost + 1–2% platform fee per sponsored send |
+| Top-up fee | 1–2% platform fee (covers slippage) |
 | Shield fee | 1%, enforced on-chain, capped at 10% |
 | License | MIT |
 | Code | [github.com/arnabbhowmik07/Ghost](https://github.com/arnabbhowmik07/Ghost) |
@@ -129,7 +129,7 @@ Gas sponsors ordinary, visible token sends from prepaid USDC credit so a wallet 
 Yes, as an early pilot. Ghost Gas settles credit in Circle USDC on Solana mainnet, and the Ghost Shield pool program is deployed on mainnet.
 
 **What does Ghost cost?**
-0.01 USDC per sponsored Gas send, a 1% fee on Gas top-ups, a 2% haircut on non-USDC top-ups, and 1% on Shield withdrawals.
+Gas sends: actual Solana fee in USDC plus a 1–2% platform fee that covers slippage. Top-ups use the same 1–2% platform fee. Shield withdrawals: 1% on-chain.
 
 **Is Ghost audited or trustless?**
 Neither yet. There is no formal third-party audit, and the relayer verifies Shield proofs and keeps the Gas ledger, so it is a trusted party today.

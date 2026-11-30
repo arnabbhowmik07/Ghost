@@ -103,6 +103,36 @@ export default function DocsPage() {
         ]}
       />
 
+      <DocsH2>Guides that answer common questions</DocsH2>
+      <DocsList
+        items={[
+          <>
+            <Link href="/blog/what-is-ghost-labs" className="underline decoration-ink/25 underline-offset-4">
+              What is Ghost Labs?
+            </Link>
+            {" — "}product FAQ
+          </>,
+          <>
+            <Link href="/blog/send-usdc-on-solana-without-sol" className="underline decoration-ink/25 underline-offset-4">
+              Send USDC without SOL
+            </Link>
+            {" — "}Ghost Gas flow
+          </>,
+          <>
+            <Link href="/blog/ghost-labs-fees-explained" className="underline decoration-ink/25 underline-offset-4">
+              Fees explained
+            </Link>
+            {" — "}network cost + 1–2% platform fee
+          </>,
+          <>
+            <Link href="/blog/private-usdc-transfer-solana" className="underline decoration-ink/25 underline-offset-4">
+              Private USDC transfers
+            </Link>
+            {" — "}Ghost Shield
+          </>,
+        ]}
+      />
+
       <div className="mt-14 border border-ink/15 bg-night p-8 text-cream md:p-10">
         <p className="t-24 max-w-[28ch]">Ready to try it.</p>
         <p className="t-16 mt-4 max-w-[42ch] font-normal text-cream/65">

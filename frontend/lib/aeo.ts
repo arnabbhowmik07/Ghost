@@ -7,9 +7,12 @@ export const AEO = {
   productName: "Ghost Gas",
   oneLiner: "Prepaid gas for Solana.",
   description:
-    "Ghost Gas lets a primary wallet prepay USDC for gas credits (a gas note). An alt wallet can then sign SPL token transfers with zero SOL while Ghost’s relayer pays the network fee and debits a flat USDC fee from the note - without the primary wallet ever sending SOL to the alt.",
+    "Ghost Gas lets a primary wallet prepay USDC for gas credits (a gas note). An alt wallet can then sign SPL token transfers with zero SOL while Ghost’s relayer pays the network fee and debits the note for the actual fee that send requires, plus a 1–2% platform fee that covers slippage - without the primary wallet ever sending SOL to the alt.",
   tagline: "The fee that doesn't dox you.",
-  fee: "0.01 USDC per sponsored send (default)",
+  /** Canonical Gas fee sentence for docs, FAQ, and marketing. */
+  fee: "Depends on the transaction: actual Solana fee cost in USDC, plus a 1–2% platform fee that covers slippage",
+  feeShort: "Network cost + 1–2% platform fee",
+  shieldFee: "1% on Shield withdrawals (0.01 USDC of the 1 USDC denomination), enforced on-chain",
   network: "Solana",
   contactEmail: "mail@ghostlabshq.xyz",
 } as const;
@@ -23,7 +26,7 @@ export const SITE_FAQS: FaqItem[] = [
   },
   {
     q: "Do I need SOL to send?",
-    a: "Not on the signing wallet. You need a funded gas note. Ghost’s relayer is the fee payer and debits a flat USDC fee from the note per send.",
+    a: "Not on the signing wallet. You need a funded gas note. Ghost’s relayer is the fee payer and debits the note for the actual network cost of that send, plus a 1–2% platform fee.",
   },
   {
     q: "Who is X1 and X2?",
@@ -51,11 +54,11 @@ export const SITE_FAQS: FaqItem[] = [
   },
   {
     q: "What does a send cost?",
-    a: "A flat USDC debit from the gas note per sponsored send (default 0.01 USDC), plus Ghost pays the actual SOL network fee.",
+    a: "It depends on the transaction. Ghost debits the gas note for the actual Solana fee that send requires (converted to USDC), plus a 1–2% platform fee that covers slippage. Sends that create a new recipient token account cost more.",
   },
   {
     q: "Can I top up with assets other than USDC?",
-    a: "If the host allowlists the mint, yes. Non-USDC deposits are priced with a live quote and may take a haircut so credited USDC is less than the quoted amount.",
+    a: "If the host allowlists the mint, yes. Non-USDC deposits are priced with a live quote. A 1–2% platform fee covers pricing slippage so credited USDC may be slightly below the raw quote.",
   },
   {
     q: "Do tokens pass through Ghost on a sponsored send?",
@@ -63,7 +66,7 @@ export const SITE_FAQS: FaqItem[] = [
   },
   {
     q: "Where are the docs?",
-    a: "https://ghostlabshq.xyz/docs - including how it works, gas notes, fees, trust model, API, Shield, and FAQ.",
+    a: "https://ghostlabshq.xyz/docs - including how it works, gas notes, fees, trust model, API, Shield, and FAQ. Guides: https://ghostlabshq.xyz/blog",
   },
 ];
 
@@ -78,9 +81,27 @@ export const HOW_TO_STEPS = [
   },
   {
     name: "Ghost pays the fee",
-    text: "Ghost covers the SOL fee on-chain. Tokens move from the alt wallet to the recipient. A small fee is taken from the gas note.",
+    text: "Ghost covers the SOL fee on-chain. Tokens move from the alt wallet to the recipient. The note is debited for that send’s network cost plus a 1–2% platform fee.",
   },
 ] as const;
+
+/** High-signal internal destinations for crawlers and related reading. */
+export const AEO_LINKS = {
+  home: SITE_URL,
+  docs: `${SITE_URL}/docs`,
+  howItWorks: `${SITE_URL}/docs/how-it-works`,
+  fees: `${SITE_URL}/docs/fees`,
+  gasNotes: `${SITE_URL}/docs/gas-notes`,
+  trust: `${SITE_URL}/docs/trust`,
+  shield: `${SITE_URL}/docs/shield`,
+  faq: `${SITE_URL}/docs/faq`,
+  blog: `${SITE_URL}/blog`,
+  whatIsGhost: `${SITE_URL}/blog/what-is-ghost-labs`,
+  feesExplained: `${SITE_URL}/blog/ghost-labs-fees-explained`,
+  sendWithoutSol: `${SITE_URL}/blog/send-usdc-on-solana-without-sol`,
+  payGasUsdc: `${SITE_URL}/blog/pay-solana-gas-fees-in-usdc`,
+  privateUsdc: `${SITE_URL}/blog/private-usdc-transfer-solana`,
+} as const;
 
 export function organizationJsonLd() {
   return {
@@ -130,9 +151,8 @@ export function softwareApplicationJsonLd() {
     description: AEO.description,
     offers: {
       "@type": "Offer",
-      price: "0.01",
       priceCurrency: "USD",
-      description: "Default flat USDC debit per sponsored send from the gas note",
+      description: AEO.fee,
     },
     publisher: { "@id": `${SITE_URL}/#organization` },
   };

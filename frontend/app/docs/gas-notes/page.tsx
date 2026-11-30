@@ -45,7 +45,8 @@ export default function GasNotesDocsPage() {
       <DocsH2>How you use one</DocsH2>
       <DocsP>
         On Send, paste or select the note, choose mint / amount / recipient, then
-        sign. Ghost checks the note balance, reserves the flat fee, sponsors the
+        sign. Ghost checks the note balance, reserves a debit sized to that
+        send&apos;s network cost plus a 1–2% platform fee, sponsors the
         transaction as feePayer, and finalizes the debit after broadcast.
       </DocsP>
 
@@ -66,9 +67,14 @@ export default function GasNotesDocsPage() {
       <DocsH2>Balance</DocsH2>
       <DocsP>
         Credit is denominated in USDC micro-units. Each successful sponsored send
-        debits a flat fee (default 0.01 USDC). Failed sends that never land should
+        debits the actual Solana fee for that transaction (in USDC) plus a 1–2%
+        platform fee that covers slippage. Failed sends that never land should
         not keep the debit - the relayer refunds reserved credit when submission
-        fails after reserve.
+        fails after reserve. See{" "}
+        <a href="/docs/fees" className="underline decoration-ink/25 underline-offset-4">
+          fees
+        </a>
+        .
       </DocsP>
     </DocsShell>
   );

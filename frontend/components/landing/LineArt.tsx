@@ -103,7 +103,7 @@ export function ReceiptArt() {
     ["TO", "RECIPIENT"],
     ["AMOUNT", "1 USDC"],
     ["GAS PAID BY", "GHOST"],
-    ["FEE", "~0.003 USDC"],
+    ["FEE", "NETWORK + 1–2%"],
     ["STATUS", "CONFIRMED"],
   ];
   const mono = { fill: "#fefbf6", stroke: "none", fontSize: 13, fontFamily: "var(--font-geist-mono)" } as const;

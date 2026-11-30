@@ -33,6 +33,12 @@ export function DocsShell({
             Home
           </Link>
           <Link
+            href={LINKS.blog}
+            className="text-ink/55 transition-colors hover:text-ink"
+          >
+            Blog
+          </Link>
+          <Link
             href={LINKS.stake}
             className="text-ink/55 transition-colors hover:text-ink"
           >
@@ -70,7 +76,49 @@ export function DocsShell({
             })}
           </nav>
         </aside>
-        <div className="min-w-0">{children}</div>
+        <div className="min-w-0">
+          {children}
+          <aside className="mt-16 max-w-[58ch] border-t border-ink/15 pt-8">
+            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink/45">
+              Also on Ghost
+            </p>
+            <ul className="mt-4 space-y-2 t-14 text-ink/70">
+              <li>
+                <Link href="/" className="underline decoration-ink/25 underline-offset-4 hover:text-ink">
+                  Homepage
+                </Link>
+                {" — "}product overview and how Ghost Gas works
+              </li>
+              <li>
+                <Link
+                  href={LINKS.blog}
+                  className="underline decoration-ink/25 underline-offset-4 hover:text-ink"
+                >
+                  Blog
+                </Link>
+                {" — "}guides on prepaid gas, privacy, and fees
+              </li>
+              <li>
+                <Link
+                  href="/docs/fees"
+                  className="underline decoration-ink/25 underline-offset-4 hover:text-ink"
+                >
+                  Fees
+                </Link>
+                {" — "}network-cost debit + 1–2% platform fee
+              </li>
+              <li>
+                <Link
+                  href="/blog/what-is-ghost-labs"
+                  className="underline decoration-ink/25 underline-offset-4 hover:text-ink"
+                >
+                  What is Ghost Labs?
+                </Link>
+                {" — "}FAQ-style product overview
+              </li>
+            </ul>
+          </aside>
+        </div>
       </div>
 
       <SiteFooter />
@@ -112,12 +160,12 @@ export function DocsP({ children }: { children: ReactNode }) {
   );
 }
 
-export function DocsList({ items }: { items: string[] }) {
+export function DocsList({ items }: { items: ReactNode[] }) {
   return (
     <ul className="mt-5 max-w-[58ch] space-y-3 border-t border-ink/15 pt-5">
-      {items.map((item) => (
+      {items.map((item, i) => (
         <li
-          key={item}
+          key={i}
           className="border-b border-ink/10 pb-3 t-16 font-normal leading-[1.5] text-ink/70"
         >
           {item}

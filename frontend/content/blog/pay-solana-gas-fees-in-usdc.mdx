@@ -10,20 +10,20 @@ faq:
   - q: "Does Solana accept USDC as a transaction fee?"
     a: "No. The network itself only accepts SOL. Paying in USDC means another account pays the SOL and you compensate it in USDC."
   - q: "How does Ghost let me pay gas in USDC?"
-    a: "You prepay USDC once and get a gas note. Each sponsored send debits a flat 0.01 USDC from the note while Ghost's relayer pays the SOL."
+    a: "You prepay USDC once and get a gas note. Each sponsored send debits a network-cost + 1–2% platform fee from the note while Ghost's relayer pays the SOL."
   - q: "Is the USDC fee taken from the amount I send?"
     a: "Not with Ghost Gas today. The fee comes out of the gas note, so the recipient gets the full amount. A pay-as-you-go mode that takes the fee in the same transaction is proposed, not live."
   - q: "What are the alternatives?"
     a: "Some wallets, such as Phantom, can deduct the fee from the token you send on eligible transfers. Developers can run a fee relayer like Kora that accepts USDC as payment."
   - q: "Does paying in USDC cost more than paying in SOL?"
-    a: "Usually a little. The fee payer adds a margin or a flat fee. With Ghost Gas the flat fee is 0.01 USDC per send by default, plus a 1% fee on top-ups."
+    a: "Usually a little. The fee payer adds a margin or a flat fee. With Ghost Gas the flat fee is network cost + 1–2% platform fee per send by default, plus a 1% fee on top-ups."
 ---
 
 # Can I pay Solana gas fees in USDC?
 
 Not directly: the Solana network only accepts SOL for fees. But you can pay in USDC indirectly, by letting another account act as the fee payer and paying that account back in USDC.
 
-> **Short answer:** Solana validators only take SOL. "Paying gas in USDC" means a relayer or wallet pays the SOL for you and charges you in USDC. With Ghost Gas you prepay USDC once, receive a gas note, and each sponsored send debits a flat 0.01 USDC while Ghost's relayer pays the SOL.
+> **Short answer:** Solana validators only take SOL. "Paying gas in USDC" means a relayer or wallet pays the SOL for you and charges you in USDC. With Ghost Gas you prepay USDC once, receive a gas note, and each sponsored send debits a network-cost + 1–2% platform fee while Ghost's relayer pays the SOL.
 
 ## What the network actually requires
 
@@ -48,7 +48,7 @@ Ghost Labs is the team behind Ghost, an open-source privacy suite for USDC on So
 With Ghost Gas:
 
 - **Top up once.** A funding wallet sends USDC to the Ghost treasury with a memo binding it to a new note commitment. The relayer verifies the transfer (successful, at most 15 minutes old, exact amount, memo matches, never claimed before) and issues a gas note.
-- **Spend from any wallet.** A second wallet, even with zero SOL, presents the note when sending. The relayer builds a transaction with itself as fee payer, checks the instruction allowlist, debits 0.01 USDC from the note, co-signs, and broadcasts.
+- **Spend from any wallet.** A second wallet, even with zero SOL, presents the note when sending. The relayer builds a transaction with itself as fee payer, checks the instruction allowlist, debits the note for that send's network cost plus a 1–2% platform fee, co-signs, and broadcasts.
 - **Refund on failure.** If the broadcast fails, the debit is refunded.
 
 The fee is taken from the note, not from the transfer. Send 10 USDC and the recipient gets 10 USDC. The step-by-step flow is in [How it works](/docs/how-it-works).
@@ -67,7 +67,7 @@ One honest caveat: Ghost's relayer sees both the deposit that funded a note and 
 | Top-up protocol fee | 1% of credited value |
 | Non-USDC top-up haircut | 2% below the Jupiter quote |
 
-A 5 USDC top-up leaves 4.95 USDC of credit, or 495 sends. More in [Ghost Labs fees explained](/blog/ghost-labs-fees-explained).
+Credit after top-up is slightly below the deposit because of the 1–2% platform fee. Each send then debits network cost plus that platform fee. More in [Ghost Labs fees explained](/blog/ghost-labs-fees-explained).
 
 ## A pay-as-you-go option is proposed
 
@@ -85,7 +85,7 @@ We have written a spec for a second mode where the USDC fee is taken inside the 
 No. The network itself only accepts SOL. Paying in USDC means another account pays the SOL and you compensate it in USDC.
 
 **How does Ghost let me pay gas in USDC?**
-You prepay USDC once and get a gas note. Each sponsored send debits a flat 0.01 USDC from the note while Ghost's relayer pays the SOL.
+You prepay USDC once and get a gas note. Each sponsored send debits a network-cost + 1–2% platform fee from the note while Ghost's relayer pays the SOL.
 
 **Is the USDC fee taken from the amount I send?**
 Not with Ghost Gas today. The fee comes out of the gas note, so the recipient gets the full amount. A pay-as-you-go mode that takes the fee in the same transaction is proposed, not live.
@@ -94,7 +94,7 @@ Not with Ghost Gas today. The fee comes out of the gas note, so the recipient ge
 Some wallets, such as Phantom, can deduct the fee from the token you send on eligible transfers. Developers can run a fee relayer like Kora that accepts USDC as payment.
 
 **Does paying in USDC cost more than paying in SOL?**
-Usually a little. The fee payer adds a margin or a flat fee. With Ghost Gas the flat fee is 0.01 USDC per send by default, plus a 1% fee on top-ups.
+Usually a little. The fee payer adds a margin or a flat fee. With Ghost Gas the flat fee is network cost + 1–2% platform fee per send by default, plus a 1% fee on top-ups.
 
 ## Get started
 

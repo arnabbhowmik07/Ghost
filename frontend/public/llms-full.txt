@@ -5,7 +5,7 @@ Canonical site: https://ghostlabshq.xyz
 
 ## One-sentence definition
 
-Ghost Gas is prepaid Solana gas: a primary wallet deposits USDC (or an allowlisted asset), receives a gas note, and any wallet holding that note can send SPL tokens with zero SOL while Ghost pays the network fee and debits a flat USDC fee from the note.
+Ghost Gas is prepaid Solana gas: a primary wallet deposits USDC (or an allowlisted asset), receives a gas note, and any wallet holding that note can send SPL tokens with zero SOL while Ghost pays the network fee and debits the note for that send’s actual Solana cost in USDC plus a 1–2% platform fee that covers slippage.
 
 ## Tagline
 
@@ -20,7 +20,7 @@ Every Solana transfer needs SOL for fees. Operators who keep a funded “main”
 1. X1 (funding wallet) tops up Ghost treasury in USDC (or allowlisted asset via priced quote).
 2. Ghost returns a gas note string (`ghost-gas:v1:…`) representing prepaid fee credit.
 3. X2 (signing wallet, often 0 SOL) attaches the note and signs an SPL TransferChecked.
-4. Ghost’s relayer co-signs as `feePayer`, pays SOL, and debits a flat USDC fee from the note.
+4. Ghost’s relayer co-signs as `feePayer`, pays SOL, and debits the note for that send’s network cost plus a 1–2% platform fee.
 
 No SOL moves from X1 to X2 for gas. That removes the funding-graph leak Gas is built to avoid.
 
@@ -31,11 +31,12 @@ No SOL moves from X1 to X2 for gas. That removes the funding-graph leak Gas is b
 - Ghost relayer: Solana feePayer + note debit
 - Recipient: receives tokens from X2
 
-## Pricing (defaults)
+## Pricing
 
-- Flat debit: 0.01 USDC per sponsored send (`GAS_CREDIT_FEE_RAW=10000` with 6-decimal USDC)
-- Non-USDC deposits may take a haircut vs Jupiter quote
-- Ghost pays actual SOL compute / signature fees from operator inventory
+- Per-send Gas debit: actual Solana fee for that transaction (converted to USDC) + 1–2% platform fee that covers slippage
+- Top-ups: 1–2% platform fee so credited USDC stays below quote/deposit movement
+- Shield withdrawals (separate product): 1% on-chain of the 1 USDC denomination
+- Ghost pays actual SOL compute / signature / optional ATA rent from operator inventory
 
 ## What Ghost Gas is not
 

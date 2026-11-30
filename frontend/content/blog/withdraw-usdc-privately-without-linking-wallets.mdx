@@ -56,7 +56,7 @@ Paste the note and enter the fresh wallet's address. Your browser builds a Groth
 
 ### 5. Spend without a SOL top-up
 
-The fresh wallet now has USDC and zero SOL. To send from it, use a Ghost Gas note. The note must be funded by some wallet, so think about which one. Funding it from your main wallet means Ghost's relayer can connect that deposit to the fresh wallet's sends, even though the chain cannot. Then send at [/app/send](/app/send); the relayer pays the SOL and debits 0.01 USDC per send.
+The fresh wallet now has USDC and zero SOL. To send from it, use a Ghost Gas note. The note must be funded by some wallet, so think about which one. Funding it from your main wallet means Ghost's relayer can connect that deposit to the fresh wallet's sends, even though the chain cannot. Then send at [/app/send](/app/send); the relayer pays the SOL and debits the note for that send's network cost plus a 1–2% platform fee.
 
 A proposed pay-as-you-go mode would let a fresh Shield recipient pay gas from its own USDC with no separate note. It is not live yet. See [Pay-as-you-go gas](/blog/pay-as-you-go-gas-usdc-fees-same-transaction).
 

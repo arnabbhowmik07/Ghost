@@ -283,7 +283,7 @@ export function DiagramGasFlow() {
       fig="Fig. 01"
       title="Ghost Gas flow"
       meta={[
-        ["Fee", "0.01 USDC"],
+        ["Fee", "Cost + 1–2%"],
         ["Fee payer", "Relayer"],
         ["Tokens", "X2 → A1"],
       ]}
@@ -709,7 +709,7 @@ export function DiagramKoraVsGhost() {
         <Label x={475} y={108} size={9} opacity={0.55}>
           Prepaid USDC
         </Label>
-        {["Gas notes", "X1 funds X2 send", "No SOL handoff", "Flat USDC fee"].map(
+        {["Gas notes", "X1 funds X2 send", "No SOL handoff", "Cost + 1–2% fee"].map(
           (t, i) => (
             <Label key={t} x={475} y={150 + i * 32} size={10} opacity={0.85}>
               {t}
@@ -1068,11 +1068,11 @@ export function DiagramFeesExplained() {
       fig="Fig. 17"
       title="Ghost fee model"
       meta={[
-        ["Gas", "Flat USDC"],
-        ["Shield", "Pool fee"],
+        ["Gas", "Cost + 1–2%"],
+        ["Shield", "1% on-chain"],
         ["SOL", "Relayer"],
       ]}
-      ariaLabel="Diagram of Ghost Gas flat USDC fee and Shield pool fee with relayer paying SOL"
+      ariaLabel="Diagram of Ghost Gas network-cost debit plus platform fee and Shield pool fee"
     >
       <svg viewBox="0 0 640 360" className="h-full w-full" aria-hidden>
         <ArrowDefs id="m-fees" />
@@ -1084,7 +1084,7 @@ export function DiagramFeesExplained() {
           w={160}
           h={70}
           label="Gas fee"
-          sub="flat per send"
+          sub="cost + 1–2%"
           fill={SUN_SOFT}
         />
         <Box
@@ -1093,7 +1093,7 @@ export function DiagramFeesExplained() {
           w={160}
           h={70}
           label="Shield fee"
-          sub="on withdraw"
+          sub="1% on-chain"
           fill={SUN_SOFT}
         />
         <Box x={440} y={80} w={160} h={80} label="Relayer" sub="pays SOL fee" />
@@ -1102,7 +1102,7 @@ export function DiagramFeesExplained() {
         <Arrow markerId="m-fees" x1={200} y1={140} x2={240} y2={220} />
         <Arrow markerId="m-fees" x1={400} y1={85} x2={440} y2={110} label="SOL" />
         <Arrow markerId="m-fees" x1={400} y1={235} x2={440} y2={235} label="USDC" />
-        <Footnote text="YOU SETTLE USDC · NETWORK STILL SOL" />
+        <Footnote text="DEBIT FOLLOWS THE SEND · PLUS PLATFORM FEE" />
       </svg>
     </DiagramCard>
   );

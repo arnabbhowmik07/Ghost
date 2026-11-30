@@ -73,3 +73,44 @@ export function getPostBySlug(slug: string): BlogPost | null {
 export function getAllPostSlugs(): string[] {
   return getAllPosts().map((p) => p.slug);
 }
+
+/** Related internal guides for crawlers and readers (slug → links). */
+export function getRelatedForSlug(
+  slug: string,
+): { href: string; label: string }[] {
+  const map: Record<string, { href: string; label: string }[]> = {
+    "what-is-ghost-labs": [
+      { href: "/docs/how-it-works", label: "Docs: how Ghost Gas works" },
+      { href: "/blog/ghost-labs-fees-explained", label: "Fees explained" },
+      { href: "/blog/send-usdc-on-solana-without-sol", label: "Send USDC without SOL" },
+    ],
+    "ghost-labs-fees-explained": [
+      { href: "/docs/fees", label: "Docs: fees" },
+      { href: "/blog/pay-solana-gas-fees-in-usdc", label: "Paying gas in USDC" },
+      { href: "/blog/usdc-token-account-ata-explained", label: "USDC token accounts (ATA)" },
+    ],
+    "send-usdc-on-solana-without-sol": [
+      { href: "/docs/how-it-works", label: "Docs: how it works" },
+      { href: "/blog/gasless-transactions-solana-fee-sponsorship", label: "Gasless transactions explained" },
+      { href: "/blog/how-sol-funding-links-wallets", label: "Why SOL funding links wallets" },
+    ],
+    "pay-solana-gas-fees-in-usdc": [
+      { href: "/docs/fees", label: "Docs: fees" },
+      { href: "/blog/ghost-labs-fees-explained", label: "Ghost Labs fees explained" },
+      { href: "/blog/best-ways-to-pay-gas-in-usdc-solana-2026", label: "Best ways to pay gas in USDC (2026)" },
+    ],
+    "private-usdc-transfer-solana": [
+      { href: "/docs/shield", label: "Docs: Shield" },
+      { href: "/blog/how-shielded-pools-work-solana", label: "How shielded pools work" },
+      { href: "/blog/withdraw-usdc-privately-without-linking-wallets", label: "Withdraw without linking wallets" },
+    ],
+  };
+
+  return (
+    map[slug] ?? [
+      { href: "/blog/what-is-ghost-labs", label: "What is Ghost Labs?" },
+      { href: "/docs/how-it-works", label: "Docs: how it works" },
+      { href: "/blog/ghost-labs-fees-explained", label: "Fees explained" },
+    ]
+  );
+}

@@ -3,14 +3,22 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BlogBanner } from "@/components/blog/BlogBanner";
 import { BlogMarkdown } from "@/components/blog/BlogMarkdown";
+import { BlogRelated } from "@/components/blog/BlogRelated";
 import { Nav } from "@/components/landing/Nav";
 import { BackArrow } from "@/components/landing/marks";
 import { SiteFooter } from "@/components/site-footer";
 import { JsonLd } from "@/components/json-ld";
-import { getAllPostSlugs, getPostBySlug } from "@/lib/blog";
+import {
+  getAllPostSlugs,
+  getPostBySlug,
+  getRelatedForSlug,
+} from "@/lib/blog";
 import { SITE_URL } from "@/lib/links";
 
 type Props = { params: Promise<{ slug: string }> };
+
+/** Only generated slugs are valid; unknown /blog/... URLs hard-404. */
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return getAllPostSlugs().map((slug) => ({ slug }));
@@ -19,7 +27,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = getPostBySlug(slug);
-  if (!post) return { title: "Blog" };
+  if (!post) notFound();
 
   const url = post.canonical ?? `${SITE_URL}/blog/${post.slug}`;
   const ogImage = `${SITE_URL}/blog/${post.slug}/opengraph-image`;
@@ -117,6 +125,7 @@ export default async function BlogPostPage({ params }: Props) {
             </header>
             <div className="mt-10">
               <BlogMarkdown content={post.content} />
+              <BlogRelated related={getRelatedForSlug(post.slug)} />
             </div>
           </div>
         </article>

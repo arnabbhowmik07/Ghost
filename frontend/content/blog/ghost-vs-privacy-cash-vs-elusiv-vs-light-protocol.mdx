@@ -36,7 +36,7 @@ In late 2026, the live options for private transfers on Solana are Privacy Cash,
 | Status | Early mainnet pilot | Live since August 2025 | Sunset Feb 2024; withdrawals until Jan 1, 2025 | Acquired by Helius (June 2026); Privacy Rings live |
 | Model | Fixed 1 USDC pool + prepaid gas notes | Encrypted UTXO pool | Shared privacy pool (historical) | Encrypted balances and amounts; wallets visible |
 | Assets | USDC | SOL, USDC, USDT and others | n/a | SOL, SPL and Token-2022 (per Helius) |
-| Fees | 1% Shield withdrawal; 0.01 USDC per Gas send | 0.35% + 0.006 SOL or SPL equivalent per recipient on Solana | n/a | See Helius docs |
+| Fees | 1% Shield withdrawal; Gas = network cost + 1–2% platform fee | 0.35% + 0.006 SOL or SPL equivalent per recipient on Solana | n/a | See Helius docs |
 | Audits | No formal third-party audit yet | Docs state 14 audits on Solana | n/a | Formal verification underway per Helius |
 
 ## Ghost
@@ -44,7 +44,7 @@ In late 2026, the live options for private transfers on Solana are Privacy Cash,
 Ghost Labs is the team behind Ghost, an open-source (MIT) privacy suite for USDC on Solana with two products: Ghost Shield, a fixed-denomination zero-knowledge pool, and Ghost Gas, prepaid USDC gas so a wallet with zero SOL can send.
 
 - **Shield:** deposit exactly 1 USDC, withdraw to a fresh address with a Groth16 proof built in the browser. Depth-10 tree, 1,024 deposits per pool. The relayer pays the fee, so the recipient needs no SOL. 1% fee enforced on-chain.
-- **Gas:** top up USDC from one wallet, get a gas note, and send from another wallet with zero SOL. 0.01 USDC per send.
+- **Gas:** top up USDC from one wallet, get a gas note, and send from another wallet with zero SOL. network cost + 1–2% platform fee per send.
 - **Limits:** proof verification happens in the relayer today, and only the designated relayer can withdraw, so the relayer is trusted. No formal audit yet. A single 1 USDC denomination. See [Is Ghost Labs safe?](/blog/is-ghost-labs-safe).
 
 ## Privacy Cash

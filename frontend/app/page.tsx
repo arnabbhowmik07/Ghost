@@ -31,7 +31,7 @@ const pillars = [
   {
     title: "Gasless",
     sub: ["Zero SOL.", "Just a signature."],
-    body: "X2 signs the token transfer. Ghost’s relayer is the fee payer, debits the note a flat USDC fee, and the recipient gets the tokens.",
+    body: "X2 signs the token transfer. Ghost’s relayer is the fee payer and debits the note for that send’s network cost plus a 1–2% platform fee.",
     bg: "#3f3d3e",
     kind: "diode" as const,
   },
@@ -136,9 +136,9 @@ const cases: Case[] = [
       c.name === "Circle USDC"
         ? "Ghost Gas debits prepaid credit in Circle USDC. Same mint wallets already hold."
         : c.name === "Treasury ATA"
-          ? "X1 deposits land here as prepaid credit. Each sponsored send debits a flat fee from the note."
+          ? "X1 deposits land here as prepaid credit. Each sponsored send debits the note for network cost plus a 1–2% platform fee."
           : c.name === "Relayer"
-            ? "Before it submits, the relayer checks the request off-chain. Then it fronts SOL and skims a small USDC fee from prepaid credit."
+            ? "Before it submits, the relayer checks the request off-chain. Then it fronts SOL and debits prepaid credit for that send’s cost plus a 1–2% platform fee."
             : c.name === "Pool PDA"
               ? "The pool PDA tracks the next leaf index, denomination, fee bps, and the designated relayer that may call withdraw."
               : "Every deposit lands here as an anonymous fingerprint. The more deposits it holds, the harder it is for anyone to link a withdrawal to a depositor.",
@@ -223,7 +223,18 @@ export default function Home() {
             <h2 className="t-48 max-w-[16ch]">How Ghost Gas works</h2>
             <p className="t-16 mt-5 max-w-[36ch] font-normal leading-[1.5] text-ink/65">
               In plain terms: one wallet pays for gas ahead of time. Another wallet can send
-              tokens without holding any SOL.
+              tokens without holding any SOL. Read the{" "}
+              <a href="/docs/how-it-works" className="underline decoration-ink/25 underline-offset-4">
+                docs
+              </a>
+              , or the guide{" "}
+              <a
+                href="/blog/send-usdc-on-solana-without-sol"
+                className="underline decoration-ink/25 underline-offset-4"
+              >
+                send USDC without SOL
+              </a>
+              .
             </p>
           </Reveal>
           <Reveal delay={80}>
@@ -320,14 +331,18 @@ export default function Home() {
             <Reveal>
               <p className="t-32 max-w-[640px]">
                 Prepaid credit means X2 never needs SOL. The note stays with you, Ghost sponsors
-                each send, and a flat USDC fee comes out of the credit - not a SOL transfer from X1
-                to X2.
+                each send, and the debit matches that transaction&apos;s network cost plus a 1–2%
+                platform fee - not a SOL transfer from X1 to X2.{" "}
+                <a href="/docs/fees" className="underline decoration-ink/25 underline-offset-4">
+                  Fee details
+                </a>
+                .
               </p>
               <dl className="mt-12 grid max-w-[640px] grid-cols-3 border-t border-ink/15">
                 {[
                   ["0 SOL", "on the signing wallet"],
                   ["1 note", "funds many sponsored sends"],
-                  ["$0.01", "USDC fee per send"],
+                  ["1–2%", "platform fee + network cost"],
                 ].map(([v, k]) => (
                   <div
                     key={k}
@@ -494,7 +509,22 @@ export default function Home() {
               <h2 className="t-48 mt-8">Questions, answered.</h2>
               <p className="t-16 mt-6 max-w-[380px] font-normal leading-[1.5] text-ink/70">
                 The short version: your secret stays on your device, you never need SOL to receive,
-                and every account is public on Solana.
+                and every account is public on Solana. Deeper answers live in the{" "}
+                <a href="/docs" className="underline decoration-ink/25 underline-offset-4">
+                  docs
+                </a>{" "}
+                and{" "}
+                <a href="/blog" className="underline decoration-ink/25 underline-offset-4">
+                  blog
+                </a>
+                , including{" "}
+                <a
+                  href="/blog/ghost-labs-fees-explained"
+                  className="underline decoration-ink/25 underline-offset-4"
+                >
+                  fees
+                </a>{" "}
+                (network cost + 1–2% platform fee).
               </p>
             </div>
           </div>

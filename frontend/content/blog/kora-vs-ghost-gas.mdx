@@ -23,7 +23,7 @@ faq:
 
 Kora and Ghost Gas both let a Solana user transact without holding SOL by having a relayer pay the fee, but they solve different problems. Kora is general-purpose fee-relayer infrastructure from the Solana Foundation, while Ghost Gas is a prepaid USDC credit system designed so the wallet that pays and the wallet that spends are never linked by a SOL transfer.
 
-> **Short answer:** Kora is a paymaster you run: it validates a transaction, usually checks that it includes a token payment to the operator, and co-signs as fee payer. Ghost Gas is a hosted product built on its own relayer: you prepay USDC from one wallet, get a gas note, and spend from another wallet with zero SOL at 0.01 USDC per send. Pick Kora for flexible sponsorship in your own app; pick Ghost Gas when the funding link matters.
+> **Short answer:** Kora is a paymaster you run: it validates a transaction, usually checks that it includes a token payment to the operator, and co-signs as fee payer. Ghost Gas is a hosted product built on its own relayer: you prepay USDC from one wallet, get a gas note, and spend from another wallet with zero SOL with a debit sized to each send's network cost plus a 1–2% platform fee. Pick Kora for flexible sponsorship in your own app; pick Ghost Gas when the funding link matters.
 
 *Disclosure: Ghost Labs builds Ghost Gas. Kora facts below come from the [Solana docs](https://solana.com/docs/tools/kora/getting-started) and the [Kora repo](https://github.com/solana-foundation/kora).*
 
@@ -50,7 +50,7 @@ Ghost Gas flow:
 
 1. **X1 tops up.** A funding wallet sends USDC (or an allowlisted token, priced via Jupiter with a 2% haircut) to the Ghost treasury with a memo carrying a new note commitment. The relayer verifies it and issues a gas note.
 2. **X2 spends.** A different wallet, with zero SOL, calls prepare with the note. The relayer builds a transfer with itself as fee payer.
-3. **Relayer co-signs.** After X2 signs, the relayer re-checks the instruction shape, debits 0.01 USDC from the note, co-signs, and broadcasts. Failed broadcasts are refunded.
+3. **Relayer co-signs.** After X2 signs, the relayer re-checks the instruction shape, debits the note for that send's network cost plus a 1–2% platform fee, co-signs, and broadcasts. Failed broadcasts are refunded.
 
 The policy is narrow: compute budget limit and price (capped), at most one idempotent token-account creation for the destination, and exactly one `TransferChecked`. See [How it works](/docs/how-it-works) and the [API docs](/docs/api).
 
@@ -62,7 +62,7 @@ The policy is narrow: compute budget limit and price (capped), at most one idemp
 | Form | Self-hosted JSON-RPC paymaster | Hosted relayer plus open-source code (MIT) |
 | Who pays the fee | User, in-transaction token payment (or free) | Prepaid credit from a separate funding wallet |
 | Scope | Configurable programs and tokens | One SPL `TransferChecked` per sponsored send |
-| Pricing | Margin, fixed, or free | Flat 0.01 USDC per send; 1% top-up fee |
+| Pricing | Margin, fixed, or free | Network-cost debit + 1–2% platform fee (covers slippage) |
 | Funding link | Payment comes from the signing wallet | Funding wallet and spending wallet are separate |
 | State | Stateless per transaction | Off-chain credit ledger (trusted) |
 

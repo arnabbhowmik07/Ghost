@@ -23,7 +23,7 @@ faq:
 
 You can add gasless USDC transfers to a Solana app by having a relayer act as fee payer: your user's wallet signs the token transfer, and the relayer co-signs, pays the SOL, and charges the user in USDC. Ghost's open-source relayer does this with prepaid gas notes through five HTTP endpoints, and this guide walks through them using the actual API in the repo.
 
-> **Short answer:** Fetch `/v1/gas/config`, quote a top-up with `/v1/gas/credits/quote`, create a gas note with `createGasNote` from the SDK, have a funding wallet send USDC to the treasury with a memo of the note's commitment, register it with `/v1/gas/credits/deposit`, then for each send call `/v1/gas/prepare`, have the spending wallet sign, and post to `/v1/gas/submit`. The relayer debits 0.01 USDC per send by default.
+> **Short answer:** Fetch `/v1/gas/config`, quote a top-up with `/v1/gas/credits/quote`, create a gas note with `createGasNote` from the SDK, have a funding wallet send USDC to the treasury with a memo of the note's commitment, register it with `/v1/gas/credits/deposit`, then for each send call `/v1/gas/prepare`, have the spending wallet sign, and post to `/v1/gas/submit`. The relayer debits network cost + 1–2% platform fee per send by default.
 
 Ghost Labs is the team behind Ghost, an open-source privacy suite for USDC on Solana: Ghost Gas is prepaid USDC gas so a wallet with zero SOL can send, and Ghost Shield is a fixed 1 USDC zero-knowledge pool.
 
@@ -60,7 +60,7 @@ const post = (path: string, body: unknown) =>
 
 const cfg = await fetch(`${RELAYER}/v1/gas/config`).then((r) => r.json());
 // cfg.enabled, cfg.feePayer, cfg.treasury (treasury token account),
-// cfg.creditFeeRaw ("10000" = 0.01 USDC), cfg.protocolFeeBps, cfg.maxPerHour,
+// cfg.creditFeeRaw (host-configured base units), cfg.protocolFeeBps, cfg.maxPerHour,
 // cfg.usdcMint, cfg.creditDepositMints, cfg.creditHaircutBps
 ```
 
@@ -179,7 +179,7 @@ Useful settings: `GAS_CREDIT_FEE_RAW` (default `10000`), `GAS_PROTOCOL_FEE_BPS` 
 
 ## Known caveat
 
-The flat 0.01 USDC fee does not cover creating a recipient's token account. If you run a relayer, consider limiting new-account destinations or adding a surcharge. See [What a USDC token account (ATA) is](/blog/usdc-token-account-ata-explained).
+A minimum signature-only debit does not cover creating a recipient's token account. If you run a relayer, consider limiting new-account destinations or adding a surcharge. See [What a USDC token account (ATA) is](/blog/usdc-token-account-ata-explained).
 
 ## FAQ
 

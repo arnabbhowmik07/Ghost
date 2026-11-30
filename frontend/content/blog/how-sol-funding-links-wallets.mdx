@@ -63,7 +63,7 @@ With Ghost Gas:
 
 1. **X1 prepays.** A funding wallet sends USDC to the Ghost treasury with a memo tied to a new note commitment and receives a gas note.
 2. **X2 signs.** The spending wallet, with zero SOL, presents the note and signs its USDC transfer.
-3. **Ghost pays.** The relayer is the fee payer, pays the SOL, and debits 0.01 USDC from the note.
+3. **Ghost pays.** The relayer is the fee payer, pays the SOL, and debits the note for that send's network cost plus a 1–2% platform fee.
 
 On-chain, X2's transactions show Ghost's relayer as fee payer. There is no SOL transfer from X1 to X2. The observer sees X1 paying Ghost and, separately, X2 sending USDC with Ghost paying fees. See [How it works](/docs/how-it-works).
 

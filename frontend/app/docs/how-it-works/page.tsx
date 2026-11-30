@@ -46,7 +46,8 @@ export default function HowItWorksDocsPage() {
       <DocsP>
         Ghost Gas removes the SOL handoff. X1 prepays Ghost in USDC and gets a gas
         note. X2 attaches the note and signs an SPL transfer. Ghost’s relayer is
-        the feePayer, pays SOL on-chain, and debits a flat USDC fee from the note.
+        the feePayer, pays SOL on-chain, and debits the note for that send&apos;s
+        network cost plus a 1–2% platform fee that covers slippage.
       </DocsP>
 
       <DocsH2>Roles</DocsH2>

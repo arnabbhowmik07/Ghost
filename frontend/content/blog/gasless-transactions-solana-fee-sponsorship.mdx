@@ -14,7 +14,7 @@ faq:
   - q: "What stops someone from draining a sponsor's SOL?"
     a: "Sponsors validate every transaction before signing: allowed programs and instructions, caps on compute and priority fees, rate limits, and proof of payment."
   - q: "How does Ghost Gas sponsor fees?"
-    a: "Ghost's relayer is the fee payer. It accepts only a strict instruction shape, debits a flat 0.01 USDC from your prepaid gas note, co-signs, and broadcasts."
+    a: "Ghost's relayer is the fee payer. It accepts only a strict instruction shape, debits your prepaid gas note for that send's network cost plus a 1–2% platform fee, co-signs, and broadcasts."
   - q: "Is fee sponsorship a Solana feature or a third-party hack?"
     a: "It is native. Any signer on a Solana transaction can be the fee payer, which Solana's own docs describe as fee sponsorship or gas abstraction."
 ---
@@ -76,7 +76,7 @@ Ghost's relayer applies a strict policy, from `relayer/src/gas.ts` in the [repo]
 - The relayer must not appear as the source or authority of the transfer.
 - 30 sponsored sends per hour per sender or IP by default.
 
-The relayer builds the transaction, you sign it, it re-checks the shape, debits 0.01 USDC from your gas note, co-signs, and broadcasts. If the broadcast fails, the debit is refunded. See [How it works](/docs/how-it-works) and the [API docs](/docs/api).
+The relayer builds the transaction, you sign it, it re-checks the shape, debits your gas note for that send's network cost plus a 1–2% platform fee, co-signs, and broadcasts. If the broadcast fails, the debit is refunded. See [How it works](/docs/how-it-works) and the [API docs](/docs/api).
 
 ## Why prepaid instead of per-transaction?
 
@@ -96,7 +96,7 @@ Not through a normal token transfer. Moving SPL tokens requires the owner's sign
 Sponsors validate every transaction before signing: allowed programs and instructions, caps on compute and priority fees, rate limits, and proof of payment.
 
 **How does Ghost Gas sponsor fees?**
-Ghost's relayer is the fee payer. It accepts only a strict instruction shape, debits a flat 0.01 USDC from your prepaid gas note, co-signs, and broadcasts.
+Ghost's relayer is the fee payer. It accepts only a strict instruction shape, debits your prepaid gas note for that send's network cost plus a 1–2% platform fee, co-signs, and broadcasts.
 
 **Is fee sponsorship a Solana feature or a third-party hack?**
 It is native. Any signer on a Solana transaction can be the fee payer, which Solana's own docs describe as fee sponsorship or gas abstraction.

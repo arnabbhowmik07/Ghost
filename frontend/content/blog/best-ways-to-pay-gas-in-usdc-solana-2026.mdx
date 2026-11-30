@@ -66,7 +66,7 @@ Solana's [fee sponsorship cookbook](https://solana.com/developers/cookbook/trans
 
 Ghost Labs is the team behind Ghost, an open-source privacy suite for USDC on Solana: Ghost Gas lets a wallet with zero SOL send using prepaid USDC credit, and Ghost Shield unlinks withdrawals from deposits with zero-knowledge proofs.
 
-A funding wallet tops up USDC and receives a gas note. Any wallet holding the note can make sponsored sends with zero SOL. Ghost's relayer pays the SOL and debits a flat 0.01 USDC per send. The top-up carries a 1% protocol fee by default, so 5 USDC becomes 4.95 USDC of credit, or 495 sends.
+A funding wallet tops up USDC and receives a gas note. Any wallet holding the note can make sponsored sends with zero SOL. Ghost's relayer pays the SOL and debits the note for the actual network cost of that send plus a 1–2% platform fee. The top-up carries a 1–2% platform fee on top-ups that covers slippage, so credited USDC is slightly below the deposit.
 
 - Pros: the paying and spending wallets are separate, with no SOL transfer between them; works from a wallet with no SOL at all.
 - Cons: early mainnet pilot; credit ledger is off-chain and trusted; the note is a bearer secret; no formal audit yet; one transfer per sponsored transaction.

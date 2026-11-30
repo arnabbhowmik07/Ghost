@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { notFound } from "next/navigation";
 import { getAllPostSlugs, getPostBySlug } from "@/lib/blog";
 import {
   categoryForPost,
@@ -10,6 +11,7 @@ export const runtime = "nodejs";
 export const alt = "Ghost Labs blog";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return getAllPostSlugs().map((slug) => ({ slug }));
@@ -20,12 +22,12 @@ type Props = { params: Promise<{ slug: string }> };
 export default async function BlogOpengraphImage({ params }: Props) {
   const { slug } = await params;
   const post = getPostBySlug(slug);
-  const title = post?.title ?? "Ghost Labs";
-  const description =
-    post?.description ?? "Private USDC and prepaid gas on Solana.";
-  const tags = post?.tags ?? ["ghost-labs"];
+  if (!post) notFound();
+
+  const title = post.title;
+  const description = post.description;
   const theme = themeForSlug(slug);
-  const category = categoryForPost({ tags });
+  const category = categoryForPost(post);
   const tagline = taglineForCategory(category);
 
   const titleSize =

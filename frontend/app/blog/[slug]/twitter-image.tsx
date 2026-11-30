@@ -4,5 +4,6 @@ export {
   size,
   contentType,
   generateStaticParams,
+  dynamicParams,
   runtime,
 } from "./opengraph-image";

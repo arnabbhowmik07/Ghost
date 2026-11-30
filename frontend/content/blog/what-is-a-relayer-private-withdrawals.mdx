@@ -53,7 +53,7 @@ For Ghost Gas, the relayer:
 - verifies top-ups (successful transfer, at most 15 minutes old, exact amount, memo matches the note commitment, never claimed before) and issues gas notes,
 - builds sponsored USDC transfers with itself as fee payer,
 - checks that only allowlisted instructions are present,
-- debits 0.01 USDC from the note, co-signs, broadcasts, and refunds the debit if broadcast fails.
+- debits the note for that send's network cost plus a 1–2% platform fee, co-signs, broadcasts, and refunds the debit if broadcast fails.
 
 See [What is a gasless transaction on Solana?](/blog/gasless-transactions-solana-fee-sponsorship).
 
