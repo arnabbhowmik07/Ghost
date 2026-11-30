@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Nav } from "@/components/landing/Nav";
 import { SiteFooter } from "@/components/site-footer";
 import { getAllPosts } from "@/lib/blog";
-import { categoryForPost, themeForSlug } from "@/lib/blog-banner";
+import { categoryForPost } from "@/lib/blog-banner";
 import { SITE_URL } from "@/lib/links";
 
 export const metadata: Metadata = {
@@ -41,19 +41,23 @@ export default function BlogIndexPage() {
           {posts.length === 0 ? (
             <p className="t-16 text-ink/55">No posts yet.</p>
           ) : (
-            <ul className="mx-auto max-w-[720px] border-t border-ink/15">
+            <ul className="mx-auto max-w-[720px] space-y-10">
               {posts.map((post) => {
-                const theme = themeForSlug(post.slug);
                 const category = categoryForPost(post);
                 return (
-                  <li key={post.slug} className="border-b border-ink/15 py-8">
+                  <li key={post.slug}>
                     <Link href={`/blog/${post.slug}`} className="group block">
-                      <div className="flex items-center gap-3">
-                        <span
-                          className="h-2.5 w-2.5 shrink-0"
-                          style={{ background: theme.bg, boxShadow: `inset 0 0 0 1px ${theme.fg}33` }}
-                          aria-hidden
+                      <div className="overflow-hidden border border-ink/10 bg-ink/5 transition-opacity group-hover:opacity-90">
+                        {/* eslint-disable-next-line @next/next/no-img-element -- dynamic OG route */}
+                        <img
+                          src={`/blog/${post.slug}/opengraph-image`}
+                          alt=""
+                          width={1200}
+                          height={630}
+                          className="block h-auto w-full"
                         />
+                      </div>
+                      <div className="mt-4 flex items-center gap-3">
                         <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-ink/45">
                           {category}
                         </span>
@@ -64,10 +68,10 @@ export default function BlogIndexPage() {
                           {post.date}
                         </time>
                       </div>
-                      <h2 className="t-28 mt-3 transition-opacity group-hover:opacity-70">
+                      <h2 className="t-28 mt-2 transition-opacity group-hover:opacity-70">
                         {post.title}
                       </h2>
-                      <p className="t-16 mt-3 max-w-[52ch] font-normal leading-[1.5] text-ink/60">
+                      <p className="t-16 mt-2 max-w-[52ch] font-normal leading-[1.5] text-ink/60">
                         {post.description}
                       </p>
                     </Link>

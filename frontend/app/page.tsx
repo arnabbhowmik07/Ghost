@@ -18,6 +18,7 @@ import {
 } from "@/lib/landing-site";
 import { SiteFooter } from "@/components/site-footer";
 import { SITE_FAQS } from "@/lib/aeo";
+import { LINKS } from "@/lib/links";
 
 const pillars = [
   {
@@ -152,7 +153,7 @@ export default function Home() {
     <div id="top" className="landing-root">
       <Nav />
 
-      <div className="md:flex md:h-[100svh] md:min-h-[540px] md:flex-col">
+      <div className="relative md:flex md:h-[100svh] md:min-h-[540px] md:flex-col">
         <header className="gutter bg-paper pb-[56px] pt-[150px] md:shrink-0 md:pb-[clamp(28px,7vh,72px)] md:pt-[clamp(96px,16vh,150px)]">
           <div className="grid items-end gap-8 md:grid-cols-[1fr_minmax(0,584px)] md:gap-10">
             <h1 className="t-68">
@@ -191,13 +192,29 @@ export default function Home() {
                 ))}
               </ul>
             </div>
-            <div className="-mx-5 overflow-x-auto px-5 pb-12 md:relative md:mx-0 md:min-h-0 md:overflow-visible md:p-0">
+            <div className="-mx-5 overflow-x-auto px-5 pb-24 md:relative md:mx-0 md:min-h-0 md:overflow-visible md:p-0">
               <div className="md:absolute md:inset-0 md:py-[clamp(16px,5vh,56px)]">
                 <FlowDiagram className="h-auto w-full min-w-[760px] md:h-full md:min-w-0" />
               </div>
             </div>
           </div>
         </section>
+
+        <a
+          href={LINKS.productHunt}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="absolute bottom-4 right-4 z-10 sm:bottom-5 sm:right-5 md:bottom-6 md:right-6"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element -- Product Hunt embed badge */}
+          <img
+            alt="Ghost - Prepaid gas for Solana: pay fees in USDC, no SOL needed | Product Hunt"
+            width={250}
+            height={54}
+            src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1336055&theme=light&t=1796069597132"
+            className="h-[54px] w-[250px] max-w-[min(250px,calc(100vw-2rem))]"
+          />
+        </a>
       </div>
 
       <section className="gutter border-b border-ink/10 bg-cream py-[72px] md:py-[96px]">

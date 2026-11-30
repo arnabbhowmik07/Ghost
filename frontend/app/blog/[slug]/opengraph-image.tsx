@@ -29,7 +29,7 @@ export default async function BlogOpengraphImage({ params }: Props) {
   const tagline = taglineForCategory(category);
 
   const titleSize =
-    title.length > 72 ? 52 : title.length > 48 ? 58 : title.length > 32 ? 64 : 72;
+    title.length > 72 ? 44 : title.length > 48 ? 50 : title.length > 32 ? 56 : 60;
 
   return new ImageResponse(
     (

@@ -24,6 +24,8 @@ export const LINKS = {
   telegram: "https://t.me/ghostlabshq_xyz",
   discord: "https://discord.gg/XSPszRsTZY",
   linkedin: "https://www.linkedin.com/company/ghostlabshq",
+  productHunt:
+    "https://www.producthunt.com/products/ghost-10?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-ghost-10",
   ambassador: "https://forms.gle/6WNNsDzP1eyA3vhf9",
   terms: "/terms",
   privacy: "/privacy",
