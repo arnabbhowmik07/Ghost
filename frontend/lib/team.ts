@@ -105,7 +105,7 @@ export const TEAM: TeamMember[] = [
     firstName: "Oluwatukesi",
     lastName: "Israel",
     role: "Junior Manager",
-    image: "/team/oluwatukesi.png",
+    image: "/team/oluwatukesi.jpg",
     imageAlt: "Oluwatukesi Israel, junior manager at Ghost Labs",
     x: "https://x.com/Web3Tuke_",
     xHandle: "@Web3Tuke_",

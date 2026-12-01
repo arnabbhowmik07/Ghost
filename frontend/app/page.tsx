@@ -204,7 +204,7 @@ export default function Home() {
           href={LINKS.productHunt}
           target="_blank"
           rel="noopener noreferrer"
-          className="absolute bottom-4 right-4 z-10 sm:bottom-5 sm:right-5 md:bottom-6 md:right-6"
+          className="absolute bottom-20 right-4 z-10 sm:bottom-5 sm:right-5 md:bottom-6 md:right-6"
         >
           {/* eslint-disable-next-line @next/next/no-img-element -- Product Hunt embed badge */}
           <img

@@ -17,9 +17,15 @@ export default function manifest(): MetadataRoute.Manifest {
     categories: ["finance", "utilities"],
     icons: [
       {
-        src: "/icon.svg",
-        type: "image/svg+xml",
-        sizes: "any",
+        src: "/icon-192",
+        type: "image/png",
+        sizes: "192x192",
+        purpose: "any",
+      },
+      {
+        src: "/icon-512",
+        type: "image/png",
+        sizes: "512x512",
         purpose: "any",
       },
       {
