@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import {
   ArrowDownToLine,
   ArrowUpFromLine,
+  Banknote,
   Notebook,
   Send,
   WalletCards,
@@ -28,6 +29,7 @@ import { SHIELD_ENABLED } from "@/lib/config";
 const gasItems = [
   { href: "/app/send", label: "Send", icon: Send },
   { href: "/app/credits", label: "Credits", icon: WalletCards },
+  { href: "/app/pay", label: "Pay USDC", icon: Banknote },
 ];
 
 const shieldItems = [

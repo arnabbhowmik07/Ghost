@@ -56,11 +56,12 @@
 
 ## 1. What this is and who it's for
 
-**Ghost Gas** is prepaid fee sponsorship for Solana SPL transfers.
+**Ghost Gas** is fee sponsorship for Solana SPL transfers — prepaid by default, with optional pay-as-you-go.
 
 - Someone with funds (a **primary wallet**) deposits USDC — or another allowed asset priced to USD — into Ghost and receives a **gas note** (`ghost-gas:v1:…`).
 - A second wallet (an **alt wallet**, often with **zero SOL**) attaches that note, picks a token and recipient, and signs.
 - Ghost's relayer is `feePayer` (pays SOL on-chain) and **debits a flat USDC fee** from the note.
+- **Pay USDC (separate feature, off by default):** no note — send N USDC; debit **N + network gas + 1–2%** in one tx. UI `/app/pay`. Routes: `POST /v1/gas/payg/quote` + `/v1/gas/payg/submit`. Spec: `docs/specs/pay-as-you-go-gas.md`.
 
 Tokens move **directly** from the alt wallet to the recipient. They never pass through Ghost.
 
@@ -217,7 +218,8 @@ Alt + gas note ── sign SPL TransferChecked ──► Recipient
 | Piece | Path |
 |---|---|
 | Top up | `POST /v1/gas/credits/deposit` · UI `/app/credits` |
-| Sponsor | `POST /v1/gas/prepare` + `/v1/gas/submit` (both need `gasNote`) · UI `/app/send` |
+| Sponsor (prepaid) | `POST /v1/gas/prepare` + `/v1/gas/submit` (both need `gasNote`) · UI `/app/send` |
+| Pay USDC | `POST /v1/gas/payg/quote` + `/v1/gas/payg/submit` · UI `/app/pay` (when enabled) |
 | Shield (mainnet) | `/app/deposit`, `/app/withdraw`, `/app/notes` |
 
 ---

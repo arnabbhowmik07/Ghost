@@ -51,7 +51,7 @@ export default function SendPage() {
   const [result, setResult] = useState<{
     signature: string;
     explorer: string;
-    creditRemaining: string;
+    creditRemaining?: string;
   } | null>(null);
 
   const activeToken = useMemo(() => {
@@ -68,12 +68,14 @@ export default function SendPage() {
 
   useEffect(() => {
     fetchGasConfig()
-      .then(setGas)
+      .then((cfg) => {
+        setGas(cfg);
+        const stored = listGasNotes();
+        setNotes(stored);
+        if (stored[0]?.note) setGasNote(stored[0].note);
+        else setShowGas(true);
+      })
       .catch(() => setGas(null));
-    const stored = listGasNotes();
-    setNotes(stored);
-    if (stored[0]?.note) setGasNote(stored[0].note);
-    else setShowGas(true);
   }, []);
 
   useEffect(() => {
@@ -110,17 +112,13 @@ export default function SendPage() {
   }, [publicKey]);
 
   function setMax() {
-    if (activeToken) setAmount(activeToken.uiAmount);
+    if (!activeToken) return;
+    setAmount(activeToken.uiAmount);
   }
 
   async function onSend() {
     if (!connected || !publicKey || !signTransaction) {
       toast.error("Connect a wallet first.");
-      return;
-    }
-    if (!gasNote.trim()) {
-      setShowGas(true);
-      toast.error("Add a gas credit note so Ghost can pay the network fee.");
       return;
     }
     const recipient = to.trim();
@@ -144,7 +142,11 @@ export default function SendPage() {
       toast.error("Token mint looks invalid.");
       return;
     }
-
+    if (!gasNote.trim()) {
+      setShowGas(true);
+      toast.error("Add a gas credit note so Ghost can pay the network fee.");
+      return;
+    }
     if (gas?.allowedMints && gas.allowedMints.length > 0) {
       if (!gas.allowedMints.includes(mint)) {
         toast.error("This token isn’t allowlisted on the relayer.");
@@ -189,6 +191,7 @@ export default function SendPage() {
       setResult(out);
       setAmount("");
       toast.success("Sent");
+
       if (publicKey) {
         fetchWalletTokens(publicKey).then(setTokens).catch(() => undefined);
       }
@@ -204,7 +207,7 @@ export default function SendPage() {
   return (
     <AppWorkspace
       title="Send"
-      description="Sign the transfer. Ghost pays the network fee from your prepaid credit. The signing wallet can hold zero SOL. If the network stamp expires, Ghost refreshes it and asks you to approve again (up to 5 minutes)."
+      description="Prepaid Ghost Gas. Attach a gas note, sign the transfer — Ghost pays SOL. The signing wallet can hold zero SOL."
       actions={
         <>
           <StatusPill tone={creditOk ? "ok" : "warn"}>
@@ -249,10 +252,17 @@ export default function SendPage() {
 
           <RailBlock title="How it works">
             <ol className="list-decimal space-y-2 pl-4">
-              <li>Fund credit once from your main wallet.</li>
-              <li>Paste the note here (or keep the saved one).</li>
-              <li>Send any token. You only sign.</li>
+              <li>Top up USDC on Credits → get a gas note.</li>
+              <li>Attach the note here.</li>
+              <li>Sign once. Ghost pays SOL and debits the note.</li>
             </ol>
+            <p className="mt-3 text-[12px] text-ink/50">
+              Want to send USDC with no note? Use{" "}
+              <Link href="/app/pay" className="underline underline-offset-2">
+                Pay USDC
+              </Link>
+              .
+            </p>
           </RailBlock>
 
           {result ? (

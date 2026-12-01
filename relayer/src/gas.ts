@@ -102,6 +102,14 @@ export type GasConfigPublic = {
   multiAsset: boolean;
   creditHaircutBps: number;
   creditDepositMints: string[];
+  payg: {
+    enabled: boolean;
+    minFeeRaw: string;
+    marginBps: number;
+    protocolFeeBps: number;
+    maxFeeRaw: string;
+    quoteTtlSec: number;
+  };
 };
 
 export function getGasPublicConfig(): GasConfigPublic {
@@ -126,10 +134,18 @@ export function getGasPublicConfig(): GasConfigPublic {
       ? cfg.gasCreditHaircutBps
       : 200,
     creditDepositMints: effectiveDepositAllowlist(),
+    payg: {
+      enabled: cfg.paygEnabled,
+      minFeeRaw: cfg.paygMinFeeRaw,
+      marginBps: cfg.paygMarginBps,
+      protocolFeeBps: cfg.paygProtocolFeeBps,
+      maxFeeRaw: cfg.paygMaxFeeRaw,
+      quoteTtlSec: cfg.paygQuoteTtlSec,
+    },
   };
 }
 
-function assertPubkey(label: string, value: string): PublicKey {
+export function assertPubkey(label: string, value: string): PublicKey {
   try {
     return new PublicKey(value);
   } catch {
@@ -137,7 +153,7 @@ function assertPubkey(label: string, value: string): PublicKey {
   }
 }
 
-function parseAmount(raw: string): bigint {
+export function parseAmount(raw: string): bigint {
   if (!/^\d+$/.test(raw) || raw === "0") {
     throw Object.assign(new Error("amount must be a positive integer string"), {
       statusCode: 400,
@@ -156,7 +172,7 @@ function mintAllowed(mint: PublicKey): void {
   }
 }
 
-async function resolveTokenProgram(
+export async function resolveTokenProgram(
   connection: ReturnType<typeof getConnection>,
   mint: PublicKey,
 ): Promise<PublicKey> {
@@ -276,13 +292,19 @@ export async function prepareSponsoredTransfer(
   };
 }
 
-function readU32LE(data: Buffer, offset: number): number {
+export function readU32LE(data: Buffer, offset: number): number {
   return data.readUInt32LE(offset);
 }
 
-function readU64LE(data: Buffer, offset: number): bigint {
+export function readU64LE(data: Buffer, offset: number): bigint {
   return data.readBigUInt64LE(offset);
 }
+
+export const SPL_TAG_TRANSFER = TAG_TRANSFER;
+export const SPL_TAG_TRANSFER_CHECKED = TAG_TRANSFER_CHECKED;
+export const SPL_ATA_CREATE_IDEMPOTENT = ATA_CREATE_IDEMPOTENT;
+export const CB_TAG_SET_LIMIT = CB_SET_LIMIT;
+export const CB_TAG_SET_PRICE = CB_SET_PRICE;
 
 /** Wallet guard ixs (Lighthouse/Memo) must not touch the fee payer. */
 function assertWalletGuardKeys(

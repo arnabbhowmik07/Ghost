@@ -1,0 +1,8 @@
+flowchart LR
+  user[Wallet X2<br/>USDC, 0 SOL] -->|quote| relayer[Ghost relayer]
+  relayer -->|unsigned tx + fee| user
+  user -->|signTransaction| user
+  user -->|submit signed tx| relayer
+  relayer -->|feePayer SOL| solana[Solana]
+  solana -->|fee USDC| treasury[Ghost treasury ATA]
+  solana -->|amount USDC| recipient[Recipient ATA]

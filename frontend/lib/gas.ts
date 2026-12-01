@@ -17,6 +17,14 @@ export type GasConfig = {
   multiAsset?: boolean;
   creditHaircutBps?: number;
   creditDepositMints?: string[];
+  payg?: {
+    enabled: boolean;
+    minFeeRaw: string;
+    marginBps: number;
+    protocolFeeBps: number;
+    maxFeeRaw: string;
+    quoteTtlSec: number;
+  };
 };
 
 function b64ToBytes(b64: string): Uint8Array {

@@ -28,6 +28,7 @@ import {
   submitSponsoredTransfer,
   type GasPrepareInput,
 } from "./gas.js";
+import { quotePaygTransfer, submitPaygTransfer } from "./gas-payg.js";
 import { takeRateLimit } from "./gas-rate-limit.js";
 import {
   configureGasCredits,
@@ -236,6 +237,75 @@ export async function buildApp(
       }
     },
   );
+
+  app.post<{
+    Body: { from?: string; to?: string; amount?: string };
+  }>("/v1/gas/payg/quote", async (req, reply) => {
+    try {
+      const from = String(req.body?.from || "");
+      const to = String(req.body?.to || "");
+      const amount = String(req.body?.amount || "");
+      if (!from || !to || !amount) {
+        return reply.code(400).send({
+          error: "from, to, and amount required",
+          reason: "INPUT",
+        });
+      }
+      return await quotePaygTransfer({ from, to, amount });
+    } catch (err: any) {
+      const code =
+        err?.statusCode === 400 ||
+        err?.statusCode === 429 ||
+        err?.statusCode === 503
+          ? err.statusCode
+          : 500;
+      req.log.error(err);
+      return reply.code(code).send({
+        error: err?.message ?? "payg quote failed",
+        reason: err?.reason,
+        retryAfterSec: err?.retryAfterSec,
+      });
+    }
+  });
+
+  app.post<{
+    Body: { quoteId?: string; transaction?: string };
+  }>("/v1/gas/payg/submit", async (req, reply) => {
+    try {
+      const quoteId = String(req.body?.quoteId || "");
+      const transaction = String(req.body?.transaction || "");
+      if (!quoteId || !transaction) {
+        return reply.code(400).send({
+          error: "quoteId and transaction required",
+          reason: "INPUT",
+        });
+      }
+      const ipLimit = takeRateLimit(`payg:submit:${req.ip}`, cfg.gasMaxPerHour);
+      if (!ipLimit.ok) {
+        return reply.code(429).send({
+          error: "PAYG submit rate limit exceeded",
+          retryAfterSec: ipLimit.retryAfterSec,
+          reason: "RATE",
+        });
+      }
+      return await submitPaygTransfer({ quoteId, transaction });
+    } catch (err: any) {
+      const code =
+        err?.statusCode === 400 ||
+        err?.statusCode === 409 ||
+        err?.statusCode === 410 ||
+        err?.statusCode === 429 ||
+        err?.statusCode === 503
+          ? err.statusCode
+          : 500;
+      req.log.error(err);
+      return reply.code(code).send({
+        error: err?.message ?? "payg submit failed",
+        reason: err?.reason,
+        retryAfterSec: err?.retryAfterSec,
+      });
+    }
+  });
 
   app.get("/v1/pool", async () => pool());
 
