@@ -6,7 +6,7 @@
 
 ## Mainnet
 
-`.env.mainnet.example` + `npm run mainnet:preflight`. Circle USDC mint. Shield pool program on mainnet (`NEXT_PUBLIC_SHIELD_ENABLED=true`). Paid RPC required.
+`.env.mainnet.example` + `npm run mainnet:preflight`. Circle USDC mint. Paid RPC required. Shield UI is off (`NEXT_PUBLIC_SHIELD_ENABLED=false`).
 
 ## Flow
 
@@ -23,7 +23,6 @@ X2 + gas note ── sign SPL transfer ──► A1
 | Top up | `POST /v1/gas/credits/deposit`, UI `/app/credits` |
 | Sponsor | `POST /v1/gas/prepare` + `/v1/gas/submit` (both need `gasNote`), UI `/app/send` |
 | Pay USDC | `POST /v1/gas/payg/quote` + `/submit`, UI `/app/pay` (off by default; not linked to Send) |
-| Shield (mainnet) | `/app/deposit`, `/app/withdraw`, `/app/notes` |
 
 ## Key files
 

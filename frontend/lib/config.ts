@@ -29,15 +29,10 @@ export const PROGRAM_ID = new PublicKey(
 );
 
 /**
- * Ghost Shield (deposit/withdraw/notes). On by default; pool program is live
- * on mainnet. Set NEXT_PUBLIC_SHIELD_ENABLED=false to force off.
+ * Ghost Shield (deposit/withdraw/notes). Off in the app UI.
+ * Set NEXT_PUBLIC_SHIELD_ENABLED=true only if you intentionally re-enable it.
  */
-export const SHIELD_ENABLED = (() => {
-  const raw = process.env.NEXT_PUBLIC_SHIELD_ENABLED;
-  if (raw === "true") return true;
-  if (raw === "false") return false;
-  return true;
-})();
+export const SHIELD_ENABLED = process.env.NEXT_PUBLIC_SHIELD_ENABLED === "true";
 
 export function getUsdcMint(): PublicKey {
   const mint =

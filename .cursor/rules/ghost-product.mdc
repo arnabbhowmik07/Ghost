@@ -24,9 +24,9 @@ Not prepaid. No gas note. User sends N USDC; wallet is debited **N + network gas
 - Flag: `PAYG_ENABLED` (default off). Fee: `PAYG_PROTOCOL_FEE_BPS` (default 150 = 1.5%).
 - APIs: `/v1/gas/payg/quote` + `/v1/gas/payg/submit`. UI: `/app/pay` only — **not** mixed into `/app/send`.
 
-## Secondary: Ghost Shield
+## Ghost Shield (not in app UI)
 
-Fixed 1 USDC private pool (deposit note → ZK withdraw). Optional private on-ramp alongside Gas. **Mainnet:** Shield pool program is deployed (`NEXT_PUBLIC_SHIELD_ENABLED=true`).
+Fixed 1 USDC private pool still exists in the codebase/program, but Deposit / Withdraw / Notes are **removed from the app sidebar** and `NEXT_PUBLIC_SHIELD_ENABLED` defaults off.
 
 ## Trust
 
