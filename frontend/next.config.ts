@@ -75,6 +75,7 @@ const nextConfig: NextConfig = {
     "@ghost/sdk",
     "@reown/appkit",
     "@reown/appkit-adapter-solana",
+    "react-tweet",
   ],
   webpack: (config) => {
     config.resolve.fallback = {

@@ -320,6 +320,15 @@ html {
   background-size: var(--gs, 24px) var(--gs, 24px);
 }
 
+/* Featured X embeds — sit cleanly on cream */
+.featured-tweet .react-tweet-theme {
+  --tweet-container-margin: 0;
+  --tweet-border: 1px solid rgba(37, 35, 36, 0.12);
+  --tweet-bg-color: #fefbf6;
+  --tweet-bg-color-hover: #f7f3eb;
+  max-width: 100%;
+}
+
 /* ── motion ── */
 
 .reveal {
