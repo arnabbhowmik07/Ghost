@@ -69,7 +69,7 @@ export function DemoVideo() {
           onPointerMove={onMove}
           onPointerLeave={() => opacity.set(0)}
           onClick={() => setOpen(true)}
-          className="group relative mt-10 aspect-video w-full cursor-none overflow-hidden bg-night text-left outline-none ring-ink/20 focus-visible:ring-2"
+          className="group relative mt-10 aspect-square w-full max-w-[520px] cursor-none overflow-hidden bg-night text-left outline-none ring-ink/20 focus-visible:ring-2"
         >
           <motion.div
             style={{ x, y, opacity }}
@@ -79,10 +79,11 @@ export function DemoVideo() {
             Play
           </motion.div>
 
+          {/* Cover-crop 16:9 into the square frame */}
           <iframe
             src={PREVIEW_SRC}
             title="Ghost Gas demo preview"
-            className="pointer-events-none h-[115%] w-[115%] -translate-x-[6%] -translate-y-[6%] scale-[1.02] border-0"
+            className="pointer-events-none absolute left-1/2 top-1/2 h-[100%] w-[177.78%] max-w-none -translate-x-1/2 -translate-y-1/2 border-0"
             allow="autoplay; encrypted-media"
             loading="lazy"
           />
