@@ -640,18 +640,6 @@ export async function registerGasCreditDeposit(params: {
       }
     }
 
-    // Re-check after slow path (another writer may have finished).
-    if (getCredit(commitment)) {
-      throw Object.assign(new Error("Commitment already registered"), {
-        statusCode: 400,
-      });
-    }
-    if (getCreditByDepositTx(txSignature)) {
-      throw Object.assign(new Error("Deposit transaction already registered"), {
-        statusCode: 400,
-      });
-    }
-
     const priced = await quoteGasCreditDeposit({
       mint: depositMint,
       amount: params.amount,
@@ -668,9 +656,22 @@ export async function registerGasCreditDeposit(params: {
       createdAt: now,
       updatedAt: now,
     };
-    credits.push(row);
-    saveCredits();
-    return row;
+    return withCommitmentLock(commitment, async () => {
+      // Re-check under the lock: another writer may have finished.
+      if (getCredit(commitment)) {
+        throw Object.assign(new Error("Commitment already registered"), {
+          statusCode: 400,
+        });
+      }
+      if (getCreditByDepositTx(txSignature)) {
+        throw Object.assign(new Error("Deposit transaction already registered"), {
+          statusCode: 400,
+        });
+      }
+      credits.push(row);
+      saveCredits();
+      return row;
+    });
   } finally {
     endDepositReservation(txSignature);
   }
