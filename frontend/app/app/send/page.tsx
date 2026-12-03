@@ -32,8 +32,13 @@ import {
 import { recordActivity } from "@/lib/activity";
 import { fetchWalletTokens, type WalletToken } from "@/lib/token-balances";
 import { shortAddr } from "@/lib/ghost";
+import {
+  TOKEN_SELECT_CUSTOM,
+  TokenSelect,
+} from "@/components/token-select";
+import { TokenIcon } from "@/components/token-icon";
 
-const CUSTOM = "__custom__";
+const CUSTOM = TOKEN_SELECT_CUSTOM;
 
 export default function SendPage() {
   const { publicKey, signTransaction, connected } = useGhostWallet();
@@ -313,23 +318,15 @@ export default function SendPage() {
                   <span className="text-[12px] text-ink/45">Loading…</span>
                 ) : null}
               </div>
-              <select
+              <TokenSelect
                 id="token"
-                className="mt-2 h-12 w-full border border-ink/15 bg-cream px-3 text-[15px] text-ink outline-none focus-visible:ring-2 focus-visible:ring-ink/20"
+                tokens={tokens}
                 value={selected || CUSTOM}
-                onChange={(e) => setSelected(e.target.value)}
+                onChange={setSelected}
+                allowCustom
+                emptyLabel="No tokens found; paste mint"
                 data-testid="send-token"
-              >
-                {tokens.length === 0 ? (
-                  <option value={CUSTOM}>No tokens found; paste mint</option>
-                ) : null}
-                {tokens.map((t) => (
-                  <option key={t.mint} value={t.mint}>
-                    {t.label} · {t.uiAmount}
-                  </option>
-                ))}
-                <option value={CUSTOM}>Other token (paste mint)…</option>
-              </select>
+              />
               {selected === CUSTOM ? (
                 <Input
                   className="mt-2 h-11 rounded-none border-ink/15 bg-cream font-mono text-xs"
@@ -340,11 +337,16 @@ export default function SendPage() {
                 />
               ) : null}
               {activeToken ? (
-                <p className="mt-2 text-[12px] text-ink/50">
+                <p className="mt-2 flex items-center gap-2 text-[12px] text-ink/50">
+                  <TokenIcon
+                    symbol={activeToken.label}
+                    icon={activeToken.icon}
+                    size={16}
+                  />
                   Available {activeToken.uiAmount}
                   <button
                     type="button"
-                    className="ml-3 underline underline-offset-2"
+                    className="underline underline-offset-2"
                     onClick={setMax}
                   >
                     Max
@@ -355,15 +357,27 @@ export default function SendPage() {
 
             <div>
               <Label htmlFor="amount">Amount</Label>
-              <Input
-                id="amount"
-                className="mt-2 h-12 rounded-none border-ink/15 bg-cream text-[22px] tracking-[-0.02em]"
-                value={amount}
-                onChange={(e) => setAmount(e.target.value)}
-                placeholder="0.00"
-                inputMode="decimal"
-                data-testid="send-amount"
-              />
+              <div className="relative mt-2">
+                <Input
+                  id="amount"
+                  className="h-12 rounded-none border-ink/15 bg-cream pr-16 text-[22px] tracking-[-0.02em]"
+                  value={amount}
+                  onChange={(e) => setAmount(e.target.value)}
+                  placeholder="0.00"
+                  inputMode="decimal"
+                  data-testid="send-amount"
+                />
+                {activeToken ? (
+                  <span className="pointer-events-none absolute right-3 top-1/2 inline-flex -translate-y-1/2 items-center gap-1.5 text-[13px] text-ink/45">
+                    <TokenIcon
+                      symbol={activeToken.label}
+                      icon={activeToken.icon}
+                      size={18}
+                    />
+                    {activeToken.label}
+                  </span>
+                ) : null}
+              </div>
             </div>
           </div>
 

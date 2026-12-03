@@ -22,6 +22,8 @@ import { recordActivity } from "@/lib/activity";
 import { fetchWalletTokens, type WalletToken } from "@/lib/token-balances";
 import { shortAddr } from "@/lib/ghost";
 import { getUsdcMint } from "@/lib/config";
+import { TokenIcon } from "@/components/token-icon";
+import { knownTokenMeta } from "@/lib/token-meta";
 
 export default function PayUsdcPage() {
   const { publicKey, signTransaction, connected } = useGhostWallet();
@@ -362,21 +364,40 @@ export default function PayUsdcPage() {
 
             <div>
               <Label htmlFor="pay-amount">Amount (USDC)</Label>
-              <Input
-                id="pay-amount"
-                className="mt-2 h-12 rounded-none border-ink/15 bg-cream text-[22px] tracking-[-0.02em]"
-                value={amount}
-                onChange={(e) => setAmount(e.target.value)}
-                placeholder="10.00"
-                inputMode="decimal"
-                data-testid="pay-amount"
-              />
+              <div className="relative mt-2">
+                <Input
+                  id="pay-amount"
+                  className="h-12 rounded-none border-ink/15 bg-cream pr-20 text-[22px] tracking-[-0.02em]"
+                  value={amount}
+                  onChange={(e) => setAmount(e.target.value)}
+                  placeholder="10.00"
+                  inputMode="decimal"
+                  data-testid="pay-amount"
+                />
+                <span className="pointer-events-none absolute right-3 top-1/2 inline-flex -translate-y-1/2 items-center gap-1.5 text-[13px] text-ink/45">
+                  <TokenIcon
+                    symbol="USDC"
+                    icon={
+                      usdcToken?.icon ||
+                      knownTokenMeta(usdcMintStr || "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v")
+                        ?.icon
+                    }
+                    size={18}
+                  />
+                  USDC
+                </span>
+              </div>
               {usdcToken ? (
-                <p className="mt-2 text-[12px] text-ink/50">
+                <p className="mt-2 flex items-center gap-2 text-[12px] text-ink/50">
+                  <TokenIcon
+                    symbol="USDC"
+                    icon={usdcToken.icon}
+                    size={16}
+                  />
                   Available {usdcToken.uiAmount} USDC
                   <button
                     type="button"
-                    className="ml-3 underline underline-offset-2"
+                    className="underline underline-offset-2"
                     onClick={setMax}
                   >
                     Max

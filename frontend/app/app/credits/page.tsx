@@ -31,6 +31,8 @@ import {
   type WalletToken,
 } from "@/lib/token-balances";
 import { shortAddr } from "@/lib/ghost";
+import { TokenSelect } from "@/components/token-select";
+import { TokenIcon } from "@/components/token-icon";
 
 export default function CreditsPage() {
   const { publicKey, signTransaction, connected } = useGhostWallet();
@@ -321,31 +323,27 @@ export default function CreditsPage() {
         <div className="space-y-5">
           <div>
             <Label htmlFor="credit-asset">Deposit asset</Label>
-            <select
+            <TokenSelect
               id="credit-asset"
-              className="mt-2 h-12 w-full border border-ink/15 bg-cream px-3 text-[15px] outline-none focus-visible:ring-2 focus-visible:ring-ink/20"
-              value={selectedMint}
-              onChange={(e) => setSelectedMint(e.target.value)}
+              tokens={assets}
+              value={selectedMint || NATIVE_SOL}
+              onChange={setSelectedMint}
               disabled={!connected}
-            >
-              {!connected ? (
-                <option value="">Connect wallet to load balances</option>
-              ) : assets.length === 0 ? (
-                <option value={NATIVE_SOL}>SOL</option>
-              ) : (
-                assets.map((a) => (
-                  <option key={a.mint} value={a.mint}>
-                    {a.label} · {a.uiAmount}
-                  </option>
-                ))
-              )}
-            </select>
+              emptyLabel={
+                connected ? "No assets found" : "Connect wallet to load balances"
+              }
+            />
             {activeAsset ? (
-              <p className="mt-2 text-[12px] text-ink/50">
+              <p className="mt-2 flex items-center gap-2 text-[12px] text-ink/50">
+                <TokenIcon
+                  symbol={activeAsset.label}
+                  icon={activeAsset.icon}
+                  size={16}
+                />
                 Available {activeAsset.uiAmount}
                 <button
                   type="button"
-                  className="ml-3 underline underline-offset-2"
+                  className="underline underline-offset-2"
                   onClick={setMax}
                 >
                   Max
@@ -360,12 +358,19 @@ export default function CreditsPage() {
               <div className="relative mt-2 max-w-xs">
                 <Input
                   id="credit-amount"
-                  className="h-12 rounded-none border-ink/15 bg-cream pr-16 text-[20px] tracking-[-0.02em]"
+                  className="h-12 rounded-none border-ink/15 bg-cream pr-20 text-[20px] tracking-[-0.02em]"
                   value={amount}
                   onChange={(e) => setAmount(e.target.value)}
                   inputMode="decimal"
                 />
-                <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[13px] text-ink/45">
+                <span className="pointer-events-none absolute right-3 top-1/2 inline-flex -translate-y-1/2 items-center gap-1.5 text-[13px] text-ink/45">
+                  {activeAsset ? (
+                    <TokenIcon
+                      symbol={activeAsset.label}
+                      icon={activeAsset.icon}
+                      size={18}
+                    />
+                  ) : null}
                   {activeAsset?.label ?? "…"}
                 </span>
               </div>

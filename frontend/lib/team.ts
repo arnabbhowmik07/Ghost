@@ -91,16 +91,6 @@ export const TEAM: TeamMember[] = [
     xHandle: "@konaniie",
   },
   {
-    id: "joseph",
-    firstName: "Joseph",
-    lastName: "Emmanuel",
-    role: "Community Moderator",
-    image: "/team/joseph.jpg",
-    imageAlt: "Joseph Emmanuel, community moderator at Ghost Labs",
-    x: "https://x.com/joe_1210",
-    xHandle: "@joe_1210",
-  },
-  {
     id: "oluwatukesi",
     firstName: "Oluwatukesi",
     lastName: "Israel",
@@ -109,16 +99,6 @@ export const TEAM: TeamMember[] = [
     imageAlt: "Oluwatukesi Israel, junior manager at Ghost Labs",
     x: "https://x.com/Web3Tuke_",
     xHandle: "@Web3Tuke_",
-  },
-  {
-    id: "abdul",
-    firstName: "Abdul",
-    lastName: "Yakub",
-    role: "Community Manager",
-    image: "/team/abdul.jpg",
-    imageAlt: "Abdul Yakub, community manager at Ghost Labs",
-    x: "https://x.com/abdyweb3",
-    xHandle: "@abdyweb3",
   },
   {
     id: "solosufi",
@@ -139,6 +119,16 @@ export const TEAM: TeamMember[] = [
     imageAlt: "Draheem, video production lead at Ghost Labs",
     x: "https://x.com/web3prosper",
     xHandle: "@web3prosper",
+  },
+  {
+    id: "denis",
+    firstName: "Denis",
+    lastName: "Markodev",
+    role: "Manager",
+    image: "/team/denis.jpg",
+    imageAlt: "Denis Markodev, manager at Ghost Labs",
+    x: "https://x.com/denismarkodev",
+    xHandle: "@denismarkodev",
   },
 ];
 
