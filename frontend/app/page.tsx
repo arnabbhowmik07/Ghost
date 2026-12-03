@@ -9,6 +9,7 @@ import { FigProof, FigTree } from "@/components/landing/Figures";
 import { TurnArrow } from "@/components/landing/marks";
 import { BuiltWithLogos } from "@/components/landing/BuiltWithLogos";
 import { DemoVideo } from "@/components/landing/DemoVideo";
+import { FeaturedDapps } from "@/components/landing/FeaturedDapps";
 import {
   APP_URL,
   contracts,
@@ -500,6 +501,8 @@ export default function Home() {
       </section>
 
       <DemoVideo />
+
+      <FeaturedDapps />
 
       <section id="faq" className="gutter scroll-mt-24 py-[110px]">
         <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] md:gap-16">
