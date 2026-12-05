@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 import { Nav } from "@/components/landing/Nav";
 import { Reveal } from "@/components/landing/Reveal";
-import { TweetCard } from "@/components/landing/TweetCard";
+import { TweetCard, TweetCardSkeleton } from "@/components/landing/TweetCard";
 import { SiteFooter } from "@/components/site-footer";
 import { FEATURED_DAPPS } from "@/lib/featured-dapps";
 import { SITE_URL } from "@/lib/links";
@@ -45,10 +46,16 @@ export default function EcosystemPage() {
         {FEATURED_DAPPS.length === 0 ? (
           <p className="mt-16 text-[16px] text-ink/55">No featured posts yet.</p>
         ) : (
-          <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+          <div className="mt-12 grid grid-cols-3 gap-2 sm:gap-4 md:gap-6">
             {FEATURED_DAPPS.map((dapp, i) => (
-              <Reveal key={dapp.id} delay={Math.min(i, 6) * 60} className="min-w-0">
-                <TweetCard dapp={dapp} />
+              <Reveal
+                key={dapp.id}
+                delay={Math.min(i, 6) * 60}
+                className="min-w-0"
+              >
+                <Suspense fallback={<TweetCardSkeleton />}>
+                  <TweetCard dapp={dapp} />
+                </Suspense>
               </Reveal>
             ))}
           </div>

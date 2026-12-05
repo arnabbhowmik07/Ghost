@@ -8,6 +8,7 @@ const links = [
   { href: "/#how", label: "How it works" },
   { href: "/#security", label: "Security" },
   { href: "/stake", label: "Stake" },
+  { href: "/ambassador", label: "Ambassador" },
   { href: "/team", label: "Team" },
   { href: "/blog", label: "Blog" },
   { href: "/docs", label: "Docs" },

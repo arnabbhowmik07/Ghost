@@ -1,6 +1,7 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { Reveal } from "@/components/landing/Reveal";
-import { TweetCard } from "@/components/landing/TweetCard";
+import { TweetCard, TweetCardSkeleton } from "@/components/landing/TweetCard";
 import { TurnArrow } from "@/components/landing/marks";
 import { FEATURED_DAPPS, featuredHomeDapps } from "@/lib/featured-dapps";
 
@@ -9,6 +10,8 @@ export function FeaturedDapps() {
   if (items.length === 0) return null;
 
   const hasMore = FEATURED_DAPPS.length > items.length;
+  // Always reserve 3 equal slots so cards stay same size in one row.
+  const slots = Array.from({ length: 3 }, (_, i) => items[i] ?? null);
 
   return (
     <section
@@ -37,12 +40,22 @@ export function FeaturedDapps() {
         </Link>
       </div>
 
-      <div className="mt-10 grid gap-8 md:grid-cols-3 md:gap-6">
-        {items.map((dapp, i) => (
-          <Reveal key={dapp.id} delay={i * 80} className="min-w-0">
-            <TweetCard dapp={dapp} />
-          </Reveal>
-        ))}
+      <div className="mt-10 grid grid-cols-3 gap-2 sm:gap-4 md:gap-6">
+        {slots.map((dapp, i) =>
+          dapp ? (
+            <Reveal key={dapp.id} delay={i * 80} className="min-w-0">
+              <Suspense fallback={<TweetCardSkeleton />}>
+                <TweetCard dapp={dapp} />
+              </Suspense>
+            </Reveal>
+          ) : (
+            <div
+              key={`empty-${i}`}
+              className="aspect-square border border-dashed border-ink/15 bg-sand/30"
+              aria-hidden
+            />
+          ),
+        )}
       </div>
     </section>
   );

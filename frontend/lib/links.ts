@@ -26,7 +26,9 @@ export const LINKS = {
   linkedin: "https://www.linkedin.com/company/ghostlabshq",
   productHunt:
     "https://www.producthunt.com/products/ghost-10?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-ghost-10",
-  ambassador: "https://forms.gle/6WNNsDzP1eyA3vhf9",
+  ambassador: "/ambassador",
+  /** Google Form opened by Apply on /ambassador */
+  ambassadorApply: "https://forms.gle/6WNNsDzP1eyA3vhf9",
   terms: "/terms",
   privacy: "/privacy",
   cookies: "/cookies",
@@ -77,7 +79,7 @@ export const FOOTER_COLUMNS: { title: string; links: SiteLink[] }[] = [
       { label: "Telegram", href: LINKS.telegram, external: true },
       { label: "Discord", href: LINKS.discord, external: true },
       { label: "LinkedIn", href: LINKS.linkedin, external: true },
-      { label: "Ambassador program", href: LINKS.ambassador, external: true },
+      { label: "Ambassador program", href: LINKS.ambassador },
     ],
   },
   {
