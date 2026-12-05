@@ -7,8 +7,8 @@ import "@/lib/appkit";
 
 /**
  * AppKit is mounted app-wide for session state. Connect modal is allowed on
- * /login (app) and /stake (treasury locks). Elsewhere, auto-close so mobile
- * reconnect / injected wallets do not open it on landing, docs, or /app.
+ * /login (app session) and /stake (stake-only signing; does not log into /app).
+ * Elsewhere, auto-close so mobile reconnect does not open it on landing/docs/app.
  */
 export function AppKitRouteGate() {
   const pathname = usePathname();

@@ -16,6 +16,11 @@ import {
 import type { Provider } from "@reown/appkit-adapter-solana/react";
 import { ENABLE_DEV_WALLET } from "@/lib/config";
 import { trackWalletConnected } from "@/lib/analytics";
+import {
+  clearAppSession,
+  hasAppSession,
+  setAppSession,
+} from "@/lib/app-session";
 import { GhostDevWalletAdapter } from "@/lib/devWallet";
 import "@/lib/appkit";
 
@@ -29,6 +34,8 @@ type SignerWallet = {
   ) => Promise<T[]>;
 };
 
+export type ConnectPurpose = "app" | "stake";
+
 let sharedDevAdapter: GhostDevWalletAdapter | null = null;
 
 function getDevAdapter(): GhostDevWalletAdapter {
@@ -39,6 +46,10 @@ function getDevAdapter(): GhostDevWalletAdapter {
 /**
  * Wallet bridge: Reown AppKit (any Solana wallet + WalletConnect QR)
  * plus optional Ghost Dev Wallet for CI / local demos.
+ *
+ * Connect purpose:
+ * - `app`  → login into /app (sets app session)
+ * - `stake` → sign stake locks only (no app session)
  */
 export function useGhostWallet() {
   const { open } = useAppKit();
@@ -52,6 +63,11 @@ export function useGhostWallet() {
   const [devConnected, setDevConnected] = useState(false);
   const [devConnecting, setDevConnecting] = useState(false);
   const [devPublicKey, setDevPublicKey] = useState<PublicKey | null>(null);
+  const [appSession, setAppSessionState] = useState(false);
+
+  useEffect(() => {
+    setAppSessionState(hasAppSession());
+  }, []);
 
   useEffect(() => {
     if (!ENABLE_DEV_WALLET) return;
@@ -87,6 +103,9 @@ export function useGhostWallet() {
     status === "reconnecting" ||
     devConnecting;
 
+  /** Wallet is connected AND user entered via /login (not stake-only). */
+  const appAuthenticated = connected && (usingDev || appSession);
+
   useEffect(() => {
     if (!connected || !publicKey) return;
     trackWalletConnected(
@@ -95,19 +114,36 @@ export function useGhostWallet() {
     );
   }, [connected, publicKey, usingDev]);
 
-  const connect = useCallback(async () => {
-    // Connect modal: /login (app) and /stake (treasury locks). Elsewhere redirect.
-    if (typeof window !== "undefined") {
-      const path = window.location.pathname;
-      const allowed =
-        path.startsWith("/login") || path === "/stake" || path.startsWith("/stake/");
-      if (!allowed) {
-        window.location.assign("/login");
-        return;
+  const connect = useCallback(
+    async (purpose: ConnectPurpose = "app") => {
+      if (typeof window !== "undefined") {
+        const path = window.location.pathname;
+        if (purpose === "app") {
+          if (!path.startsWith("/login")) {
+            window.location.assign("/login");
+            return;
+          }
+        } else if (purpose === "stake") {
+          const onStake =
+            path === "/stake" || path.startsWith("/stake/");
+          if (!onStake) {
+            window.location.assign("/stake");
+            return;
+          }
+        }
       }
-    }
-    await open({ view: "Connect", namespace: "solana" });
-  }, [open]);
+
+      // Stake connect must not grant /app access.
+      // App session is set by /login after a successful wallet connect.
+      await open({ view: "Connect", namespace: "solana" });
+    },
+    [open],
+  );
+
+  const enterAppSession = useCallback(() => {
+    setAppSession();
+    setAppSessionState(true);
+  }, []);
 
   const connectDevWallet = useCallback(async () => {
     if (!ENABLE_DEV_WALLET) throw new Error("Dev wallet is disabled");
@@ -117,12 +153,16 @@ export function useGhostWallet() {
       if (!adapter.connected) await adapter.connect();
       setDevConnected(true);
       setDevPublicKey(adapter.publicKey);
+      setAppSession();
+      setAppSessionState(true);
     } finally {
       setDevConnecting(false);
     }
   }, []);
 
   const disconnectWallet = useCallback(async () => {
+    clearAppSession();
+    setAppSessionState(false);
     if (usingDev || devConnected) {
       try {
         await getDevAdapter().disconnect();
@@ -179,7 +219,9 @@ export function useGhostWallet() {
     publicKey,
     connected,
     connecting,
+    appAuthenticated,
     connect,
+    enterAppSession,
     connectDevWallet,
     disconnect: disconnectWallet,
     signTransaction,

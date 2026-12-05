@@ -8,7 +8,7 @@ import { ENABLE_DEV_WALLET } from "@/lib/config";
 import "@/lib/appkit";
 
 export function WalletGuard({ children }: { children: React.ReactNode }) {
-  const { connected } = useGhostWallet();
+  const { appAuthenticated } = useGhostWallet();
   const { close } = useAppKit();
   const { open: modalOpen } = useAppKitState();
   const router = useRouter();
@@ -27,10 +27,10 @@ export function WalletGuard({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!waited) return;
-    if (!connected) router.replace("/login");
-  }, [waited, connected, router]);
+    if (!appAuthenticated) router.replace("/login");
+  }, [waited, appAuthenticated, router]);
 
-  if (!connected) {
+  if (!appAuthenticated) {
     return (
       <div className="landing-root flex min-h-screen items-center justify-center bg-cream text-ink">
         <p className="t-16 text-ink/55">

@@ -19,11 +19,11 @@ export function StakeConnectButton() {
   return (
     <button
       type="button"
-      onClick={() => void connect()}
+      onClick={() => void connect("stake")}
       disabled={connecting}
       className="inline-flex items-center border border-ink/20 bg-transparent px-[18px] py-[13px] text-[17px] leading-none tracking-[-0.01em] text-ink disabled:opacity-50"
     >
-      {connecting ? "Connecting…" : "Connect wallet"}
+      {connecting ? "Connecting…" : "Connect to stake"}
     </button>
   );
 }

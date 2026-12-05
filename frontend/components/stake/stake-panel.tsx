@@ -168,7 +168,7 @@ export function StakePanel({
 
   let ctaLabel = "Staking soon";
   if (live) {
-    if (!connected) ctaLabel = connecting ? "Connecting…" : "Connect wallet";
+    if (!connected) ctaLabel = connecting ? "Connecting…" : "Connect to stake";
     else if (!treasury) ctaLabel = "Treasury wiring next";
     else if (remote && !remote.enabled) ctaLabel = "Staking offline";
     else if (principal <= 0) ctaLabel = "Enter amount";
@@ -182,7 +182,7 @@ export function StakePanel({
     setError(null);
     if (!live) return;
     if (!connected) {
-      await connect();
+      await connect("stake");
       return;
     }
     if (!canDeposit || !publicKey) return;

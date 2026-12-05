@@ -10,23 +10,52 @@ import { FlowDiagram } from "@/components/landing/FlowDiagram";
 import { GITHUB_REPO } from "@/lib/addresses";
 import { LEGAL_PAGES } from "@/lib/legal";
 
-type Kind = "wallet" | "dev";
+type Kind = "wallet" | "dev" | "enter";
 
 export default function LoginPage() {
   const router = useRouter();
-  const { connected, connecting, connect, connectDevWallet } = useGhostWallet();
+  const {
+    connected,
+    connecting,
+    appAuthenticated,
+    connect,
+    enterAppSession,
+    connectDevWallet,
+  } = useGhostWallet();
   const [busy, setBusy] = useState<Kind | null>(null);
   const [error, setError] = useState("");
+  const [appIntent, setAppIntent] = useState(false);
 
   useEffect(() => {
-    if (connected) router.replace("/app");
-  }, [connected, router]);
+    // Only enter /app after an explicit app login - stake connect does not count.
+    if (appAuthenticated) router.replace("/app");
+  }, [appAuthenticated, router]);
+
+  useEffect(() => {
+    if (!connected || !appIntent || appAuthenticated) return;
+    enterAppSession();
+  }, [connected, appIntent, appAuthenticated, enterAppSession]);
 
   async function onConnectWallet() {
     setError("");
     setBusy("wallet");
+    setAppIntent(true);
     try {
-      await connect();
+      await connect("app");
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : String(e));
+      setAppIntent(false);
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function onEnterApp() {
+    setError("");
+    setBusy("enter");
+    try {
+      enterAppSession();
+      router.replace("/app");
     } catch (e: unknown) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
@@ -46,6 +75,8 @@ export default function LoginPage() {
     }
   }
 
+  const stakeConnectedOnly = connected && !appAuthenticated;
+
   return (
     <div className="landing-root grid min-h-screen lg:grid-cols-2">
       <div className="flex flex-col justify-between bg-paper px-6 py-8 text-ink sm:px-12 sm:py-10">
@@ -58,26 +89,45 @@ export default function LoginPage() {
           <h1 className="t-48 mt-6">Welcome back.</h1>
           <p className="t-16 mt-4 font-normal leading-[1.5] text-ink/65">
             There is no password. Connect any Solana wallet (Phantom, Solflare,
-            WalletConnect, and more) to deposit and withdraw shielded USDC.
+            WalletConnect, and more) to use Ghost Gas in the app.
           </p>
 
           <div className="mt-10 space-y-3">
-            <button
-              type="button"
-              data-testid="connect-wallet"
-              disabled={connecting || busy !== null}
-              onClick={onConnectWallet}
-              className="group inline-flex h-12 w-full items-center justify-center gap-[10px] bg-ink px-[18px] text-[18px] leading-none tracking-[-0.01em] text-cream disabled:opacity-50"
-            >
-              {busy === "wallet" ? "Connecting…" : "Connect wallet"}
-              <TurnArrow className="h-[14px] w-[14px] transition-transform group-hover:translate-x-[3px]" />
-            </button>
+            {stakeConnectedOnly ? (
+              <>
+                <p className="t-14 font-normal text-ink/55">
+                  Wallet is connected for staking. Enter the app to use Ghost
+                  Gas - this is separate from locking tokens on /stake.
+                </p>
+                <button
+                  type="button"
+                  data-testid="enter-app"
+                  disabled={busy !== null}
+                  onClick={() => void onEnterApp()}
+                  className="group inline-flex h-12 w-full items-center justify-center gap-[10px] bg-ink px-[18px] text-[18px] leading-none tracking-[-0.01em] text-cream disabled:opacity-50"
+                >
+                  {busy === "enter" ? "Entering…" : "Enter app"}
+                  <TurnArrow className="h-[14px] w-[14px] transition-transform group-hover:translate-x-[3px]" />
+                </button>
+              </>
+            ) : (
+              <button
+                type="button"
+                data-testid="connect-wallet"
+                disabled={connecting || busy !== null}
+                onClick={() => void onConnectWallet()}
+                className="group inline-flex h-12 w-full items-center justify-center gap-[10px] bg-ink px-[18px] text-[18px] leading-none tracking-[-0.01em] text-cream disabled:opacity-50"
+              >
+                {busy === "wallet" ? "Connecting…" : "Connect wallet"}
+                <TurnArrow className="h-[14px] w-[14px] transition-transform group-hover:translate-x-[3px]" />
+              </button>
+            )}
             {ENABLE_DEV_WALLET && (
               <button
                 type="button"
                 data-testid="use-dev-wallet"
                 disabled={connecting || busy !== null}
-                onClick={onConnectDev}
+                onClick={() => void onConnectDev()}
                 className="inline-flex h-12 w-full items-center justify-center border border-ink/15 bg-transparent px-[18px] text-[16px] text-ink hover:bg-sand disabled:opacity-50"
               >
                 {busy === "dev" ? "Connecting…" : "Use dev wallet"}
@@ -94,6 +144,13 @@ export default function LoginPage() {
           <p className="t-14 mt-10 font-normal text-ink/45">
             Powered by Reown AppKit / WalletConnect. Early pilot. Contracts not
             yet audited. Use small amounts. Ghost never holds your note.
+          </p>
+          <p className="t-14 mt-3 font-normal text-ink/45">
+            Locking $GHOSTLHQ on{" "}
+            <Link href="/stake" className="underline underline-offset-2">
+              /stake
+            </Link>{" "}
+            does not log you into the app.
           </p>
         </div>
 
