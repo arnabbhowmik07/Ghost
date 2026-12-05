@@ -1,6 +1,7 @@
 /**
- * Staking / token flags for the marketing site.
- * Flip STAKING_ENABLED and set DEXSCREENER_PAIR to go live - no other code changes.
+ * Token + staking flags for the marketing site.
+ * Stake desk is term-lock (see `@/src/config/staking`) — ArcenPay-style
+ * lock terms with fixed unlock yields. Flip STAKING_ENABLED to open the desk UI.
  *
  * Social and footer URLs live in `@/lib/links` so they never drift.
  */
@@ -13,16 +14,20 @@ export {
   isExternalHref,
 } from "@/lib/links";
 
-export const TOKEN_SYMBOL = "GHOST";
+export const TOKEN_SYMBOL = "GHOSTLHQ";
 
-/** When false, stake UI stays in “Coming at TGE” / placeholder mode. */
-export const STAKING_ENABLED = false;
+/** Pump.fun / Solana mint (CA). */
+export const TOKEN_MINT = "iViPLHa1g7CLPUEZpVgKmWNwXpQFgwKfknzY5GYpump";
 
-/**
- * Solana pair address for the DexScreener embed.
- * Leave empty to hide the chart section.
- */
-export const DEXSCREENER_PAIR = "";
+/** Solana pair address for the DexScreener embed. */
+export const DEXSCREENER_PAIR = "J7dhCAAGCpbH4xrFnLvzoY8iq8kNrZN13RrgsjqX8Exw";
+
+export const PUMPFUN_URL = `https://pump.fun/coin/${TOKEN_MINT}`;
+export const DEXSCREENER_URL = `https://dexscreener.com/solana/${DEXSCREENER_PAIR}`;
+export const SOLSCAN_TOKEN_URL = `https://solscan.io/token/${TOKEN_MINT}`;
+
+/** When false, stake UI stays in placeholder mode (token can still be live). */
+export const STAKING_ENABLED = true;
 
 export function dexscreenerEmbedUrl(pair = DEXSCREENER_PAIR): string | null {
   const trimmed = pair.trim();

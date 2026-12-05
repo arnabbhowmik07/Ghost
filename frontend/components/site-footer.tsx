@@ -2,11 +2,17 @@ import Link from "next/link";
 import { Wordmark } from "@/components/landing/marks";
 import {
   FOOTER_COLUMNS,
+  LINKS,
   SOCIAL_LINKS,
   isExternalHref,
   type SiteLink,
 } from "@/lib/links";
-import { SITE } from "@/src/config/site";
+import {
+  SITE,
+  SOLSCAN_TOKEN_URL,
+  TOKEN_MINT,
+  TOKEN_SYMBOL,
+} from "@/src/config/site";
 
 function FooterAnchor({
   href,
@@ -88,13 +94,34 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-cream/10 pt-8 md:flex-row md:items-center md:justify-between">
-          <p className="t-14 font-normal text-cream/50">
-            © {SITE.copyrightYear} {SITE.brand}
-          </p>
-          <p className="t-14 max-w-[52ch] font-normal text-cream/40">
-            Not financial advice. Staking and token features unlock at TGE.
-          </p>
+        <div className="mt-14 flex flex-col gap-4 border-t border-cream/10 pt-8 md:flex-row md:items-end md:justify-between">
+          <div className="min-w-0">
+            <p className="t-14 font-normal text-cream/50">
+              © {SITE.copyrightYear} {SITE.brand}
+            </p>
+            <p className="mt-2 break-all font-mono text-[11px] leading-relaxed text-cream/35">
+              ${TOKEN_SYMBOL} CA{" "}
+              <a
+                href={SOLSCAN_TOKEN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-cream/20 underline-offset-2 hover:text-cream/70"
+              >
+                {TOKEN_MINT}
+              </a>
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 text-[13px]">
+            <FooterAnchor href={LINKS.pumpfun} external>
+              Buy on Pump.fun
+            </FooterAnchor>
+            <FooterAnchor href={LINKS.dexscreener} external>
+              DexScreener
+            </FooterAnchor>
+            <FooterAnchor href={LINKS.litepaper} external>
+              Litepaper
+            </FooterAnchor>
+          </div>
         </div>
       </div>
     </footer>

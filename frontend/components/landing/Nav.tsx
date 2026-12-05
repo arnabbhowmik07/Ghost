@@ -4,10 +4,11 @@ import { useEffect, useState } from "react";
 import { LINKS } from "@/lib/links";
 import { TurnArrow, Wordmark } from "./marks";
 
-const links = [
+const links: { href: string; label: string; external?: boolean }[] = [
   { href: "/#how", label: "How it works" },
   { href: "/#security", label: "Security" },
   { href: "/stake", label: "Stake" },
+  { href: LINKS.pumpfun, label: "Buy", external: true },
   { href: "/ambassador", label: "Ambassador" },
   { href: "/team", label: "Team" },
   { href: "/blog", label: "Blog" },
@@ -57,7 +58,14 @@ export function Nav() {
             }`}
           >
             {links.map((l) => (
-              <a key={l.label} href={l.href} className="t-16 whitespace-nowrap px-[13px] transition-opacity hover:opacity-60">
+              <a
+                key={l.label}
+                href={l.href}
+                {...(l.external
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
+                className="t-16 whitespace-nowrap px-[13px] transition-opacity hover:opacity-60"
+              >
                 {l.label}
               </a>
             ))}
@@ -95,6 +103,9 @@ export function Nav() {
                 key={l.label}
                 href={l.href}
                 onClick={() => setOpen(false)}
+                {...(l.external
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
                 className="t-20 flex items-center justify-between border-b border-white/10 px-4 py-4 last:border-0 hover:bg-white/5"
               >
                 {l.label}

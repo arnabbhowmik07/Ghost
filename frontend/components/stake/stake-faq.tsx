@@ -6,32 +6,37 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { STAKING_TERMS, formatApyLabel } from "@/src/config/staking";
 import { TOKEN_SYMBOL } from "@/src/config/site";
+
+const termSummary = STAKING_TERMS.map(
+  (t) => `${t.days}d · ${formatApyLabel(t.apyPercent)}`,
+).join("; ");
 
 const items = [
   {
-    q: `What do I earn by staking ${TOKEN_SYMBOL}?`,
-    a: `Stakers earn a share of Ghost protocol fees (targeted at 1% of sponsored volume). Rewards accrue from the treasury and are shown on this page once staking is live.`,
+    q: `How does staking $${TOKEN_SYMBOL} work?`,
+    a: `You pick a lock term, deposit $${TOKEN_SYMBOL} to the staking treasury, and receive principal plus the term yield at unlock. Active positions show on this page once settlement is live.`,
   },
   {
-    q: "When does staking open?",
-    a: "At token generation event (TGE). Until then the desk shows placeholders, and stake / unstake actions stay disabled.",
+    q: "What are the lock terms?",
+    a: `Current desk rates: ${termSummary}. The yield shown is the reward paid for that lock (same model as a fixed-term staking desk), not a day-prorated APY.`,
   },
   {
-    q: "Is there a lockup or cooldown?",
-    a: "Final parameters ship with the staking contracts. Expect either flexible unstake or a short cooldown - this page will reflect the live rules.",
+    q: "When can I unlock?",
+    a: "At the end of the selected term. Early-exit rules ship with the staking program and will be reflected on this desk.",
   },
   {
     q: "Where do rewards come from?",
-    a: "Protocol fees collected by Ghost Gas (and related products) flow into a treasury. A defined share is streamed to stakers - not inflation by default.",
+    a: "Term rewards are paid from the staking treasury / program allocation. Separately, Ghost Gas protocol fees fund product operations — gas notes and staking locks are different rails.",
   },
   {
     q: `Does staking affect Ghost Gas credits?`,
-    a: "Gas notes and staking are separate. Staking is about fee share on the token; gas credits still sponsor Solana fees for sends.",
+    a: `No. Gas notes sponsor Solana fees for sends. Locking $${TOKEN_SYMBOL} is a separate treasury deposit for term yield.`,
   },
   {
     q: "What are the risks?",
-    a: "Smart-contract risk, market risk on the token, and policy changes to fee share. Nothing on this page is financial advice. Read the Risk Disclosure before participating.",
+    a: "Smart-contract risk, lockup illiquidity, market risk on the token, and parameter changes. Nothing on this page is financial advice. Read the Risk Disclosure before participating.",
   },
 ];
 

@@ -9,6 +9,10 @@
 | **Litepaper** | [ghostlabshq.xyz/litepaper.pdf](https://ghostlabshq.xyz/litepaper.pdf) |
 | **Pitch deck** | [ghostlabshq.xyz/pitch-deck](https://ghostlabshq.xyz/pitch-deck/index.html) |
 | **Brand kit** | [ghostlabshq.xyz/brand-kit](https://ghostlabshq.xyz/brand-kit/index.html) |
+| **Token (CA)** | `iViPLHa1g7CLPUEZpVgKmWNwXpQFgwKfknzY5GYpump` |
+| **Buy $GHOSTLHQ** | [pump.fun](https://pump.fun/coin/iViPLHa1g7CLPUEZpVgKmWNwXpQFgwKfknzY5GYpump) |
+| **Chart** | [DexScreener](https://dexscreener.com/solana/J7dhCAAGCpbH4xrFnLvzoY8iq8kNrZN13RrgsjqX8Exw) |
+| **Pair** | `J7dhCAAGCpbH4xrFnLvzoY8iq8kNrZN13RrgsjqX8Exw` |
 | **llms.txt** | [ghostlabshq.xyz/llms.txt](https://ghostlabshq.xyz/llms.txt) |
 | **Demo video** | [youtu.be/QTJv78KeQqM](https://youtu.be/QTJv78KeQqM) |
 | **X** | [x.com/ghostlabshq](https://x.com/ghostlabshq) |
@@ -16,7 +20,7 @@
 | **Discord** | [discord.gg/XSPszRsTZY](https://discord.gg/XSPszRsTZY) |
 | **LinkedIn** | [linkedin.com/company/ghostlabshq](https://www.linkedin.com/company/ghostlabshq) |
 | **GitHub** | [github.com/arnabbhowmik07/Ghost](https://github.com/arnabbhowmik07/Ghost) |
-| **Ambassador form** | [Google Form](https://forms.gle/6WNNsDzP1eyA3vhf9) |
+| **Ambassador** | [ghostlabshq.xyz/ambassador](https://ghostlabshq.xyz/ambassador) |
 | **License** | MIT |
 
 > **Mainnet.** Ghost Gas (prepaid fee credit) and Ghost Shield (private USDC pool) — Shield pool program id `69gepJRrDXGgaKExaUHWmDjtLe4LHxTrNiGVzBGoTczR`.
@@ -636,11 +640,9 @@ This Solana repo continues that line of work with Ghost Gas and Ghost Shield on 
 
 ---
 
-## 25. Token flywheel — *after token launch*
+## 25. Token flywheel
 
-> **Placeholder.** No Ghost token is live for this product. Do not invent one.
-
-Intended section after launch (draft shape only):
+$GHOSTLHQ is live on Pump.fun. Planned utility after staking ships:
 
 - Fee discounts / priority sponsorship for stakers
 - Credit pack purchases
@@ -649,19 +651,17 @@ Intended section after launch (draft shape only):
 
 ---
 
-## 26. Token details — *after token launch*
-
-> **Placeholder.** Fill after TGE.
+## 26. Token details
 
 | Field | Value |
 |---|---|
-| Ticker | TBD |
-| Mint | TBD |
-| Decimals | TBD |
-| Distribution | TBD |
-| Utility | TBD |
-| Links | TBD |
+| Ticker | GHOSTLHQ |
+| Mint (CA) | `iViPLHa1g7CLPUEZpVgKmWNwXpQFgwKfknzY5GYpump` |
+| Pair | `J7dhCAAGCpbH4xrFnLvzoY8iq8kNrZN13RrgsjqX8Exw` |
+| Pump.fun | https://pump.fun/coin/iViPLHa1g7CLPUEZpVgKmWNwXpQFgwKfknzY5GYpump |
+| DexScreener | https://dexscreener.com/solana/J7dhCAAGCpbH4xrFnLvzoY8iq8kNrZN13RrgsjqX8Exw |
+| Utility | Protocol fee share via staking (contracts TBD) |
 
 ---
 
-**Try it:** [ghostlabshq.xyz](https://ghostlabshq.xyz) · **Docs:** [/docs](https://ghostlabshq.xyz/docs) · **Litepaper:** [/litepaper.pdf](https://ghostlabshq.xyz/litepaper.pdf)
+**Try it:** [ghostlabshq.xyz](https://ghostlabshq.xyz) · **Buy:** [pump.fun](https://pump.fun/coin/iViPLHa1g7CLPUEZpVgKmWNwXpQFgwKfknzY5GYpump) · **Docs:** [/docs](https://ghostlabshq.xyz/docs) · **Litepaper:** [/litepaper.pdf](https://ghostlabshq.xyz/litepaper.pdf)

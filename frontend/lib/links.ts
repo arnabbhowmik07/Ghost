@@ -29,6 +29,9 @@ export const LINKS = {
   ambassador: "/ambassador",
   /** Google Form opened by Apply on /ambassador */
   ambassadorApply: "https://forms.gle/6WNNsDzP1eyA3vhf9",
+  pumpfun: "https://pump.fun/coin/iViPLHa1g7CLPUEZpVgKmWNwXpQFgwKfknzY5GYpump",
+  dexscreener:
+    "https://dexscreener.com/solana/J7dhCAAGCpbH4xrFnLvzoY8iq8kNrZN13RrgsjqX8Exw",
   terms: "/terms",
   privacy: "/privacy",
   cookies: "/cookies",
@@ -56,6 +59,8 @@ export const FOOTER_COLUMNS: { title: string; links: SiteLink[] }[] = [
     links: [
       { label: "App", href: LINKS.login },
       { label: "Stake", href: LINKS.stake },
+      { label: "Buy $GHOSTLHQ", href: LINKS.pumpfun, external: true },
+      { label: "Chart", href: LINKS.dexscreener, external: true },
       { label: "Team", href: LINKS.team },
       { label: "Blog", href: LINKS.blog },
       { label: "Docs", href: LINKS.docs },
@@ -67,6 +72,7 @@ export const FOOTER_COLUMNS: { title: string; links: SiteLink[] }[] = [
       { label: "Litepaper", href: LINKS.litepaper, external: true },
       { label: "Pitch deck", href: LINKS.pitchDeck, external: true },
       { label: "Brand kit", href: LINKS.brandKit, external: true },
+      { label: "DexScreener", href: LINKS.dexscreener, external: true },
       { label: "llms.txt", href: LINKS.llms, external: true },
       { label: "Demo video", href: LINKS.demoVideo, external: true },
       { label: "GitHub", href: LINKS.github, external: true },

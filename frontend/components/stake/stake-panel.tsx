@@ -1,99 +1,362 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { Connection, PublicKey } from "@solana/web3.js";
+import { getAssociatedTokenAddressSync } from "@solana/spl-token";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { STAKING_ENABLED, TOKEN_SYMBOL } from "@/src/config/site";
+import { useGhostWallet } from "@/hooks/useGhostWallet";
+import { RPC_URL } from "@/lib/config";
+import {
+  DEFAULT_STAKING_TERM_ID,
+  STAKING_TERMS,
+  STAKING_TREASURY,
+  formatApyLabel,
+  formatTokenAmount,
+  formatUsd,
+  getStakingTerm,
+  parseStakeAmount,
+  termReward,
+  termTicket,
+  type StakingTerm,
+} from "@/src/config/staking";
+import {
+  DEXSCREENER_PAIR,
+  STAKING_ENABLED,
+  TOKEN_MINT,
+  TOKEN_SYMBOL,
+} from "@/src/config/site";
+
+const PRESETS = [0.25, 0.5, 1] as const;
+
+function formatPreset(p: number): string {
+  if (p >= 1) return "Max";
+  return `${Math.round(p * 100)}%`;
+}
 
 export function StakePanel() {
-  const [amount, setAmount] = useState("");
   const live = STAKING_ENABLED;
+  const { connected, connecting, connect, publicKey } = useGhostWallet();
+  const [termId, setTermId] = useState(DEFAULT_STAKING_TERM_ID);
+  const [amount, setAmount] = useState("");
+  const [balance, setBalance] = useState<number | null>(null);
+  const [priceUsd, setPriceUsd] = useState<number | null>(null);
+  const [busyBalance, setBusyBalance] = useState(false);
+
+  const term = getStakingTerm(termId);
+  const principal = parseStakeAmount(amount);
+  const reward = termReward(principal, term.apyPercent);
+  const ticket = termTicket(principal, term.apyPercent);
+  const ticketUsd = priceUsd != null ? ticket * priceUsd : 0;
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch(
+          `https://api.dexscreener.com/latest/dex/pairs/solana/${DEXSCREENER_PAIR}`,
+        );
+        if (!res.ok) return;
+        const data = (await res.json()) as {
+          pair?: { priceUsd?: string };
+          pairs?: { priceUsd?: string }[];
+        };
+        const raw = data.pair?.priceUsd ?? data.pairs?.[0]?.priceUsd;
+        const n = raw ? Number(raw) : NaN;
+        if (!cancelled && Number.isFinite(n)) setPriceUsd(n);
+      } catch {
+        /* price is optional for the preview */
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!connected || !publicKey || !live) {
+      setBalance(null);
+      return;
+    }
+    let cancelled = false;
+    (async () => {
+      setBusyBalance(true);
+      try {
+        const connection = new Connection(RPC_URL, "confirmed");
+        const mint = new PublicKey(TOKEN_MINT);
+        const ata = getAssociatedTokenAddressSync(mint, publicKey, false);
+        const info = await connection.getTokenAccountBalance(ata).catch(() => null);
+        if (cancelled) return;
+        const ui = info?.value?.uiAmount;
+        setBalance(typeof ui === "number" && Number.isFinite(ui) ? ui : 0);
+      } catch {
+        if (!cancelled) setBalance(0);
+      } finally {
+        if (!cancelled) setBusyBalance(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [connected, publicKey, live]);
+
+  const previewRows = useMemo(() => {
+    return STAKING_TERMS.map((t) => ({
+      term: t,
+      reward: termReward(principal, t.apyPercent),
+      ticket: termTicket(principal, t.apyPercent),
+      usd: priceUsd != null ? termTicket(principal, t.apyPercent) * priceUsd : 0,
+    }));
+  }, [principal, priceUsd]);
+
+  function applyPreset(fraction: number) {
+    if (balance == null || balance <= 0) {
+      setAmount("0");
+      return;
+    }
+    const next = balance * fraction;
+    setAmount(next > 0 ? String(Number(next.toFixed(6))) : "0");
+  }
+
+  const canDeposit =
+    live &&
+    connected &&
+    Boolean(STAKING_TREASURY) &&
+    principal > 0 &&
+    (balance == null || principal <= balance);
+
+  let ctaLabel = "Staking soon";
+  if (live) {
+    if (!connected) ctaLabel = connecting ? "Connecting…" : "Connect wallet";
+    else if (!STAKING_TREASURY) ctaLabel = "Treasury wiring next";
+    else if (principal <= 0) ctaLabel = "Enter amount";
+    else if (balance != null && principal > balance) ctaLabel = "Insufficient balance";
+    else ctaLabel = `Lock for ${term.days} days`;
+  }
+
+  async function onCta() {
+    if (!live) return;
+    if (!connected) {
+      await connect();
+      return;
+    }
+    // Deposit path lands when STAKING_TREASURY + program are live.
+  }
 
   return (
     <div className="border border-ink/15 bg-paper p-5 md:p-7">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="tag">Stake desk</p>
-          <h2 className="t-28 mt-3">Manage position</h2>
+          <p className="tag">Lock desk</p>
+          <h2 className="t-28 mt-3">Pick a term</h2>
         </div>
-        {!live && (
-          <span className="shrink-0 border border-ink/15 bg-sun px-3 py-1.5 text-[12px] tracking-[-0.01em] text-ink">
-            Coming at TGE
-          </span>
-        )}
+        <span className="shrink-0 border border-ink/15 bg-sun px-3 py-1.5 text-[12px] tracking-[-0.01em] text-ink">
+          {live ? "Open" : "Soon"}
+        </span>
       </div>
 
-      <Tabs defaultValue="stake" className="mt-7">
-        <TabsList
-          variant="line"
-          className="h-auto w-full justify-start gap-0 rounded-none border-b border-ink/15 bg-transparent p-0"
-        >
-          <TabsTrigger
-            value="stake"
-            className="rounded-none border-0 px-0 pb-3 pr-6 text-[15px] data-[state=active]:bg-transparent"
-          >
-            Stake
-          </TabsTrigger>
-          <TabsTrigger
-            value="unstake"
-            className="rounded-none border-0 px-0 pb-3 pr-6 text-[15px] data-[state=active]:bg-transparent"
-          >
-            Unstake
-          </TabsTrigger>
-        </TabsList>
-
-        {(["stake", "unstake"] as const).map((mode) => (
-          <TabsContent key={mode} value={mode} className="mt-6 space-y-4">
-            <div className="space-y-2">
-              <div className="flex items-center justify-between gap-3">
-                <label htmlFor={`amount-${mode}`} className="t-14 text-ink/60">
-                  Amount
-                </label>
-                <button
-                  type="button"
-                  disabled={!live}
-                  onClick={() => setAmount("0")}
-                  className="t-14 text-ink/55 underline-offset-2 hover:text-ink hover:underline disabled:pointer-events-none disabled:opacity-40"
-                >
-                  Max
-                </button>
-              </div>
-              <div className="relative">
-                <Input
-                  id={`amount-${mode}`}
-                  inputMode="decimal"
-                  placeholder="0.00"
-                  value={amount}
-                  disabled={!live}
-                  onChange={(e) => setAmount(e.target.value)}
-                  className="h-12 border-ink/15 bg-cream pr-20 text-[17px]"
-                />
-                <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[13px] tracking-[0.04em] text-ink/45">
-                  {TOKEN_SYMBOL}
-                </span>
-              </div>
-              <p className="t-14 font-normal text-ink/45">
-                Balance: {live ? `0.00 ${TOKEN_SYMBOL}` : "-"}
-              </p>
-            </div>
-
-            <Button
-              type="button"
-              disabled
-              className="h-12 w-full"
-              title={live ? "Connect a wallet after TGE" : "Coming at TGE"}
-            >
-              {live ? "Connect wallet" : "Coming at TGE"}
-            </Button>
-            <p className="t-14 font-normal leading-[1.45] text-ink/45">
-              {live
-                ? "UI is live. On-chain staking contracts are not wired yet - no transactions will be sent."
-                : `Staking ${TOKEN_SYMBOL} opens at token launch. This panel stays read-only until then.`}
-            </p>
-          </TabsContent>
+      <div className="mt-7 grid gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+        {STAKING_TERMS.map((t) => (
+          <TermCard
+            key={t.id}
+            term={t}
+            selected={termId === t.id}
+            samplePrincipal={principal > 0 ? principal : 100_000}
+            disabled={!live}
+            onSelect={() => setTermId(t.id)}
+          />
         ))}
-      </Tabs>
+      </div>
+
+      <div className="mt-7 space-y-2">
+        <div className="flex items-center justify-between gap-3">
+          <label htmlFor="stake-amount" className="t-14 text-ink/60">
+            Amount
+          </label>
+          <div className="flex items-center gap-2">
+            {PRESETS.map((p) => (
+              <button
+                key={p}
+                type="button"
+                disabled={!live || !connected || balance == null}
+                onClick={() => applyPreset(p)}
+                className="t-14 text-ink/55 underline-offset-2 hover:text-ink hover:underline disabled:pointer-events-none disabled:opacity-40"
+              >
+                {formatPreset(p)}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="relative">
+          <Input
+            id="stake-amount"
+            inputMode="decimal"
+            placeholder="0.00"
+            value={amount}
+            disabled={!live}
+            onChange={(e) => setAmount(e.target.value)}
+            className="h-12 border-ink/15 bg-cream pr-20 text-[17px]"
+          />
+          <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[13px] tracking-[0.04em] text-ink/45">
+            ${TOKEN_SYMBOL}
+          </span>
+        </div>
+        <p className="t-14 font-normal text-ink/45">
+          Wallet{" "}
+          {connected
+            ? busyBalance
+              ? "…"
+              : `${formatTokenAmount(balance ?? 0)} $${TOKEN_SYMBOL}`
+            : "—"}
+        </p>
+      </div>
+
+      <div className="mt-6 overflow-x-auto border border-ink/10">
+        <table className="w-full min-w-[420px] text-left text-[13px]">
+          <thead className="border-b border-ink/10 bg-cream/60 text-ink/50">
+            <tr>
+              <th className="px-3 py-2 font-normal">Term</th>
+              <th className="px-3 py-2 font-normal">APY</th>
+              <th className="px-3 py-2 font-normal">Reward</th>
+              <th className="px-3 py-2 font-normal">You receive</th>
+            </tr>
+          </thead>
+          <tbody>
+            {previewRows.map((row) => {
+              const active = row.term.id === termId;
+              return (
+                <tr
+                  key={row.term.id}
+                  className={
+                    active
+                      ? "bg-sun/40 text-ink"
+                      : "text-ink/70 hover:bg-cream/80"
+                  }
+                >
+                  <td className="px-3 py-2.5 tabular-nums">
+                    <button
+                      type="button"
+                      disabled={!live}
+                      onClick={() => setTermId(row.term.id)}
+                      className="text-left disabled:pointer-events-none"
+                    >
+                      {row.term.days} days
+                    </button>
+                  </td>
+                  <td className="px-3 py-2.5 tabular-nums">
+                    {row.term.apyPercent}%
+                  </td>
+                  <td className="px-3 py-2.5 tabular-nums">
+                    +{formatTokenAmount(row.reward)}
+                  </td>
+                  <td className="px-3 py-2.5 tabular-nums">
+                    {formatTokenAmount(row.ticket)}
+                    <span className="ml-2 text-ink/40">
+                      {formatUsd(row.usd)}
+                    </span>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      <div className="mt-6 grid grid-cols-2 gap-3 border border-ink/10 bg-cream p-4 sm:grid-cols-4">
+        <Stat label="Term" value={`${term.days} days`} />
+        <Stat label="APY" value={`${term.apyPercent}%`} />
+        <Stat label="Reward" value={`+${formatTokenAmount(reward)}`} />
+        <Stat
+          label="Ticket"
+          value={formatTokenAmount(ticket)}
+          hint={formatUsd(ticketUsd)}
+        />
+      </div>
+
+      <Button
+        type="button"
+        disabled={
+          !live ||
+          connecting ||
+          (connected && (!STAKING_TREASURY || !canDeposit))
+        }
+        onClick={() => void onCta()}
+        className="mt-6 h-12 w-full"
+        title={
+          !STAKING_TREASURY && connected
+            ? "Staking treasury address not published yet"
+            : undefined
+        }
+      >
+        {ctaLabel}
+      </Button>
+      <p className="mt-3 t-14 font-normal leading-[1.45] text-ink/45">
+        Send ${TOKEN_SYMBOL} to the staking treasury and keep the lock until
+        unlock. Transfers are recorded as active staking positions once the
+        treasury is live.
+      </p>
+    </div>
+  );
+}
+
+function TermCard({
+  term,
+  selected,
+  samplePrincipal,
+  disabled,
+  onSelect,
+}: {
+  term: StakingTerm;
+  selected: boolean;
+  samplePrincipal: number;
+  disabled?: boolean;
+  onSelect: () => void;
+}) {
+  const unlock = termTicket(samplePrincipal, term.apyPercent);
+  return (
+    <button
+      type="button"
+      disabled={disabled}
+      onClick={onSelect}
+      className={`border px-4 py-3 text-left transition-colors disabled:opacity-50 ${
+        selected
+          ? "border-ink bg-ink text-cream"
+          : "border-ink/15 bg-cream text-ink hover:border-ink/35"
+      }`}
+    >
+      <p className="text-[13px] tracking-[-0.01em] opacity-70">
+        {term.days} days
+      </p>
+      <p className="mt-1 text-[17px] tracking-[-0.02em]">
+        {formatApyLabel(term.apyPercent)}
+      </p>
+      <p
+        className={`mt-2 text-[12px] tabular-nums ${
+          selected ? "text-cream/70" : "text-ink/45"
+        }`}
+      >
+        {formatTokenAmount(unlock)} at unlock
+      </p>
+    </button>
+  );
+}
+
+function Stat({
+  label,
+  value,
+  hint,
+}: {
+  label: string;
+  value: string;
+  hint?: string;
+}) {
+  return (
+    <div>
+      <p className="t-14 text-ink/50">{label}</p>
+      <p className="mt-1 text-[16px] tracking-[-0.02em] tabular-nums">{value}</p>
+      {hint ? (
+        <p className="mt-0.5 text-[12px] text-ink/40 tabular-nums">{hint}</p>
+      ) : null}
     </div>
   );
 }
