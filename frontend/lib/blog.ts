@@ -97,7 +97,22 @@ export function getRelatedForSlug(
     "pay-solana-gas-fees-in-usdc": [
       { href: "/docs/fees", label: "Docs: fees" },
       { href: "/blog/ghost-labs-fees-explained", label: "Ghost Labs fees explained" },
-      { href: "/blog/best-ways-to-pay-gas-in-usdc-solana-2026", label: "Best ways to pay gas in USDC (2026)" },
+      { href: "/blog/pay-usdc-is-live", label: "Pay USDC is live" },
+    ],
+    "pay-usdc-is-live": [
+      { href: "/app/pay", label: "Open Pay USDC" },
+      { href: "/blog/pay-as-you-go-gas-usdc-fees-same-transaction", label: "Original PAYG design note" },
+      { href: "/docs/fees", label: "Docs: fees" },
+    ],
+    "ghostlhq-token-launch": [
+      { href: "/stake", label: "Stake desk" },
+      { href: "/blog/pay-usdc-is-live", label: "Pay USDC is live" },
+      { href: "/litepaper.pdf", label: "Litepaper" },
+    ],
+    "pay-as-you-go-gas-usdc-fees-same-transaction": [
+      { href: "/blog/pay-usdc-is-live", label: "Pay USDC is live" },
+      { href: "/docs/fees", label: "Docs: fees" },
+      { href: "/blog/ghost-labs-fees-explained", label: "Fees explained" },
     ],
     "private-usdc-transfer-solana": [
       { href: "/docs/shield", label: "Docs: Shield" },

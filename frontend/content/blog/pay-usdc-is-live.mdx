@@ -1,0 +1,73 @@
+---
+title: "Pay USDC is live: send without a gas note"
+description: "Ghost Pay USDC is live on /app/pay. Send N USDC with zero SOL; Ghost pays the network fee and takes N + gas + a 1-2% platform fee in the same transaction. No prepaid gas note."
+slug: "pay-usdc-is-live"
+date: "2026-12-05"
+author: "Ghost Labs"
+tags: ["ghost-gas", "gasless", "usdc", "launch", "pay-as-you-go"]
+canonical: "https://ghostlabshq.xyz/blog/pay-usdc-is-live"
+faq:
+  - q: "Is Pay USDC live?"
+    a: "Yes. Open /app/pay, connect a wallet, quote, sign once, and submit. Ghost's relayer pays the SOL fee."
+  - q: "Do I need a gas note?"
+    a: "No. Pay USDC does not use a prepaid gas note. The fee comes from your USDC balance in the same transaction as the send."
+  - q: "What do I pay?"
+    a: "You pay the amount you send, plus the network gas priced in USDC, plus a 1-2% platform fee (default 1.5%). All of that is deducted from your wallet in one atomic transaction."
+  - q: "How is this different from prepaid Ghost Gas?"
+    a: "Prepaid Ghost Gas is still on /app/credits and /app/send: someone tops up USDC, gets a gas note, and another wallet spends it. Pay USDC is only on /app/pay and bills the spending wallet directly."
+  - q: "Can I send with zero SOL?"
+    a: "Yes. You need USDC for the amount and fees. Ghost is the fee payer and covers the SOL."
+---
+
+# Pay USDC is live: send without a gas note
+
+Pay USDC (pay-as-you-go Ghost Gas) is live. If your wallet holds USDC and zero SOL, you can send from [/app/pay](https://ghostlabshq.xyz/app/pay) without topping up a gas note first.
+
+> **Short answer:** Connect on `/app/pay`, enter a recipient and amount, get a quote, sign once. Ghost's relayer pays the SOL. Your wallet is debited **N + network gas (in USDC) + a 1-2% platform fee** in the same transaction. No gas note. Prepaid Ghost Gas stays on `/app/send` and `/app/credits`.
+
+*Written by the Ghost Labs team. Fees and limits can change; the quote in the app is the source of truth.*
+
+## What shipped
+
+We earlier published a [draft of the pay-as-you-go design](/blog/pay-as-you-go-gas-usdc-fees-same-transaction). That mode is now productized as **Pay USDC**:
+
+- **UI:** [/app/pay](https://ghostlabshq.xyz/app/pay) only. It is not mixed into `/app/send`.
+- **APIs:** `POST /v1/gas/payg/quote` and `POST /v1/gas/payg/submit`.
+- **Fee:** network cost in USDC plus a platform fee (`PAYG_PROTOCOL_FEE_BPS`, default 150 = 1.5%, in the 1-2% band).
+- **Atomicity:** amount and fee move in one Solana transaction. Both land or neither does.
+
+## How it works
+
+1. You connect a Solana wallet that holds USDC (0 SOL is fine).
+2. You enter the recipient and the amount to send.
+3. Ghost returns a short-lived quote: network gas in USDC, platform fee, and total debit.
+4. You sign the transaction as the token owner. You do not pay SOL.
+5. Ghost co-signs as fee payer, sends the transaction, and returns the signature.
+
+The pattern is the same one described in the [Solana cookbook](https://solana.com/developers/cookbook/transactions/pay-fees-with-any-token): the fee payer covers SOL, and USDC settles inside the same tx.
+
+## Prepaid vs Pay USDC
+
+| | Prepaid Ghost Gas | Pay USDC |
+|---|---|---|
+| Where | `/app/credits` + `/app/send` | `/app/pay` |
+| Gas note | Required | Not used |
+| Who funds fees | Top-up wallet (X1) | Spending wallet |
+| Debit | Note: network cost + 1-2% | Wallet: N + gas + 1-2% |
+| Best for | Separate funding and spending wallets | Simple "I have USDC, send now" |
+
+Use prepaid when you want one wallet to fund gas for another without sending SOL. Use Pay USDC when the same wallet holds the USDC and just needs a gasless send.
+
+## What to watch
+
+- **First send to a new address** can cost more if the recipient needs a USDC token account created.
+- **Quotes expire** quickly (on the order of tens of seconds). If your wallet is slow to approve, get a fresh quote.
+- **Relayer trust:** Ghost co-signs and pays SOL. Keep amounts you are comfortable with while the stack matures. Read the [Risk Disclosure](/risk).
+
+## Try it
+
+1. Open [ghostlabshq.xyz/app/pay](https://ghostlabshq.xyz/app/pay) (log into the app first).
+2. Connect a wallet with USDC.
+3. Quote, sign, submit.
+
+Questions: [docs](/docs), [fees](/docs/fees), or [GitHub](https://github.com/arnabbhowmik07/Ghost).

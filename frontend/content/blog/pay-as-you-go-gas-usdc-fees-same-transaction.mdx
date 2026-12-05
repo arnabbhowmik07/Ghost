@@ -8,7 +8,7 @@ tags: ["developers", "solana", "gasless", "ghost-gas", "roadmap"]
 canonical: "https://ghostlabshq.xyz/blog/pay-as-you-go-gas-usdc-fees-same-transaction"
 faq:
   - q: "Is pay-as-you-go gas live on Ghost?"
-    a: "No. It is a draft specification under review. Ghost Gas today works with prepaid gas notes only."
+    a: "Yes. See the Pay USDC is live post. Use /app/pay. This older article is the design note from before launch."
   - q: "How would pay-as-you-go work?"
     a: "The relayer builds one transaction with two USDC transfers from your wallet, a small fee to the Ghost treasury and the payment to your recipient. You sign once, the relayer pays the SOL, and both transfers land or neither does."
   - q: "What would it cost?"
@@ -25,7 +25,7 @@ Pay-as-you-go gas is a proposed Ghost Gas mode where a wallet with zero SOL pays
 
 > **Short answer (proposed, not live):** The relayer would build one Solana transaction with two USDC transfers from your wallet: a fee to the Ghost treasury, then the payment to your recipient. You sign once as the token owner, the relayer signs as fee payer and pays the SOL. Solana's atomicity means both transfers land or neither does. Proposed pricing is SOL cost plus 10%, minimum 0.01 USDC, with a 45-second quote.
 
-*Status: draft spec dated 30 November 2026. Nothing here is deployed. Details may change or the feature may not ship.*
+*Update (5 December 2026): Pay USDC is [live](/blog/pay-usdc-is-live) on `/app/pay`. This post remains the earlier design note; prefer the live announcement for current product behavior.*
 
 ## Why we are considering it
 
