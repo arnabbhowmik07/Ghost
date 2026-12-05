@@ -21,7 +21,7 @@ run(
 
 const ptau = join(buildDir, "pot15_final.ptau");
 if (!existsSync(ptau)) {
-  console.error("Missing pot15_final.ptau — run: npm run ptau");
+  console.error("Missing pot15_final.ptau - run: npm run ptau");
   process.exit(1);
 }
 

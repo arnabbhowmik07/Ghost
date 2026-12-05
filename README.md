@@ -1,6 +1,6 @@
 # Ghost
 
-**Prepaid gas credits for Solana.** A primary wallet tops up once. An alt wallet signs token transfers with **0 SOL**. Ghost pays the network fee and debits the credit — without ever sending SOL from the primary wallet to the alt.
+**Prepaid gas credits for Solana.** A primary wallet tops up once. An alt wallet signs token transfers with **0 SOL**. Ghost pays the network fee and debits the credit - without ever sending SOL from the primary wallet to the alt.
 
 | | |
 |---|---|
@@ -23,7 +23,7 @@
 | **Ambassador** | [ghostlabshq.xyz/ambassador](https://ghostlabshq.xyz/ambassador) |
 | **License** | MIT |
 
-> **Mainnet.** Ghost Gas (prepaid fee credit) and Ghost Shield (private USDC pool) — Shield pool program id `69gepJRrDXGgaKExaUHWmDjtLe4LHxTrNiGVzBGoTczR`.
+> **Mainnet.** Ghost Gas (prepaid fee credit) and Ghost Shield (private USDC pool) - Shield pool program id `69gepJRrDXGgaKExaUHWmDjtLe4LHxTrNiGVzBGoTczR`.
 
 ---
 
@@ -60,12 +60,12 @@
 
 ## 1. What this is and who it's for
 
-**Ghost Gas** is fee sponsorship for Solana SPL transfers — prepaid by default, with optional pay-as-you-go.
+**Ghost Gas** is fee sponsorship for Solana SPL transfers - prepaid by default, with optional pay-as-you-go.
 
-- Someone with funds (a **primary wallet**) deposits USDC — or another allowed asset priced to USD — into Ghost and receives a **gas note** (`ghost-gas:v1:…`).
+- Someone with funds (a **primary wallet**) deposits USDC - or another allowed asset priced to USD - into Ghost and receives a **gas note** (`ghost-gas:v1:…`).
 - A second wallet (an **alt wallet**, often with **zero SOL**) attaches that note, picks a token and recipient, and signs.
 - Ghost's relayer is `feePayer` (pays SOL on-chain) and **debits a flat USDC fee** from the note.
-- **Pay USDC (separate feature, off by default):** no note — send N USDC; debit **N + network gas + 1–2%** in one tx. UI `/app/pay`. Routes: `POST /v1/gas/payg/quote` + `/v1/gas/payg/submit`. Spec: `docs/specs/pay-as-you-go-gas.md`.
+- **Pay USDC (separate feature, off by default):** no note - send N USDC; debit **N + network gas + 1–2%** in one tx. UI `/app/pay`. Routes: `POST /v1/gas/payg/quote` + `/v1/gas/payg/submit`. Spec: `docs/specs/pay-as-you-go-gas.md`.
 
 Tokens move **directly** from the alt wallet to the recipient. They never pass through Ghost.
 
@@ -79,7 +79,7 @@ Tokens move **directly** from the alt wallet to the recipient. They never pass t
 
 Ghost started as a weekend build: a ZK privacy suite on BNB Chain where a wallet with **zero gas** could withdraw stablecoins, with fees settled in USDC. That product won **BNB Hack Bengaluru**.
 
-The hard lesson from that build carried to Solana: **the fee asset is the anonymity set killer.** On Solana everyone needs SOL. The moment a primary wallet sends SOL to an alt so it can move tokens, the graph links them — before the “real” transfer even happens.
+The hard lesson from that build carried to Solana: **the fee asset is the anonymity set killer.** On Solana everyone needs SOL. The moment a primary wallet sends SOL to an alt so it can move tokens, the graph links them - before the “real” transfer even happens.
 
 So this repo ships **Ghost Gas** to break that funding link with prepaid credit, plus **Ghost Shield** (fixed 1 USDC private pool + ZK withdraw) with the pool program live on Solana mainnet.
 
@@ -114,7 +114,7 @@ Existing answers are awkward: keep dust SOL everywhere, bridge through CEXes, us
 
 No SOL handoff from primary → alt. That link never has to exist.
 
-Also **Ghost Shield** — deposit fixed 1 USDC, keep a Ghost Note, ZK withdraw to a fresh address. Pool program deployed on mainnet.
+Also **Ghost Shield** - deposit fixed 1 USDC, keep a Ghost Note, ZK withdraw to a fresh address. Pool program deployed on mainnet.
 
 ---
 
@@ -135,7 +135,7 @@ sequenceDiagram
   actor C as Recipient (fresh address)
   Note over B: secret, nullifier ← 31 random bytes each<br/>C = Poseidon(secret, nullifier)
   B->>A: build deposit(C)
-  A->>P: deposit(commitment) — 1 USDC to vault
+  A->>P: deposit(commitment) - 1 USDC to vault
   P-->>P: init CommitmentRecord(C), LeafRecord(index i)<br/>next_index += 1
   B-->>A: Ghost Note ghost:v1:…:i:C (user must save it)
   Note over A,C: time passes, other deposits grow the anonymity set
@@ -618,7 +618,7 @@ Key Gas files: `sdk/src/gas-note.ts`, `relayer/src/gas-credits.ts`, `relayer/src
 
 | Event | Project | Outcome |
 |---|---|---|
-| **BNB Hack Bengaluru** | [Ghost Privacy Suite](https://github.com/Arnab-Afk/BNB) (BNB Chain: Groth16 + ERC-4337 paymaster, USDC gas) | **Winner** — [Arnab's write-up](https://www.linkedin.com/posts/bhowmikarnab_bnbhack-winner-bnbchain-activity-7434691733424218112-dP7q) · [teammate post](https://www.linkedin.com/posts/ishikabhoyar_bnbhack-winner-web3-activity-7434699512390017024-B6kw) |
+| **BNB Hack Bengaluru** | [Ghost Privacy Suite](https://github.com/Arnab-Afk/BNB) (BNB Chain: Groth16 + ERC-4337 paymaster, USDC gas) | **Winner** - [Arnab's write-up](https://www.linkedin.com/posts/bhowmikarnab_bnbhack-winner-bnbchain-activity-7434691733424218112-dP7q) · [teammate post](https://www.linkedin.com/posts/ishikabhoyar_bnbhack-winner-web3-activity-7434699512390017024-B6kw) |
 
 This Solana repo continues that line of work with Ghost Gas and Ghost Shield on mainnet.
 
@@ -632,11 +632,11 @@ This Solana repo continues that line of work with Ghost Gas and Ghost Shield on 
 
 ## 24. Public tweet links (mentioned by reputable OGs)
 
-*Optional — add as they land.*
+*Optional - add as they land.*
 
 | Date | Who | Link | Note |
 |---|---|---|---|
-| — | — | — | TBD |
+| - | - | - | TBD |
 
 ---
 

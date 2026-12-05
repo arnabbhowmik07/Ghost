@@ -56,12 +56,12 @@ const MAX_MEMO_BYTES = 128;
 
 /**
  * Lighthouse assertion program (Phantom/Solflare simulation guards).
- * Read/assert only — does not move SPL/SOL when used as injected asserts.
+ * Read/assert only - does not move SPL/SOL when used as injected asserts.
  */
 const LIGHTHOUSE_PROGRAM_ID = new PublicKey(
   "L2TExMFKdjpN9kozasaurPirfHy9P8sbXoAN1qA3S95",
 );
-/** SPL Memo (v2) — wallets/clients sometimes append uniqueness memos. */
+/** SPL Memo (v2) - wallets/clients sometimes append uniqueness memos. */
 const MEMO_PROGRAM_ID = new PublicKey(
   "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
 );
@@ -337,6 +337,7 @@ function assertWalletGuardKeys(
 export function assertSponsoredTransferTx(
   tx: Transaction,
   relayer: Keypair,
+  opts?: { skipMintAllowlist?: boolean },
 ): { from: PublicKey; mint: PublicKey; destAta: PublicKey } {
   if (!tx.feePayer || !tx.feePayer.equals(relayer.publicKey)) {
     throw Object.assign(new Error("feePayer must be the Ghost relayer"), {
@@ -445,7 +446,7 @@ export function assertSponsoredTransferTx(
           statusCode: 400,
         });
       }
-      // CreateIdempotent = 1; empty data also used by some create variants — require tag 1
+      // CreateIdempotent = 1; empty data also used by some create variants - require tag 1
       const tag = ix.data.length ? ix.data[0] : ATA_CREATE_IDEMPOTENT;
       if (tag !== ATA_CREATE_IDEMPOTENT) {
         throw Object.assign(new Error("Only idempotent ATA creation is allowed"), {
@@ -569,7 +570,9 @@ export function assertSponsoredTransferTx(
     throw Object.assign(new Error("Token owner signature missing"), { statusCode: 400 });
   }
 
-  mintAllowed(mint);
+  if (!opts?.skipMintAllowlist) {
+    mintAllowed(mint);
+  }
 
   if (transferIx.data.length >= 9) {
     const amount = readU64LE(Buffer.from(transferIx.data), 1);

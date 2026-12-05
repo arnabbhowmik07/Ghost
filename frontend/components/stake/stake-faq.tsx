@@ -16,7 +16,7 @@ const termSummary = STAKING_TERMS.map(
 const items = [
   {
     q: `How does staking $${TOKEN_SYMBOL} work?`,
-    a: `You pick a lock term, deposit $${TOKEN_SYMBOL} to the staking treasury, and receive principal plus the term yield at unlock. Active positions show on this page once settlement is live.`,
+    a: `You pick a lock term and send $${TOKEN_SYMBOL} to the staking treasury. Ghost pays the SOL fee (gasless). The deposit is logged; principal plus term yield are distributed manually after unlock.`,
   },
   {
     q: "What are the lock terms?",
@@ -24,11 +24,11 @@ const items = [
   },
   {
     q: "When can I unlock?",
-    a: "At the end of the selected term. Early-exit rules ship with the staking program and will be reflected on this desk.",
+    a: "After the selected term ends. There is no auto-claim yet - Ghost pays out from the deposit log manually.",
   },
   {
     q: "Where do rewards come from?",
-    a: "Term rewards are paid from the staking treasury / program allocation. Separately, Ghost Gas protocol fees fund product operations — gas notes and staking locks are different rails.",
+    a: `Term rewards are paid manually from Ghost-controlled $${TOKEN_SYMBOL}. Separately, Ghost Gas protocol fees fund product operations - gas notes and staking locks are different rails.`,
   },
   {
     q: `Does staking affect Ghost Gas credits?`,

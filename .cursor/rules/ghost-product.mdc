@@ -1,9 +1,9 @@
 ---
-description: Ghost product vision — prepaid Ghost Gas first, privacy pool secondary
+description: Ghost product vision - prepaid Ghost Gas first, privacy pool secondary
 alwaysApply: true
 ---
 
-# Ghost — what we are building
+# Ghost - what we are building
 
 ## Core product (priority #1): Ghost Gas (prepaid)
 
@@ -22,7 +22,7 @@ UI: `/app/credits` (X1 top-up), `/app/send` (X2 + note).
 Not prepaid. No gas note. User sends N USDC; wallet is debited **N + network gas (USDC) + 1–2% platform fee** in one tx. Relayer is feePayer.
 
 - Flag: `PAYG_ENABLED` (default off). Fee: `PAYG_PROTOCOL_FEE_BPS` (default 150 = 1.5%).
-- APIs: `/v1/gas/payg/quote` + `/v1/gas/payg/submit`. UI: `/app/pay` only — **not** mixed into `/app/send`.
+- APIs: `/v1/gas/payg/quote` + `/v1/gas/payg/submit`. UI: `/app/pay` only - **not** mixed into `/app/send`.
 
 ## Ghost Shield (not in app UI)
 

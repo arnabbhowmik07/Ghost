@@ -7,7 +7,7 @@ sequenceDiagram
   actor C as Recipient (fresh address)
   Note over B: secret, nullifier ← 31 random bytes each<br/>C = Poseidon(secret, nullifier)
   B->>A: build deposit(C)
-  A->>P: deposit(commitment) — 1 USDC to vault
+  A->>P: deposit(commitment) - 1 USDC to vault
   P-->>P: init CommitmentRecord(C), LeafRecord(index i)<br/>next_index += 1
   B-->>A: Ghost Note ghost:v1:…:i:C (user must save it)
   Note over A,C: time passes, other deposits grow the anonymity set

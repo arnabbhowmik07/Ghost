@@ -11,12 +11,12 @@ import { SITE_URL } from "@/lib/links";
 export const metadata: Metadata = {
   title: "Ecosystem",
   description:
-    "Community games and tools built around Ghost Gas — featured posts from X.",
+    "Community games and tools built around Ghost Gas - featured posts from X.",
   alternates: { canonical: "/ecosystem" },
   openGraph: {
     title: "Ecosystem - Ghost Labs",
     description:
-      "Community games and tools built around Ghost Gas — featured posts from X.",
+      "Community games and tools built around Ghost Gas - featured posts from X.",
     url: `${SITE_URL}/ecosystem`,
   },
 };
@@ -31,7 +31,7 @@ export default function EcosystemPage() {
             <span className="tag">Ecosystem</span>
             <h1 className="t-56 mt-6 max-w-[14ch]">Built on Ghost</h1>
             <p className="t-16 mt-4 max-w-[48ch] font-normal leading-[1.5] text-ink/65">
-              Every community build we&apos;re featuring — games, tools, and
+              Every community build we&apos;re featuring - games, tools, and
               experiments powered by Ghost Gas.
             </p>
           </div>

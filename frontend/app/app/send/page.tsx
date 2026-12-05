@@ -212,7 +212,7 @@ export default function SendPage() {
   return (
     <AppWorkspace
       title="Send"
-      description="Prepaid Ghost Gas. Attach a gas note, sign the transfer — Ghost pays SOL. The signing wallet can hold zero SOL."
+      description="Prepaid Ghost Gas. Attach a gas note, sign the transfer - Ghost pays SOL. The signing wallet can hold zero SOL."
       actions={
         <>
           <StatusPill tone={creditOk ? "ok" : "warn"}>

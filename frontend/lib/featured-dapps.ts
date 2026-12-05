@@ -43,7 +43,7 @@ export const FEATURED_DAPPS: FeaturedDapp[] = [
     tweetId: "2128434066164949378",
     xPost: "https://x.com/RetroGame02/status/2128434066164949378",
     name: "Ghost mini game",
-    tagline: "Original Ghost Labs mini game — built on an Android phone.",
+    tagline: "Original Ghost Labs mini game - built on an Android phone.",
     builderName: "Jack_The_GameRz",
     builderX: "https://x.com/RetroGame02",
     builderHandle: "@RetroGame02",

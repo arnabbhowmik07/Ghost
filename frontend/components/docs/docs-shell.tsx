@@ -87,7 +87,7 @@ export function DocsShell({
                 <Link href="/" className="underline decoration-ink/25 underline-offset-4 hover:text-ink">
                   Homepage
                 </Link>
-                {" — "}product overview and how Ghost Gas works
+                {" - "}product overview and how Ghost Gas works
               </li>
               <li>
                 <Link
@@ -96,7 +96,7 @@ export function DocsShell({
                 >
                   Blog
                 </Link>
-                {" — "}guides on prepaid gas, privacy, and fees
+                {" - "}guides on prepaid gas, privacy, and fees
               </li>
               <li>
                 <Link
@@ -105,7 +105,7 @@ export function DocsShell({
                 >
                   Fees
                 </Link>
-                {" — "}network-cost debit + 1–2% platform fee
+                {" - "}network-cost debit + 1–2% platform fee
               </li>
               <li>
                 <Link
@@ -114,7 +114,7 @@ export function DocsShell({
                 >
                   What is Ghost Labs?
                 </Link>
-                {" — "}FAQ-style product overview
+                {" - "}FAQ-style product overview
               </li>
             </ul>
           </aside>

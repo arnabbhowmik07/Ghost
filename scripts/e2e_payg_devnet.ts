@@ -3,7 +3,7 @@
  *   PAYG_ENABLED=1 on the relayer
  *   RELAYER_URL, RPC_URL, a funded USDC wallet keypair
  *
- * This script is a scaffold — fill KEYPAIR_PATH and run against a live relayer:
+ * This script is a scaffold - fill KEYPAIR_PATH and run against a live relayer:
  *   npx tsx scripts/e2e_payg_devnet.ts
  *
  * Cases covered when wired:

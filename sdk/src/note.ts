@@ -64,7 +64,7 @@ export function decodeNote(raw: string): GhostNote {
   const parts = raw.trim().split(":");
   if (parts.length !== 8 || parts[0] !== "ghost" || parts[1] !== "v1") {
     throw new Error(
-      `Invalid Ghost Note — expected ghost:v1:secret:nullifier:amount:token:leafIndex:commitment`,
+      `Invalid Ghost Note - expected ghost:v1:secret:nullifier:amount:token:leafIndex:commitment`,
     );
   }
   const leafIndex = Number(parts[6]);

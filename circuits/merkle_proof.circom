@@ -4,12 +4,12 @@ include "circomlib/circuits/poseidon.circom";
 include "circomlib/circuits/mux1.circom";
 
 /*
- * GhostCommitment — Merkle inclusion proof for Ghost Privacy Pool (Solana Lean MVP)
+ * GhostCommitment - Merkle inclusion proof for Ghost Privacy Pool (Solana Lean MVP)
  *
  * Private: secret, nullifier, pathElements[10], pathIndices[10]
  * Public:  root, nullifierHash, recipient
  *
- * Tree depth = 10 (1,024 deposits) — matches Lean MVP.
+ * Tree depth = 10 (1,024 deposits) - matches Lean MVP.
  */
 
 template MerkleTreeChecker(levels) {

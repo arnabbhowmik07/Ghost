@@ -1,4 +1,4 @@
-/* Ghost minimal service worker — required for installability. */
+/* Ghost minimal service worker - required for installability. */
 const CACHE = "ghost-shell-v1";
 
 self.addEventListener("install", (event) => {

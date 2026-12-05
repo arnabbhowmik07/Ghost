@@ -1,7 +1,7 @@
 /**
  * Token + staking flags for the marketing site.
- * Stake desk is term-lock (see `@/src/config/staking`) — ArcenPay-style
- * lock terms with fixed unlock yields. Flip STAKING_ENABLED to open the desk UI.
+ * Stake desk is term-lock (see `@/src/config/staking`) with fixed unlock yields.
+ * Flip STAKING_ENABLED to open the desk UI.
  *
  * Social and footer URLs live in `@/lib/links` so they never drift.
  */

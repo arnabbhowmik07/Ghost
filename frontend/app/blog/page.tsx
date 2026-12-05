@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     "Guides from Ghost Labs on Solana privacy, prepaid gas, and USDC transfers.",
   alternates: { canonical: "/blog" },
   openGraph: {
-    title: "Blog — Ghost Labs",
+    title: "Blog - Ghost Labs",
     description:
       "Guides from Ghost Labs on Solana privacy, prepaid gas, and USDC transfers.",
     url: `${SITE_URL}/blog`,

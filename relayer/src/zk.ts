@@ -13,10 +13,10 @@ export async function verifyProof(
   const cfg = loadConfig();
   if (!existsSync(vkPath)) {
     if (cfg.allowMockProof) {
-      console.warn("[zk] verification_key.json missing — ALLOW_MOCK_PROOF=1 on localhost, skipping verify");
+      console.warn("[zk] verification_key.json missing - ALLOW_MOCK_PROOF=1 on localhost, skipping verify");
       return true;
     }
-    throw new Error("Missing relayer/zk/verification_key.json — build circuits first");
+    throw new Error("Missing relayer/zk/verification_key.json - build circuits first");
   }
   const vk = JSON.parse(readFileSync(vkPath, "utf8"));
   return verifyWithdrawProof(payload, vk);

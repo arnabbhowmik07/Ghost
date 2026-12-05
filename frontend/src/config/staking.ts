@@ -1,7 +1,7 @@
 /**
- * Term-lock staking desk (ArcenPay-style).
- * Reward for a term = principal × (apyPercent / 100) for that lock —
- * same as the reference desk (not day-prorated annualization).
+ * Term-lock staking desk.
+ * Reward for a term = principal × (apyPercent / 100) for that lock
+ * (not day-prorated annualization).
  */
 
 export type StakingTerm = {
@@ -22,8 +22,8 @@ export const STAKING_TERMS: readonly StakingTerm[] = [
 export const DEFAULT_STAKING_TERM_ID = "30d";
 
 /**
- * Solana wallet that receives lock deposits.
- * Empty until the staking treasury / program is published.
+ * Solana wallet that receives lock deposits (pubkey only).
+ * Must match relayer `STAKING_TREASURY`. Ghost feePayer sponsors SOL (gasless).
  */
 export const STAKING_TREASURY =
   process.env.NEXT_PUBLIC_STAKING_TREASURY?.trim() || "";

@@ -34,7 +34,7 @@ export function BlogRelated({ related = [] }: { related?: Related[] }) {
             >
               {item.label}
             </Link>
-            {" — "}
+            {" - "}
             {item.blurb}
           </li>
         ))}

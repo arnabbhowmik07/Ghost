@@ -14,7 +14,7 @@ try {
   const result = await syncFromChain();
   app.log.info({ result }, "Merkle tree rebuilt from chain");
 } catch (err) {
-  app.log.warn({ err }, "Could not sync from chain on startup — using disk cache if present");
+  app.log.warn({ err }, "Could not sync from chain on startup - using disk cache if present");
   await rebuildRoots();
 }
 

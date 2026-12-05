@@ -107,7 +107,7 @@ export async function fetchTokenMetaMap(
       }
     }
   } catch {
-    /* offline / rate-limit — callers keep shortAddr labels */
+    /* offline / rate-limit - callers keep shortAddr labels */
   }
 
   for (const key of needFetch) {

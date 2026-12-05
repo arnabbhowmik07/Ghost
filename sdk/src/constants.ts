@@ -4,7 +4,7 @@ import { PublicKey } from "@solana/web3.js";
 export const TREE_DEPTH = 10;
 export const MAX_LEAVES = 1 << TREE_DEPTH;
 
-/** 1 USDC with 6 decimals — matches on-chain DENOMINATION */
+/** 1 USDC with 6 decimals - matches on-chain DENOMINATION */
 export const DENOMINATION = 1_000_000n;
 
 /** Empty leaf value for the off-chain Poseidon Merkle tree */

@@ -68,7 +68,7 @@ export function decodeGasNote(raw: string): GasNote {
   const parts = raw.trim().split(":");
   if (parts.length !== 5 || parts[0] !== "ghost-gas" || parts[1] !== "v1") {
     throw new Error(
-      "Invalid gas note — expected ghost-gas:v1:secret:commitment:amount",
+      "Invalid gas note - expected ghost-gas:v1:secret:commitment:amount",
     );
   }
   const secret = parts[2];

@@ -96,13 +96,15 @@ export function useGhostWallet() {
   }, [connected, publicKey, usingDev]);
 
   const connect = useCallback(async () => {
-    // Connect UI is login-only - never open AppKit from other routes.
-    if (
-      typeof window !== "undefined" &&
-      !window.location.pathname.startsWith("/login")
-    ) {
-      window.location.assign("/login");
-      return;
+    // Connect modal: /login (app) and /stake (treasury locks). Elsewhere redirect.
+    if (typeof window !== "undefined") {
+      const path = window.location.pathname;
+      const allowed =
+        path.startsWith("/login") || path === "/stake" || path.startsWith("/stake/");
+      if (!allowed) {
+        window.location.assign("/login");
+        return;
+      }
     }
     await open({ view: "Connect", namespace: "solana" });
   }, [open]);

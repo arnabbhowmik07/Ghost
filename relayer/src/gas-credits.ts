@@ -48,7 +48,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 let persistDir: string | null = null;
 let credits: GasCredit[] = [];
 
-/** In-flight deposit sigs — closes the TOCTOU window before save. */
+/** In-flight deposit sigs - closes the TOCTOU window before save. */
 const pendingDepositSigs = new Map<string, number>();
 const PENDING_TTL_MS = 120_000;
 
@@ -456,7 +456,7 @@ function measureSolTransferToRelayer(
   }
 
   if (transferred !== want) {
-    // Fallback: some RPCs omit parsed system transfers — still require exact
+    // Fallback: some RPCs omit parsed system transfers - still require exact
     // balance delta AND that relayer is in the message (instruction path preferred).
     if (transferred === 0n) {
       let idx = -1;
@@ -498,7 +498,7 @@ function measureSplToTreasuryAta(
   for (const after of post) {
     if (after.mint !== mintStr) continue;
     const tokenAccount = accountKeyStr(accountKeys, after.accountIndex);
-    // Strict: only the known treasury ATA — not "any account owned by relayer".
+    // Strict: only the known treasury ATA - not "any account owned by relayer".
     if (tokenAccount !== treasuryAta) continue;
 
     const before = pre.find((b) => b.accountIndex === after.accountIndex);

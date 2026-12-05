@@ -21,7 +21,7 @@ function loadKeypair(): Keypair {
     );
   }
   const path = join(homedir(), ".config", "solana", "id.json");
-  if (!existsSync(path)) throw new Error("Missing ~/.config/solana/id.json — run solana-keygen new");
+  if (!existsSync(path)) throw new Error("Missing ~/.config/solana/id.json - run solana-keygen new");
   return Keypair.fromSecretKey(Uint8Array.from(JSON.parse(readFileSync(path, "utf8"))));
 }
 

@@ -102,7 +102,7 @@ async function deployIfNeeded(connection: Connection, authorityFile: string): Pr
     console.log("program already on", CLUSTER, PROGRAM.toBase58());
     return "";
   }
-  if (!existsSync(SO)) throw new Error("Missing ghost_pool.so — run npm run build:program");
+  if (!existsSync(SO)) throw new Error("Missing ghost_pool.so - run npm run build:program");
   mkdirSync(join(ROOT, "target", "deploy"), { recursive: true });
   const deployKey = join(ROOT, "target", "deploy", "ghost_pool-keypair.json");
   if (!existsSync(deployKey)) writeFileSync(deployKey, readFileSync(PROG_KEY));
@@ -154,7 +154,7 @@ function writeDeployments(patch: Record<string, unknown>) {
 
 async function main() {
   if (!existsSync(WASM) || !existsSync(ZKEY)) {
-    throw new Error("Missing circuit artifacts — run npm run circuits:ptau && npm run circuits:build");
+    throw new Error("Missing circuit artifacts - run npm run circuits:ptau && npm run circuits:build");
   }
 
   const authFile = authorityPath();
@@ -362,7 +362,7 @@ async function main() {
       publicSignals: proof.publicSignals,
     },
   });
-  if (dup.statusCode === 200) throw new Error("double-spend succeeded — fail");
+  if (dup.statusCode === 200) throw new Error("double-spend succeeded - fail");
   console.log("double-spend rejected ✓");
 
   await app.close();
@@ -370,7 +370,7 @@ async function main() {
   const keepLocal = process.env.KEEP_LOCAL_RELAYER === "1";
   let rotateOut = "";
   if (keepLocal) {
-    console.log("KEEP_LOCAL_RELAYER=1 — leaving local demo key authorized for the UI recording");
+    console.log("KEEP_LOCAL_RELAYER=1 - leaving local demo key authorized for the UI recording");
   } else {
     rotateOut = await program.methods
       .setRelayer(HOSTED_RELAYER)

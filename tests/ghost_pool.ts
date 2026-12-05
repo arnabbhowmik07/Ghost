@@ -1,7 +1,7 @@
 /**
  * Anchor integration test (localnet).
  * Covers initialize, deposit, relayer-gated withdraw, double-spend, and
- * unauthorized withdraw — without Groth16 (see scripts/e2e_local.ts for ZK).
+ * unauthorized withdraw - without Groth16 (see scripts/e2e_local.ts for ZK).
  */
 import * as anchor from "@coral-xyz/anchor";
 import { Program } from "@coral-xyz/anchor";

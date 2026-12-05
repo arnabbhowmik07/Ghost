@@ -582,7 +582,7 @@ export function assertPaygTx(
   for (const ix of ixs) {
     for (const meta of ix.keys) {
       if (!meta.isWritable) continue;
-      // ATA create also touches system accounts / mint — allow mint and ATA program accounts carefully.
+      // ATA create also touches system accounts / mint - allow mint and ATA program accounts carefully.
       const key = meta.pubkey.toBase58();
       if (allowedWritable.has(key)) continue;
       if (meta.pubkey.equals(usdcMint)) continue;

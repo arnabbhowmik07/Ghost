@@ -83,7 +83,7 @@ export default function FeesDocsPage() {
       <DocsList
         items={[
           <Link key="home" href="/" className="underline decoration-ink/25 underline-offset-4">
-            Homepage — product overview
+            Homepage - product overview
           </Link>,
           <Link
             key="how"

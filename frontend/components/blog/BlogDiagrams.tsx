@@ -412,7 +412,7 @@ export function DiagramShieldFlow() {
   );
 }
 
-/** What is Ghost Labs — two products side by side */
+/** What is Ghost Labs - two products side by side */
 export function DiagramWhatIsGhost() {
   return (
     <DiagramCard
@@ -460,7 +460,7 @@ export function DiagramWhatIsGhost() {
   );
 }
 
-/** SOL handoff links wallets — Ghost removes it */
+/** SOL handoff links wallets - Ghost removes it */
 export function DiagramSolFundingLink() {
   return (
     <DiagramCard
@@ -1175,7 +1175,7 @@ export function DiagramAtaExplained() {
   );
 }
 
-/** Is Ghost safe — trust layers */
+/** Is Ghost safe - trust layers */
 export function DiagramIsSafe() {
   return (
     <DiagramCard
@@ -1224,7 +1224,7 @@ export function DiagramIsSafe() {
   );
 }
 
-/** Add gasless to your app — pipeline */
+/** Add gasless to your app - pipeline */
 export function DiagramGaslessApp() {
   return (
     <DiagramCard

@@ -7,6 +7,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useGhostWallet } from "@/hooks/useGhostWallet";
 import { RPC_URL } from "@/lib/config";
+import { fetchMintDecimals, toRawAmount } from "@/lib/gas";
+import {
+  fetchStakingConfig,
+  stakeDeposit,
+  type StakingConfig,
+} from "@/lib/staking";
 import {
   DEFAULT_STAKING_TERM_ID,
   STAKING_TERMS,
@@ -34,20 +40,51 @@ function formatPreset(p: number): string {
   return `${Math.round(p * 100)}%`;
 }
 
-export function StakePanel() {
+export function StakePanel({
+  onDeposited,
+}: {
+  onDeposited?: () => void;
+}) {
   const live = STAKING_ENABLED;
-  const { connected, connecting, connect, publicKey } = useGhostWallet();
+  const { connected, connecting, connect, publicKey, signTransaction } =
+    useGhostWallet();
   const [termId, setTermId] = useState(DEFAULT_STAKING_TERM_ID);
   const [amount, setAmount] = useState("");
   const [balance, setBalance] = useState<number | null>(null);
   const [priceUsd, setPriceUsd] = useState<number | null>(null);
   const [busyBalance, setBusyBalance] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [receipt, setReceipt] = useState<{
+    signature: string;
+    explorer: string;
+  } | null>(null);
+  const [remote, setRemote] = useState<StakingConfig | null>(null);
 
   const term = getStakingTerm(termId);
   const principal = parseStakeAmount(amount);
   const reward = termReward(principal, term.apyPercent);
   const ticket = termTicket(principal, term.apyPercent);
   const ticketUsd = priceUsd != null ? ticket * priceUsd : 0;
+
+  const treasury =
+    STAKING_TREASURY || remote?.treasury || "";
+  const deskOpen = live && Boolean(treasury) && (remote?.enabled ?? true);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const cfg = await fetchStakingConfig();
+        if (!cancelled) setRemote(cfg);
+      } catch {
+        /* desk can still preview offline */
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -85,7 +122,9 @@ export function StakePanel() {
         const connection = new Connection(RPC_URL, "confirmed");
         const mint = new PublicKey(TOKEN_MINT);
         const ata = getAssociatedTokenAddressSync(mint, publicKey, false);
-        const info = await connection.getTokenAccountBalance(ata).catch(() => null);
+        const info = await connection
+          .getTokenAccountBalance(ata)
+          .catch(() => null);
         if (cancelled) return;
         const ui = info?.value?.uiAmount;
         setBalance(typeof ui === "number" && Number.isFinite(ui) ? ui : 0);
@@ -98,7 +137,7 @@ export function StakePanel() {
     return () => {
       cancelled = true;
     };
-  }, [connected, publicKey, live]);
+  }, [connected, publicKey, live, receipt?.signature]);
 
   const previewRows = useMemo(() => {
     return STAKING_TERMS.map((t) => ({
@@ -119,28 +158,59 @@ export function StakePanel() {
   }
 
   const canDeposit =
-    live &&
+    deskOpen &&
     connected &&
-    Boolean(STAKING_TREASURY) &&
+    Boolean(publicKey) &&
+    Boolean(treasury) &&
     principal > 0 &&
-    (balance == null || principal <= balance);
+    (balance == null || principal <= balance) &&
+    !busy;
 
   let ctaLabel = "Staking soon";
   if (live) {
     if (!connected) ctaLabel = connecting ? "Connecting…" : "Connect wallet";
-    else if (!STAKING_TREASURY) ctaLabel = "Treasury wiring next";
+    else if (!treasury) ctaLabel = "Treasury wiring next";
+    else if (remote && !remote.enabled) ctaLabel = "Staking offline";
     else if (principal <= 0) ctaLabel = "Enter amount";
-    else if (balance != null && principal > balance) ctaLabel = "Insufficient balance";
+    else if (balance != null && principal > balance)
+      ctaLabel = "Insufficient balance";
+    else if (busy) ctaLabel = "Locking…";
     else ctaLabel = `Lock for ${term.days} days`;
   }
 
   async function onCta() {
+    setError(null);
     if (!live) return;
     if (!connected) {
       await connect();
       return;
     }
-    // Deposit path lands when STAKING_TREASURY + program are live.
+    if (!canDeposit || !publicKey) return;
+    setBusy(true);
+    setReceipt(null);
+    try {
+      const decimals = await fetchMintDecimals(TOKEN_MINT);
+      const amountRaw = toRawAmount(String(principal), decimals);
+      const result = await stakeDeposit({
+        from: publicKey.toBase58(),
+        amountRaw,
+        termId: term.id,
+        signTransaction,
+      });
+      setReceipt({ signature: result.signature, explorer: result.explorer });
+      setAmount("");
+      onDeposited?.();
+      try {
+        const cfg = await fetchStakingConfig();
+        setRemote(cfg);
+      } catch {
+        /* ignore */
+      }
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
@@ -151,7 +221,7 @@ export function StakePanel() {
           <h2 className="t-28 mt-3">Pick a term</h2>
         </div>
         <span className="shrink-0 border border-ink/15 bg-sun px-3 py-1.5 text-[12px] tracking-[-0.01em] text-ink">
-          {live ? "Open" : "Soon"}
+          {deskOpen ? "Gasless" : live ? "Soon" : "Soon"}
         </span>
       </div>
 
@@ -162,7 +232,7 @@ export function StakePanel() {
             term={t}
             selected={termId === t.id}
             samplePrincipal={principal > 0 ? principal : 100_000}
-            disabled={!live}
+            disabled={!live || busy}
             onSelect={() => setTermId(t.id)}
           />
         ))}
@@ -178,7 +248,7 @@ export function StakePanel() {
               <button
                 key={p}
                 type="button"
-                disabled={!live || !connected || balance == null}
+                disabled={!live || !connected || balance == null || busy}
                 onClick={() => applyPreset(p)}
                 className="t-14 text-ink/55 underline-offset-2 hover:text-ink hover:underline disabled:pointer-events-none disabled:opacity-40"
               >
@@ -193,9 +263,9 @@ export function StakePanel() {
             inputMode="decimal"
             placeholder="0.00"
             value={amount}
-            disabled={!live}
+            disabled={!live || busy}
             onChange={(e) => setAmount(e.target.value)}
-            className="h-12 border-ink/15 bg-cream pr-20 text-[17px]"
+            className="h-12 border-ink/15 bg-cream pr-24 text-[17px]"
           />
           <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[13px] tracking-[0.04em] text-ink/45">
             ${TOKEN_SYMBOL}
@@ -207,7 +277,7 @@ export function StakePanel() {
             ? busyBalance
               ? "…"
               : `${formatTokenAmount(balance ?? 0)} $${TOKEN_SYMBOL}`
-            : "—"}
+            : "-"}
         </p>
       </div>
 
@@ -236,7 +306,7 @@ export function StakePanel() {
                   <td className="px-3 py-2.5 tabular-nums">
                     <button
                       type="button"
-                      disabled={!live}
+                      disabled={!live || busy}
                       onClick={() => setTermId(row.term.id)}
                       className="text-left disabled:pointer-events-none"
                     >
@@ -278,22 +348,43 @@ export function StakePanel() {
         disabled={
           !live ||
           connecting ||
-          (connected && (!STAKING_TREASURY || !canDeposit))
+          busy ||
+          (connected && !canDeposit)
         }
         onClick={() => void onCta()}
         className="mt-6 h-12 w-full"
         title={
-          !STAKING_TREASURY && connected
+          !treasury && connected
             ? "Staking treasury address not published yet"
             : undefined
         }
       >
         {ctaLabel}
       </Button>
+
+      {error ? (
+        <p className="mt-3 t-14 font-normal leading-[1.45] text-red-700">
+          {error}
+        </p>
+      ) : null}
+      {receipt ? (
+        <p className="mt-3 t-14 font-normal leading-[1.45] text-ink/65">
+          Locked.{" "}
+          <a
+            href={receipt.explorer}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-2"
+          >
+            View transaction
+          </a>
+        </p>
+      ) : null}
+
       <p className="mt-3 t-14 font-normal leading-[1.45] text-ink/45">
-        Send ${TOKEN_SYMBOL} to the staking treasury and keep the lock until
-        unlock. Transfers are recorded as active staking positions once the
-        treasury is live.
+        Ghost pays the SOL fee. ${TOKEN_SYMBOL} goes to the staking treasury and
+        is logged as a lock. Rewards are paid manually after unlock - there is
+        no auto-claim yet.
       </p>
     </div>
   );

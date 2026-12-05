@@ -100,10 +100,10 @@ async function airdrop(connection: Connection, pk: PublicKey, sol = 100) {
 
 async function main() {
   if (!existsSync(WASM) || !existsSync(ZKEY)) {
-    throw new Error("Missing circuit artifacts — run npm run circuits:ptau && npm run circuits:build");
+    throw new Error("Missing circuit artifacts - run npm run circuits:ptau && npm run circuits:build");
   }
   if (!existsSync(SO) || !existsSync(IDL)) {
-    throw new Error("Missing program build — run npm run build:program");
+    throw new Error("Missing program build - run npm run build:program");
   }
 
   const connection = new Connection(RPC, "confirmed");
@@ -278,7 +278,7 @@ async function main() {
       publicSignals: proof.publicSignals,
     },
   });
-  if (dup.statusCode === 200) throw new Error("double-spend succeeded — fail");
+  if (dup.statusCode === 200) throw new Error("double-spend succeeded - fail");
   console.log("double-spend rejected ✓");
 
   await app.close();

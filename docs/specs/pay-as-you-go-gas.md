@@ -147,7 +147,7 @@ Recommendation:
 **Prepaid credits.**
 - `/v1/gas/prepare` and `/v1/gas/submit` are unchanged and still require a `gasNote`.
 - PAYG uses new routes, so neither path can be confused for the other.
-- UI: prepaid stays on `/app/send` + `/app/credits`; PAYG is only `/app/pay` — no shared toggle.
+- UI: prepaid stays on `/app/send` + `/app/credits`; PAYG is only `/app/pay` - no shared toggle.
 - Side finding: prepaid charges a flat 0.01 even when the relayer pays ~0.002 SOL of ATA rent, a **loss of ~$0.30 per new recipient**. Consider applying the same `needsAta` rent surcharge to prepaid (open question).
 
 **Shield withdrawals.**

@@ -53,6 +53,11 @@ export interface RelayerConfig {
   paygDailySolBudgetLamports: bigint;
   paygMaxNewAtaPerDay: number;
   paygMaxAmountRaw: string;
+
+  /** Term-lock staking: receive $GHOSTLHQ into this treasury (pubkey). */
+  stakingTreasury: PublicKey | null;
+  /** Max stake prepare/submit attempts per wallet/ip per hour. */
+  stakingMaxPerHour: number;
 }
 
 function splitOrigins(raw: string | undefined): string[] {
@@ -128,6 +133,11 @@ export function loadConfig(): RelayerConfig {
     ),
     paygMaxNewAtaPerDay: numOr(process.env.PAYG_MAX_NEW_ATA_PER_DAY, 3),
     paygMaxAmountRaw: process.env.PAYG_MAX_AMOUNT_RAW || "100000000", // 100 USDC
+
+    stakingTreasury: process.env.STAKING_TREASURY
+      ? new PublicKey(process.env.STAKING_TREASURY)
+      : null,
+    stakingMaxPerHour: Number(process.env.STAKING_MAX_PER_HOUR || 20),
   };
 }
 

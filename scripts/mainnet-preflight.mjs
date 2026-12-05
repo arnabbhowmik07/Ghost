@@ -97,7 +97,7 @@ if (process.env.NEXT_PUBLIC_ENABLE_DEV_WALLET === "true") {
 }
 
 if (process.env.GAS_ENABLED === "0") {
-  fail("GAS_ENABLED is 0 — Ghost Gas would be offline");
+  fail("GAS_ENABLED is 0 - Ghost Gas would be offline");
 } else {
   ok("GAS_ENABLED");
 }
@@ -125,8 +125,8 @@ try {
     const bal = await connection.getBalance(kp.publicKey);
     const sol = bal / LAMPORTS_PER_SOL;
     console.log(`      relayer=${kp.publicKey.toBase58()}  SOL=${sol.toFixed(4)}`);
-    if (sol < 0.05) fail("Relayer SOL balance < 0.05 — fund feePayer before go-live");
-    else if (sol < 0.5) warn("Relayer SOL < 0.5 — top up soon for sustained sponsorship");
+    if (sol < 0.05) fail("Relayer SOL balance < 0.05 - fund feePayer before go-live");
+    else if (sol < 0.5) warn("Relayer SOL < 0.5 - top up soon for sustained sponsorship");
     else ok("Relayer SOL funded");
 
     const ata = getAssociatedTokenAddressSync(
@@ -138,7 +138,7 @@ try {
     const ataInfo = await connection.getAccountInfo(ata);
     if (!ataInfo) {
       warn(
-        `Treasury ATA ${ata.toBase58()} missing — first X1 top-up creates it (or create now)`,
+        `Treasury ATA ${ata.toBase58()} missing - first X1 top-up creates it (or create now)`,
       );
     } else {
       ok(`treasury ATA ${ata.toBase58()}`);
@@ -149,7 +149,7 @@ try {
 }
 
 if (process.exitCode) {
-  console.error("\nPreflight failed — fix the FAIL lines before docker compose up.");
+  console.error("\nPreflight failed - fix the FAIL lines before docker compose up.");
   process.exit(process.exitCode);
 }
 console.log("\nPreflight passed. Rebuild frontend (NEXT_PUBLIC_* bake) and redeploy.");

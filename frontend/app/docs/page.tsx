@@ -110,25 +110,25 @@ export default function DocsPage() {
             <Link href="/blog/what-is-ghost-labs" className="underline decoration-ink/25 underline-offset-4">
               What is Ghost Labs?
             </Link>
-            {" — "}product FAQ
+            {" - "}product FAQ
           </>,
           <>
             <Link href="/blog/send-usdc-on-solana-without-sol" className="underline decoration-ink/25 underline-offset-4">
               Send USDC without SOL
             </Link>
-            {" — "}Ghost Gas flow
+            {" - "}Ghost Gas flow
           </>,
           <>
             <Link href="/blog/ghost-labs-fees-explained" className="underline decoration-ink/25 underline-offset-4">
               Fees explained
             </Link>
-            {" — "}network cost + 1–2% platform fee
+            {" - "}network cost + 1–2% platform fee
           </>,
           <>
             <Link href="/blog/private-usdc-transfer-solana" className="underline decoration-ink/25 underline-offset-4">
               Private USDC transfers
             </Link>
-            {" — "}Ghost Shield
+            {" - "}Ghost Shield
           </>,
         ]}
       />

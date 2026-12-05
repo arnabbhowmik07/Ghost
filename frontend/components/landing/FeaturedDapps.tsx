@@ -23,7 +23,7 @@ export function FeaturedDapps() {
           <span className="tag">Ecosystem</span>
           <h2 className="t-48 mt-6 max-w-[16ch]">Built on Ghost</h2>
           <p className="t-16 mt-4 max-w-[42ch] font-normal leading-[1.5] text-ink/65">
-            Games and tools the community shipped — straight from X.
+            Games and tools the community shipped - straight from X.
           </p>
         </Reveal>
         <Link

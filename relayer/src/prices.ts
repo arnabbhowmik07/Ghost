@@ -4,11 +4,11 @@
  */
 
 export const WSOL_MINT = "So11111111111111111111111111111111111111112";
-/** Circle USDC on Solana mainnet — quote output mint when pricing other assets. */
+/** Circle USDC on Solana mainnet - quote output mint when pricing other assets. */
 export const MAINNET_USDC_MINT = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
 export const MAINNET_USDT_MINT = "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB";
 
-/** Native SOL deposit only — not wrapped-SOL SPL (that uses the SPL path). */
+/** Native SOL deposit only - not wrapped-SOL SPL (that uses the SPL path). */
 export function isNativeMint(mint: string): boolean {
   const m = mint.trim().toLowerCase();
   return m === "native" || m === "sol";

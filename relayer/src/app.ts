@@ -37,6 +37,13 @@ import {
   quoteGasCreditDeposit,
   registerGasCreditDeposit,
 } from "./gas-credits.js";
+import {
+  configureStaking,
+  getStakingPublicConfig,
+  positionsForWallet,
+  prepareStakeDeposit,
+  submitStakeDeposit,
+} from "./staking.js";
 
 export interface RelayerHooks {
   verifyProof?: typeof verifyProof;
@@ -54,6 +61,7 @@ export async function buildApp(
   const cfg = config ?? loadConfig();
   configureStore(cfg.dataDir || undefined);
   configureGasCredits(cfg.dataDir || undefined);
+  configureStaking(cfg.dataDir || undefined);
 
   const verify = hooks.verifyProof ?? verifyProof;
   const withdraw = hooks.submitWithdraw ?? submitWithdraw;
@@ -307,6 +315,91 @@ export async function buildApp(
     }
   });
 
+  app.get("/v1/staking/config", async () => getStakingPublicConfig());
+
+  app.get<{ Querystring: { wallet?: string } }>(
+    "/v1/staking/positions",
+    async (req) => {
+      const wallet = String(req.query?.wallet || "");
+      return {
+        wallet: wallet || null,
+        positions: wallet ? positionsForWallet(wallet) : [],
+        depositCount: getStakingPublicConfig().depositCount,
+      };
+    },
+  );
+
+  app.post<{
+    Body: { from?: string; amount?: string; termId?: string };
+  }>("/v1/staking/prepare", async (req, reply) => {
+    try {
+      const from = String(req.body?.from || "");
+      const amount = String(req.body?.amount || "");
+      const termId = String(req.body?.termId || "");
+      if (!from || !amount || !termId) {
+        return reply
+          .code(400)
+          .send({ error: "from, amount, and termId required" });
+      }
+      const limit = takeRateLimit(
+        `stake:prepare:${from}`,
+        cfg.stakingMaxPerHour,
+      );
+      if (!limit.ok) {
+        return reply.code(429).send({
+          error: "Staking rate limit exceeded",
+          retryAfterSec: limit.retryAfterSec,
+        });
+      }
+      return await prepareStakeDeposit({ from, amount, termId });
+    } catch (err: any) {
+      const code =
+        err?.statusCode === 400 ||
+        err?.statusCode === 503
+          ? err.statusCode
+          : 500;
+      req.log.error(err);
+      return reply
+        .code(code)
+        .send({ error: err?.message ?? "staking prepare failed" });
+    }
+  });
+
+  app.post<{ Body: { transaction?: string } }>(
+    "/v1/staking/submit",
+    async (req, reply) => {
+      try {
+        const transaction = String(req.body?.transaction || "");
+        if (!transaction) {
+          return reply
+            .code(400)
+            .send({ error: "transaction (base64) required" });
+        }
+        const limit = takeRateLimit(
+          `stake:submit:${req.ip}`,
+          cfg.stakingMaxPerHour,
+        );
+        if (!limit.ok) {
+          return reply.code(429).send({
+            error: "Staking rate limit exceeded",
+            retryAfterSec: limit.retryAfterSec,
+          });
+        }
+        return await submitStakeDeposit(transaction);
+      } catch (err: any) {
+        const code =
+          err?.statusCode === 400 ||
+          err?.statusCode === 503
+            ? err.statusCode
+            : 500;
+        req.log.error(err);
+        return reply
+          .code(code)
+          .send({ error: err?.message ?? "staking submit failed" });
+      }
+    },
+  );
+
   app.get("/v1/pool", async () => pool());
 
   app.get("/v1/deposits", async () => ({ deposits: listDeposits(), root: getCurrentRoot() }));
@@ -326,7 +419,7 @@ export async function buildApp(
     const onchain = await fetchCommitment(bytes);
     if (!onchain) {
       return reply.code(400).send({
-        error: "Commitment not found on-chain — deposit first, then register",
+        error: "Commitment not found on-chain - deposit first, then register",
       });
     }
     if (leafIndex !== undefined && Number(leafIndex) !== onchain.leafIndex) {

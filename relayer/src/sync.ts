@@ -28,7 +28,7 @@ export async function syncFromChain(): Promise<{
     for (let k = 0; k < slice.length; k++) {
       const rec = slice[k];
       if (!rec) {
-        throw new Error(`Missing LeafRecord at index ${i + k} — pool.next_index=${pool.nextIndex}`);
+        throw new Error(`Missing LeafRecord at index ${i + k} - pool.next_index=${pool.nextIndex}`);
       }
       deposits.push({
         leafIndex: rec.leafIndex,

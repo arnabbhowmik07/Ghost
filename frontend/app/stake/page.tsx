@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Nav } from "@/components/landing/Nav";
 import { TurnArrow } from "@/components/landing/marks";
 import { SiteFooter } from "@/components/site-footer";
+import { StakeDesk } from "@/components/stake/stake-desk";
 import { StakeFaq } from "@/components/stake/stake-faq";
-import { StakePanel } from "@/components/stake/stake-panel";
-import { LINKS } from "@/lib/links";
+import { StakeStats } from "@/components/stake/stake-stats";
+import { StakeConnectButton } from "@/components/stake/stake-connect-button";
 import {
   STAKING_TERMS,
-  STAKING_TREASURY,
   formatApyLabel,
 } from "@/src/config/staking";
 import {
@@ -30,19 +29,19 @@ export const metadata: Metadata = {
 const steps = [
   {
     title: `Lock $${TOKEN_SYMBOL}`,
-    body: "Choose a term and send tokens to the staking treasury. Your deposit becomes an active position.",
+    body: "Choose a term and send tokens to the staking treasury. Ghost pays the SOL fee. Your deposit is logged as a lock.",
   },
   {
     title: "Earn the term yield",
-    body: "Each lock pays a fixed yield at unlock — longer terms earn a higher rate.",
+    body: "Each lock pays a fixed yield at unlock - longer terms earn a higher rate.",
   },
   {
     title: "Watch the market",
-    body: "Keep an eye on the chart while your position is locked. Unlock returns principal plus reward.",
+    body: "Keep an eye on the chart while your position is locked.",
   },
   {
-    title: "Unlock on schedule",
-    body: "When the term ends, claim your ticket. Early exits follow the rules published with the staking program.",
+    title: "Rewards paid manually",
+    body: "After unlock, Ghost distributes principal + yield from the deposit log. No auto-claim in this release.",
   },
 ] as const;
 
@@ -69,8 +68,8 @@ export default function StakePage() {
           <p className="t-20 mt-5 max-w-[44ch] font-normal leading-[1.45] text-ink/65">
             Send ${TOKEN_SYMBOL} to the staking treasury and track the market.
             Lock terms run from {STAKING_TERMS[0].days} to{" "}
-            {STAKING_TERMS[STAKING_TERMS.length - 1].days} days — up to{" "}
-            {formatApyLabel(maxApy)}.
+            {STAKING_TERMS[STAKING_TERMS.length - 1].days} days - up to{" "}
+            {formatApyLabel(maxApy)}. Gasless submit is sponsored by Ghost.
           </p>
           <p className="mt-4 break-all font-mono text-[12px] leading-relaxed text-ink/45 md:text-[13px]">
             CA{" "}
@@ -101,66 +100,12 @@ export default function StakePage() {
             >
               DexScreener
             </a>
-            <Link
-              href={LINKS.login}
-              className="inline-flex items-center border border-ink/20 bg-transparent px-[18px] py-[13px] text-[17px] leading-none tracking-[-0.01em] text-ink"
-            >
-              Connect wallet
-            </Link>
+            <StakeConnectButton />
           </div>
         </header>
 
-        <section className="gutter border-b border-ink/10 py-10 md:py-12">
-          <div className="grid gap-px bg-ink/10 sm:grid-cols-3">
-            <div className="bg-cream px-5 py-6 md:px-6">
-              <p className="t-14 text-ink/50">Treasury deposits</p>
-              <p className="t-28 mt-3 tabular-nums">0</p>
-            </div>
-            <div className="bg-cream px-5 py-6 md:px-6">
-              <p className="t-14 text-ink/50">Terms</p>
-              <p className="t-28 mt-3 tabular-nums">{STAKING_TERMS.length}</p>
-            </div>
-            <div className="bg-cream px-5 py-6 md:px-6">
-              <p className="t-14 text-ink/50">Top lock yield</p>
-              <p className="t-28 mt-3 tabular-nums">{formatApyLabel(maxApy)}</p>
-            </div>
-          </div>
-          <p className="mt-5 max-w-[52ch] t-14 font-normal leading-[1.5] text-ink/55">
-            Connect your wallet and deposit ${TOKEN_SYMBOL} to start earning
-            staking rewards. Lock terms and payouts settle when the staking
-            program is wired to this desk.
-          </p>
-        </section>
-
-        <section className="gutter grid gap-8 py-14 md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] md:py-20">
-          <div>
-            <p className="tag">Position</p>
-            <h2 className="t-48 mt-5 max-w-[14ch]">Lock desk</h2>
-            <p className="t-16 mt-5 max-w-[42ch] font-normal leading-[1.5] text-ink/65">
-              Pick a term, enter an amount, and preview the ticket you receive
-              at unlock. Longer locks pay a higher yield.
-            </p>
-
-            <div className="mt-10 border border-ink/15 bg-paper p-5 md:p-6">
-              <p className="tag">Locked ${TOKEN_SYMBOL}</p>
-              <h3 className="t-28 mt-3">Active positions</h3>
-              <p className="mt-4 t-14 font-normal leading-[1.5] text-ink/55">
-                Connect a wallet to see your balance and open locks. Transfers
-                to the treasury are recorded here once settlement is live.
-              </p>
-              {STAKING_TREASURY ? (
-                <p className="mt-5 break-all font-mono text-[12px] text-ink/45">
-                  Treasury {STAKING_TREASURY}
-                </p>
-              ) : (
-                <p className="mt-5 t-14 font-normal text-ink/45">
-                  Treasury address publishes with the staking program.
-                </p>
-              )}
-            </div>
-          </div>
-          <StakePanel />
-        </section>
+        <StakeStats />
+        <StakeDesk />
 
         <section className="border-y border-ink/10 bg-paper">
           <div className="gutter py-16 md:py-20">

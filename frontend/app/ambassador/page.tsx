@@ -53,7 +53,7 @@ const tracks = [
 const faqs = [
   {
     q: "Who is this program for?",
-    a: "Creators, community leads, students, and anyone who wants to explain Ghost Labs clearly and grow the ecosystem — online or IRL.",
+    a: "Creators, community leads, students, and anyone who wants to explain Ghost Labs clearly and grow the ecosystem - online or IRL.",
   },
   {
     q: "Where do I apply?",
@@ -94,11 +94,11 @@ export default function AmbassadorPage() {
       <Nav />
 
       <main>
-        {/* Hero — full-bleed program art */}
+        {/* Hero - full-bleed program art */}
         <header className="relative isolate min-h-[78vh] overflow-hidden bg-night text-cream" data-nav-on-dark>
           <Image
             src="/ambassador-hero.jpg"
-            alt="Ghost Labs Ambassador Program — prize pool $10,000"
+            alt="Ghost Labs Ambassador Program - prize pool $10,000"
             fill
             priority
             className="object-cover object-center"
@@ -138,8 +138,8 @@ export default function AmbassadorPage() {
             <Reveal delay={80}>
               <p className="t-20 max-w-[52ch] font-normal leading-[1.5] text-ink/70">
                 A community initiative for people who want to advocate for Ghost
-                Gas — prepaid Solana fees so wallets with zero SOL can still
-                send — and help others understand private rails without the
+                Gas - prepaid Solana fees so wallets with zero SOL can still
+                send - and help others understand private rails without the
                 usual funding leak.
               </p>
               <p className="t-16 mt-6 max-w-[52ch] font-normal leading-[1.5] text-ink/60">
@@ -175,7 +175,7 @@ export default function AmbassadorPage() {
           <Reveal>
             <h2 className="t-48 max-w-[18ch]">Explore paths as an ambassador</h2>
             <p className="t-16 mt-5 max-w-[40ch] font-normal text-ink/60">
-              Pick the lane that fits — or do both.
+              Pick the lane that fits - or do both.
             </p>
           </Reveal>
           <div className="mt-12 grid gap-6 md:grid-cols-2">

@@ -6,7 +6,7 @@
 - Flat `GAS_CREDIT_FEE_RAW` (default 0.01 USDC) debited from the gas note per sponsored send.
 - Relayer pays SOL (base fee + priority + optional ATA rent) from its own balance.
 
-## Pay USDC (PAYG) — separate feature
+## Pay USDC (PAYG) - separate feature
 
 - Enabled only when `PAYG_ENABLED=1`. UI `/app/pay` (not `/app/send`).
 - User wants to send N USDC → debit **N + network gas (USDC) + 1–2% platform** in one tx.

@@ -6,9 +6,9 @@ import { useAppKit, useAppKitState } from "@reown/appkit/react";
 import "@/lib/appkit";
 
 /**
- * AppKit is mounted app-wide for session state, but the Connect modal must only
- * appear on /login. On mobile, reconnect / injected wallets otherwise open it
- * on landing, docs, stake, and /app routes.
+ * AppKit is mounted app-wide for session state. Connect modal is allowed on
+ * /login (app) and /stake (treasury locks). Elsewhere, auto-close so mobile
+ * reconnect / injected wallets do not open it on landing, docs, or /app.
  */
 export function AppKitRouteGate() {
   const pathname = usePathname();
@@ -16,7 +16,11 @@ export function AppKitRouteGate() {
   const { open } = useAppKitState();
 
   useEffect(() => {
-    if (pathname === "/login") return;
+    const allowed =
+      pathname === "/login" ||
+      pathname === "/stake" ||
+      pathname.startsWith("/stake/");
+    if (allowed) return;
     if (!open) return;
     void close();
   }, [pathname, open, close]);
