@@ -5,7 +5,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { StakeDesk } from "@/components/stake/stake-desk";
 import { StakeFaq } from "@/components/stake/stake-faq";
 import { StakeStats } from "@/components/stake/stake-stats";
-import { StakeConnectButton } from "@/components/stake/stake-connect-button";
+import { StakeWalletControl } from "@/components/stake/stake-wallet-control";
 import {
   STAKING_TERMS,
   formatApyLabel,
@@ -100,11 +100,15 @@ export default function StakePage() {
             >
               DexScreener
             </a>
-            <StakeConnectButton />
           </div>
         </header>
 
         <StakeStats />
+
+        <div className="gutter pt-10 md:pt-12">
+          <StakeWalletControl />
+        </div>
+
         <StakeDesk />
 
         <section className="border-y border-ink/10 bg-paper">
