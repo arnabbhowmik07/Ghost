@@ -25,19 +25,19 @@ export function StakeStats() {
   }, []);
 
   return (
-    <section className="gutter border-b border-ink/10 py-10 md:py-12">
-      <div className="grid gap-px bg-ink/10 sm:grid-cols-3">
-        <div className="bg-cream px-5 py-6 md:px-6">
+    <section className="gutter border-b border-ink/10 py-8 md:py-12">
+      <div className="grid grid-cols-1 gap-px bg-ink/10 sm:grid-cols-3">
+        <div className="bg-cream px-4 py-5 sm:px-5 sm:py-6 md:px-6">
           <p className="t-14 text-ink/50">Treasury deposits</p>
-          <p className="t-28 mt-3 tabular-nums">{depositCount}</p>
+          <p className="t-28 mt-2 tabular-nums sm:mt-3">{depositCount}</p>
         </div>
-        <div className="bg-cream px-5 py-6 md:px-6">
+        <div className="bg-cream px-4 py-5 sm:px-5 sm:py-6 md:px-6">
           <p className="t-14 text-ink/50">Terms</p>
-          <p className="t-28 mt-3 tabular-nums">{STAKING_TERMS.length}</p>
+          <p className="t-28 mt-2 tabular-nums sm:mt-3">{STAKING_TERMS.length}</p>
         </div>
-        <div className="bg-cream px-5 py-6 md:px-6">
+        <div className="bg-cream px-4 py-5 sm:px-5 sm:py-6 md:px-6">
           <p className="t-14 text-ink/50">Top lock yield</p>
-          <p className="t-28 mt-3 tabular-nums">{formatApyLabel(maxApy)}</p>
+          <p className="t-28 mt-2 tabular-nums sm:mt-3">{formatApyLabel(maxApy)}</p>
         </div>
       </div>
       <p className="mt-5 max-w-[52ch] t-14 font-normal leading-[1.5] text-ink/55">

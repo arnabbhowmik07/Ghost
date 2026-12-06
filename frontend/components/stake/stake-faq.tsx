@@ -49,10 +49,10 @@ export function StakeFaq() {
           value={`item-${i}`}
           className="border-b border-ink/15"
         >
-          <AccordionTrigger className="t-20 py-5 text-left hover:no-underline">
+          <AccordionTrigger className="t-20 py-4 text-left hover:no-underline sm:py-5">
             {item.q}
           </AccordionTrigger>
-          <AccordionContent className="pb-5 text-[16px] font-normal leading-[1.55] text-ink/65">
+          <AccordionContent className="pb-4 text-[15px] font-normal leading-[1.55] text-ink/65 sm:pb-5 sm:text-[16px]">
             {item.a}
           </AccordionContent>
         </AccordionItem>

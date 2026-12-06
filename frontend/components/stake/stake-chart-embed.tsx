@@ -9,8 +9,8 @@ type Props = {
 };
 
 /**
- * DexScreener embed: responsive ratio by default, grows to viewport height
- * when the chart scrolls into view.
+ * DexScreener embed: responsive ratio by default, grows toward viewport height
+ * when scrolled into view (capped on small screens so the page stays usable).
  */
 export function StakeChartEmbed({ src, openUrl }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -22,18 +22,18 @@ export function StakeChartEmbed({ src, openUrl }: Props) {
     const io = new IntersectionObserver(
       ([entry]) => {
         if (!entry) return;
-        setExpanded(entry.isIntersecting && entry.intersectionRatio >= 0.3);
+        setExpanded(entry.isIntersecting && entry.intersectionRatio >= 0.25);
       },
-      { threshold: [0, 0.3, 0.5, 0.7], rootMargin: "0px 0px -8% 0px" },
+      { threshold: [0, 0.25, 0.45, 0.65], rootMargin: "0px 0px -5% 0px" },
     );
     io.observe(el);
     return () => io.disconnect();
   }, []);
 
   return (
-    <div ref={rootRef}>
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
+    <div ref={rootRef} className="min-w-0">
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-4">
+        <div className="min-w-0">
           <p className="tag">Market</p>
           <h2 className="t-48 mt-5">Chart</h2>
           <p className="mt-3 t-14 font-normal text-ink/55">
@@ -44,7 +44,7 @@ export function StakeChartEmbed({ src, openUrl }: Props) {
           href={openUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="t-14 text-ink/55 underline-offset-2 hover:text-ink hover:underline"
+          className="t-14 shrink-0 text-ink/55 underline-offset-2 hover:text-ink hover:underline"
         >
           Open on DexScreener
         </a>
@@ -52,10 +52,10 @@ export function StakeChartEmbed({ src, openUrl }: Props) {
 
       <div
         id="dexscreener-embed"
-        className={`relative mt-8 w-full overflow-hidden border border-ink/15 bg-coal transition-[height,min-height] duration-500 ease-[cubic-bezier(0.6,0,0.2,1)] ${
+        className={`relative mt-6 w-full overflow-hidden border border-ink/15 bg-coal transition-[height,min-height] duration-500 ease-[cubic-bezier(0.6,0,0.2,1)] sm:mt-8 ${
           expanded
-            ? "h-[100dvh] min-h-[100dvh]"
-            : "aspect-[4/5] h-auto min-h-0 min-[1400px]:aspect-[20/13]"
+            ? "h-[min(100dvh,720px)] min-h-[min(100dvh,720px)] sm:h-[min(100dvh,900px)] sm:min-h-[min(100dvh,900px)]"
+            : "aspect-[4/5] h-auto min-h-[280px] min-[1400px]:aspect-[20/13]"
         }`}
       >
         <iframe

@@ -47,9 +47,9 @@ export function StakePositions({
   }, [reload, refreshKey]);
 
   return (
-    <div className="border border-ink/15 bg-paper p-5 md:p-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
+    <div className="min-w-0 border border-ink/15 bg-paper p-4 sm:p-5 md:p-6">
+      <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-3">
+        <div className="min-w-0">
           <p className="tag">Locked ${TOKEN_SYMBOL}</p>
           <h3 className="t-28 mt-3">Active positions</h3>
         </div>
@@ -77,13 +77,13 @@ export function StakePositions({
             .map((p) => (
               <li
                 key={p.signature}
-                className="border border-ink/10 bg-cream px-4 py-3"
+                className="min-w-0 border border-ink/10 bg-cream px-3 py-3 sm:px-4"
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <p className="text-[16px] tracking-[-0.02em] tabular-nums">
+                  <p className="min-w-0 break-words text-[15px] tracking-[-0.02em] tabular-nums sm:text-[16px]">
                     {p.amountUi} ${TOKEN_SYMBOL}
                   </p>
-                  <p className="t-14 text-ink/50">
+                  <p className="t-14 shrink-0 text-ink/50">
                     {p.termDays}d · {p.apyPercent}%
                   </p>
                 </div>
@@ -98,7 +98,7 @@ export function StakePositions({
                   href={`https://solscan.io/tx/${p.signature}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-2 inline-block break-all font-mono text-[11px] text-ink/40 underline-offset-2 hover:text-ink hover:underline"
+                  className="mt-2 inline-block max-w-full truncate font-mono text-[11px] text-ink/40 underline-offset-2 hover:text-ink hover:underline sm:max-w-none sm:break-all sm:whitespace-normal"
                 >
                   {p.signature}
                 </a>

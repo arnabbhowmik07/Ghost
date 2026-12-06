@@ -214,18 +214,18 @@ export function StakePanel({
   }
 
   return (
-    <div className="border border-ink/15 bg-paper p-5 md:p-7">
-      <div className="flex items-start justify-between gap-4">
-        <div>
+    <div className="min-w-0 border border-ink/15 bg-paper p-4 sm:p-5 md:p-7">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
           <p className="tag">Lock desk</p>
           <h2 className="t-28 mt-3">Pick a term</h2>
         </div>
-        <span className="shrink-0 border border-ink/15 bg-sun px-3 py-1.5 text-[12px] tracking-[-0.01em] text-ink">
-          {deskOpen ? "Gasless" : live ? "Soon" : "Soon"}
+        <span className="shrink-0 border border-ink/15 bg-sun px-2.5 py-1.5 text-[11px] tracking-[-0.01em] text-ink sm:px-3 sm:text-[12px]">
+          {deskOpen ? "Gasless" : "Soon"}
         </span>
       </div>
 
-      <div className="mt-7 grid gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+      <div className="mt-6 grid grid-cols-2 gap-2 sm:mt-7">
         {STAKING_TERMS.map((t) => (
           <TermCard
             key={t.id}
@@ -238,12 +238,12 @@ export function StakePanel({
         ))}
       </div>
 
-      <div className="mt-7 space-y-2">
-        <div className="flex items-center justify-between gap-3">
+      <div className="mt-6 space-y-2 sm:mt-7">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <label htmlFor="stake-amount" className="t-14 text-ink/60">
             Amount
           </label>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             {PRESETS.map((p) => (
               <button
                 key={p}
@@ -265,13 +265,13 @@ export function StakePanel({
             value={amount}
             disabled={!live || busy}
             onChange={(e) => setAmount(e.target.value)}
-            className="h-12 border-ink/15 bg-cream pr-24 text-[17px]"
+            className="h-12 border-ink/15 bg-cream pr-[5.5rem] text-[17px] sm:pr-28"
           />
-          <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[13px] tracking-[0.04em] text-ink/45">
+          <span className="pointer-events-none absolute right-3 top-1/2 max-w-[5rem] -translate-y-1/2 truncate text-[11px] tracking-[0.04em] text-ink/45 sm:max-w-none sm:text-[13px]">
             ${TOKEN_SYMBOL}
           </span>
         </div>
-        <p className="t-14 font-normal text-ink/45">
+        <p className="t-14 break-words font-normal text-ink/45">
           Wallet{" "}
           {connected
             ? busyBalance
@@ -281,7 +281,42 @@ export function StakePanel({
         </p>
       </div>
 
-      <div className="mt-6 overflow-x-auto border border-ink/10">
+      {/* Mobile: stacked preview cards. Desktop: table. */}
+      <div className="mt-6 space-y-2 md:hidden">
+        {previewRows.map((row) => {
+          const active = row.term.id === termId;
+          return (
+            <button
+              key={row.term.id}
+              type="button"
+              disabled={!live || busy}
+              onClick={() => setTermId(row.term.id)}
+              className={`flex w-full items-start justify-between gap-3 border px-3 py-3 text-left disabled:opacity-50 ${
+                active
+                  ? "border-ink bg-sun/40 text-ink"
+                  : "border-ink/10 bg-cream text-ink/70"
+              }`}
+            >
+              <div className="min-w-0">
+                <p className="text-[14px] tracking-[-0.01em]">
+                  {row.term.days}d · {row.term.apyPercent}%
+                </p>
+                <p className="mt-1 text-[12px] text-ink/45">
+                  +{formatTokenAmount(row.reward)} reward
+                </p>
+              </div>
+              <div className="shrink-0 text-right tabular-nums">
+                <p className="text-[14px]">{formatTokenAmount(row.ticket)}</p>
+                <p className="mt-1 text-[12px] text-ink/40">
+                  {formatUsd(row.usd)}
+                </p>
+              </div>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="mt-6 hidden overflow-x-auto border border-ink/10 md:block">
         <table className="w-full min-w-[420px] text-left text-[13px]">
           <thead className="border-b border-ink/10 bg-cream/60 text-ink/50">
             <tr>
@@ -332,8 +367,8 @@ export function StakePanel({
         </table>
       </div>
 
-      <div className="mt-6 grid grid-cols-2 gap-3 border border-ink/10 bg-cream p-4 sm:grid-cols-4">
-        <Stat label="Term" value={`${term.days} days`} />
+      <div className="mt-6 grid grid-cols-2 gap-3 border border-ink/10 bg-cream p-3 sm:grid-cols-4 sm:p-4">
+        <Stat label="Term" value={`${term.days}d`} />
         <Stat label="APY" value={`${term.apyPercent}%`} />
         <Stat label="Reward" value={`+${formatTokenAmount(reward)}`} />
         <Stat
@@ -409,24 +444,27 @@ function TermCard({
       type="button"
       disabled={disabled}
       onClick={onSelect}
-      className={`border px-4 py-3 text-left transition-colors disabled:opacity-50 ${
+      className={`border px-3 py-3 text-left transition-colors disabled:opacity-50 sm:px-4 ${
         selected
           ? "border-ink bg-ink text-cream"
           : "border-ink/15 bg-cream text-ink hover:border-ink/35"
       }`}
     >
-      <p className="text-[13px] tracking-[-0.01em] opacity-70">
+      <p className="text-[12px] tracking-[-0.01em] opacity-70 sm:text-[13px]">
         {term.days} days
       </p>
-      <p className="mt-1 text-[17px] tracking-[-0.02em]">
+      <p className="mt-1 text-[15px] tracking-[-0.02em] sm:text-[17px]">
         {formatApyLabel(term.apyPercent)}
       </p>
       <p
-        className={`mt-2 text-[12px] tabular-nums ${
+        className={`mt-2 text-[11px] tabular-nums sm:text-[12px] ${
           selected ? "text-cream/70" : "text-ink/45"
         }`}
       >
-        {formatTokenAmount(unlock)} at unlock
+        <span className="sm:hidden">{formatTokenAmount(unlock)}</span>
+        <span className="hidden sm:inline">
+          {formatTokenAmount(unlock)} at unlock
+        </span>
       </p>
     </button>
   );
@@ -442,11 +480,15 @@ function Stat({
   hint?: string;
 }) {
   return (
-    <div>
+    <div className="min-w-0">
       <p className="t-14 text-ink/50">{label}</p>
-      <p className="mt-1 text-[16px] tracking-[-0.02em] tabular-nums">{value}</p>
+      <p className="mt-1 truncate text-[15px] tracking-[-0.02em] tabular-nums sm:text-[16px]">
+        {value}
+      </p>
       {hint ? (
-        <p className="mt-0.5 text-[12px] text-ink/40 tabular-nums">{hint}</p>
+        <p className="mt-0.5 truncate text-[12px] text-ink/40 tabular-nums">
+          {hint}
+        </p>
       ) : null}
     </div>
   );

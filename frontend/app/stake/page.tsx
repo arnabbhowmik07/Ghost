@@ -56,23 +56,23 @@ export default function StakePage() {
       <Nav />
 
       <main>
-        <header className="gutter border-b border-ink/10 bg-paper pb-16 pt-28 md:pb-20 md:pt-36">
-          <div className="flex flex-wrap items-center gap-3">
+        <header className="gutter border-b border-ink/10 bg-paper pb-12 pt-24 md:pb-20 md:pt-36">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             <p className="tag">Token</p>
-            <span className="border border-ink/15 bg-sun px-3 py-1 text-[12px] tracking-[-0.01em] text-ink">
+            <span className="border border-ink/15 bg-sun px-2.5 py-1 text-[11px] tracking-[-0.01em] text-ink sm:px-3 sm:text-[12px]">
               {STAKING_ENABLED ? "Lock desk open" : "Token live · staking soon"}
             </span>
           </div>
-          <h1 className="t-56 mt-6 max-w-[16ch]">
+          <h1 className="t-56 mt-5 max-w-[16ch] md:mt-6">
             Lock ${TOKEN_SYMBOL}. Pick a term.
           </h1>
-          <p className="t-20 mt-5 max-w-[44ch] font-normal leading-[1.45] text-ink/65">
+          <p className="t-20 mt-4 max-w-[44ch] font-normal leading-[1.45] text-ink/65 md:mt-5">
             Send ${TOKEN_SYMBOL} to the staking treasury and track the market.
             Lock terms run from {STAKING_TERMS[0].days} to{" "}
             {STAKING_TERMS[STAKING_TERMS.length - 1].days} days - up to{" "}
             {formatApyLabel(maxApy)}. Gasless submit is sponsored by Ghost.
           </p>
-          <p className="mt-4 break-all font-mono text-[12px] leading-relaxed text-ink/45 md:text-[13px]">
+          <p className="mt-4 break-all font-mono text-[11px] leading-relaxed text-ink/45 sm:text-[12px] md:text-[13px]">
             CA{" "}
             <a
               href={SOLSCAN_TOKEN_URL}
@@ -83,12 +83,12 @@ export default function StakePage() {
               {TOKEN_MINT}
             </a>
           </p>
-          <div className="mt-10 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap">
             <a
               href={PUMPFUN_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-[10px] bg-ink px-[18px] py-[13px] text-[17px] leading-none tracking-[-0.01em] text-cream"
+              className="group inline-flex w-full items-center justify-center gap-[10px] bg-ink px-[18px] py-[13px] text-[16px] leading-none tracking-[-0.01em] text-cream sm:w-auto sm:text-[17px]"
             >
               Buy on Pump.fun
               <TurnArrow className="h-[14px] w-[14px] transition-transform group-hover:translate-x-[3px]" />
@@ -97,7 +97,7 @@ export default function StakePage() {
               href={DEXSCREENER_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center border border-ink/20 bg-transparent px-[18px] py-[13px] text-[17px] leading-none tracking-[-0.01em] text-ink"
+              className="inline-flex w-full items-center justify-center border border-ink/20 bg-transparent px-[18px] py-[13px] text-[16px] leading-none tracking-[-0.01em] text-ink sm:w-auto sm:text-[17px]"
             >
               DexScreener
             </a>
@@ -113,14 +113,14 @@ export default function StakePage() {
         <StakeDesk />
 
         <section className="border-y border-ink/10 bg-paper">
-          <div className="gutter py-16 md:py-20">
+          <div className="gutter py-12 md:py-20">
             <p className="tag">Flow</p>
             <h2 className="t-48 mt-5">How locking works</h2>
-            <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            <div className="mt-8 grid gap-3 sm:gap-4 md:mt-10 md:grid-cols-2 xl:grid-cols-4">
               {steps.map((step, i) => (
                 <article
                   key={step.title}
-                  className="border border-ink/15 bg-cream p-5 md:p-6"
+                  className="min-w-0 border border-ink/15 bg-cream p-4 sm:p-5 md:p-6"
                 >
                   <p className="font-mono text-[12px] tracking-[0.08em] text-ink/40">
                     {String(i + 1).padStart(2, "0")}
@@ -136,21 +136,23 @@ export default function StakePage() {
         </section>
 
         {chartUrl ? (
-          <section className="gutter py-16 md:py-20">
+          <section className="gutter py-12 md:py-20">
             <StakeChartEmbed src={chartUrl} openUrl={DEXSCREENER_URL} />
           </section>
         ) : null}
 
-        <section className="gutter border-t border-ink/10 py-16 md:py-20">
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-            <div>
+        <section className="gutter border-t border-ink/10 py-12 md:py-20">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-10">
+            <div className="min-w-0">
               <p className="tag">FAQ</p>
               <h2 className="t-48 mt-5">Questions</h2>
               <p className="t-16 mt-5 max-w-[36ch] font-normal leading-[1.5] text-ink/65">
                 Terms, yields, unlocks, and how this relates to Ghost Gas.
               </p>
             </div>
-            <StakeFaq />
+            <div className="min-w-0">
+              <StakeFaq />
+            </div>
           </div>
         </section>
       </main>
