@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Nav } from "@/components/landing/Nav";
 import { TurnArrow } from "@/components/landing/marks";
 import { SiteFooter } from "@/components/site-footer";
+import { StakeChartEmbed } from "@/components/stake/stake-chart-embed";
 import { StakeDesk } from "@/components/stake/stake-desk";
 import { StakeFaq } from "@/components/stake/stake-faq";
 import { StakeStats } from "@/components/stake/stake-stats";
@@ -136,32 +137,7 @@ export default function StakePage() {
 
         {chartUrl ? (
           <section className="gutter py-16 md:py-20">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <p className="tag">Market</p>
-                <h2 className="t-48 mt-5">Chart</h2>
-                <p className="mt-3 t-14 font-normal text-ink/55">
-                  Pump.fun ${TOKEN_SYMBOL}/SOL on DexScreener.
-                </p>
-              </div>
-              <a
-                href={DEXSCREENER_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="t-14 text-ink/55 underline-offset-2 hover:text-ink hover:underline"
-              >
-                Open on DexScreener
-              </a>
-            </div>
-            <div className="mt-8 overflow-hidden border border-ink/15 bg-coal">
-              <iframe
-                title={`${TOKEN_SYMBOL} DexScreener chart`}
-                src={chartUrl}
-                className="h-[420px] w-full md:h-[520px]"
-                allow="clipboard-write"
-                loading="lazy"
-              />
-            </div>
+            <StakeChartEmbed src={chartUrl} openUrl={DEXSCREENER_URL} />
           </section>
         ) : null}
 

@@ -31,7 +31,7 @@ export const LINKS = {
   ambassadorApply: "https://forms.gle/6WNNsDzP1eyA3vhf9",
   pumpfun: "https://pump.fun/coin/iViPLHa1g7CLPUEZpVgKmWNwXpQFgwKfknzY5GYpump",
   dexscreener:
-    "https://dexscreener.com/solana/J7dhCAAGCpbH4xrFnLvzoY8iq8kNrZN13RrgsjqX8Exw",
+    "https://dexscreener.com/solana/EtfHb9q4gnnj2ue9RKaGBUmeQEnxSeeEZL2tRX4SZmHD",
   terms: "/terms",
   privacy: "/privacy",
   cookies: "/cookies",

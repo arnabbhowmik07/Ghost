@@ -11,8 +11,8 @@
 | **Brand kit** | [ghostlabshq.xyz/brand-kit](https://ghostlabshq.xyz/brand-kit/index.html) |
 | **Token (CA)** | `iViPLHa1g7CLPUEZpVgKmWNwXpQFgwKfknzY5GYpump` |
 | **Buy $GHOSTLHQ** | [pump.fun](https://pump.fun/coin/iViPLHa1g7CLPUEZpVgKmWNwXpQFgwKfknzY5GYpump) |
-| **Chart** | [DexScreener](https://dexscreener.com/solana/J7dhCAAGCpbH4xrFnLvzoY8iq8kNrZN13RrgsjqX8Exw) |
-| **Pair** | `J7dhCAAGCpbH4xrFnLvzoY8iq8kNrZN13RrgsjqX8Exw` |
+| **Chart** | [DexScreener](https://dexscreener.com/solana/EtfHb9q4gnnj2ue9RKaGBUmeQEnxSeeEZL2tRX4SZmHD) |
+| **Pair** | `EtfHb9q4gnnj2ue9RKaGBUmeQEnxSeeEZL2tRX4SZmHD` |
 | **llms.txt** | [ghostlabshq.xyz/llms.txt](https://ghostlabshq.xyz/llms.txt) |
 | **Demo video** | [youtu.be/QTJv78KeQqM](https://youtu.be/QTJv78KeQqM) |
 | **X** | [x.com/ghostlabshq](https://x.com/ghostlabshq) |
@@ -657,9 +657,9 @@ $GHOSTLHQ is live on Pump.fun. Planned utility after staking ships:
 |---|---|
 | Ticker | GHOSTLHQ |
 | Mint (CA) | `iViPLHa1g7CLPUEZpVgKmWNwXpQFgwKfknzY5GYpump` |
-| Pair | `J7dhCAAGCpbH4xrFnLvzoY8iq8kNrZN13RrgsjqX8Exw` |
+| Pair | `EtfHb9q4gnnj2ue9RKaGBUmeQEnxSeeEZL2tRX4SZmHD` |
 | Pump.fun | https://pump.fun/coin/iViPLHa1g7CLPUEZpVgKmWNwXpQFgwKfknzY5GYpump |
-| DexScreener | https://dexscreener.com/solana/J7dhCAAGCpbH4xrFnLvzoY8iq8kNrZN13RrgsjqX8Exw |
+| DexScreener | https://dexscreener.com/solana/EtfHb9q4gnnj2ue9RKaGBUmeQEnxSeeEZL2tRX4SZmHD |
 | Utility | Protocol fee share via staking (contracts TBD) |
 
 ---

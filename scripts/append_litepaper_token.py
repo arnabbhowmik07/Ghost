@@ -19,11 +19,11 @@ def main() -> None:
   title = "12. Token ($GHOSTLHQ)"
   body = """Ticker: GHOSTLHQ
 Mint (CA): iViPLHa1g7CLPUEZpVgKmWNwXpQFgwKfknzY5GYpump
-Pair: J7dhCAAGCpbH4xrFnLvzoY8iq8kNrZN13RrgsjqX8Exw
+Pair: EtfHb9q4gnnj2ue9RKaGBUmeQEnxSeeEZL2tRX4SZmHD
 
 Buy / trade
 - Pump.fun: https://pump.fun/coin/iViPLHa1g7CLPUEZpVgKmWNwXpQFgwKfknzY5GYpump
-- DexScreener: https://dexscreener.com/solana/J7dhCAAGCpbH4xrFnLvzoY8iq8kNrZN13RrgsjqX8Exw
+- DexScreener: https://dexscreener.com/solana/EtfHb9q4gnnj2ue9RKaGBUmeQEnxSeeEZL2tRX4SZmHD
 - Solscan: https://solscan.io/token/iViPLHa1g7CLPUEZpVgKmWNwXpQFgwKfknzY5GYpump
 
 Utility (planned)
